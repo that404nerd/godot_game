@@ -1,5 +1,9 @@
 # FPSProject
 
+Showcase (WIP):
+[9997.webm](https://github.com/user-attachments/assets/7022c521-8e9a-403f-a0b5-8d768b533613)
+
+
 #### This project was built using the following template: [GDExtensionTemplate](https://github.com/asmaloney/GDExtensionTemplate)
 
 ### Build & Install
