@@ -3,14 +3,14 @@
 #include <godot_cpp/classes/character_body3d.hpp>
 #include <godot_cpp/classes/camera3d.hpp>
 #include <godot_cpp/classes/input.hpp>
+#include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/classes/collision_shape3d.hpp>
 #include <godot_cpp/classes/mesh_instance3d.hpp>
 
-#include "components/hitbox_component.h"
-#include "components/character_component.h"
-#include "components/weapon_effects_components.h"
-
 #include "globals.h"
+#include "components/character_component.h"
+
+class HitBoxComponent;
 
 using namespace godot;
 
@@ -21,8 +21,6 @@ protected:
   static void _bind_methods();
 
 public:
-  Player();
-  
   void _ready() override;
   void _unhandled_input(const Ref<InputEvent>& event) override;
   void _process(double delta) override;

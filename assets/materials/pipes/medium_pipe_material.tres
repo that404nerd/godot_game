@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b28j4wf5soq75"]
+
+[ext_resource type="Texture2D" uid="uid://by70fe2lhjmr" path="res://assets/textures/pipe_textures/pipe_medium_01_mt_BaseColor.png" id="1_2afqc"]
+[ext_resource type="Texture2D" uid="uid://k7bc3b51o0sg" path="res://assets/textures/pipe_textures/pipe_medium_01_mt_AO.png" id="2_ffu3n"]
+[ext_resource type="Texture2D" uid="uid://d4j4ji5d82si" path="res://assets/textures/pipe_textures/pipe_medium_01_mt_Metallic.png" id="3_c2l4q"]
+[ext_resource type="Texture2D" uid="uid://b5fk4ot2noi24" path="res://assets/textures/pipe_textures/pipe_medium_01_mt_Normal.png" id="4_lm4vd"]
+[ext_resource type="Texture2D" uid="uid://eiq3lltv1vum" path="res://assets/textures/pipe_textures/pipe_medium_01_mt_Roughness.png" id="5_4gk05"]
+
+[resource]
+albedo_texture = ExtResource("1_2afqc")
+metallic = 1.0
+metallic_texture = ExtResource("3_c2l4q")
+roughness_texture = ExtResource("5_4gk05")
+normal_enabled = true
+normal_texture = ExtResource("4_lm4vd")
+ao_enabled = true
+ao_texture = ExtResource("2_ffu3n")

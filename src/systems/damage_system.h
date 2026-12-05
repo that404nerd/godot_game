@@ -5,10 +5,10 @@
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/classes/physical_bone_simulator3d.hpp>
 
-#include "../components/hitbox_component.h"
-#include "../components/physical_bone_hitbox.h"
-#include "../components/health_component.h"
 #include "../globals.h"
+
+class HitBoxComponent;
+class HealthComponent;
 
 using namespace godot;
 

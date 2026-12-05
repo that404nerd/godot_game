@@ -1,4 +1,5 @@
 #include "play_anim_from_tree.h"
+#include "../resources/anim_list_data.h"
 
 void PlayAnimFromTree::_ready()
 {

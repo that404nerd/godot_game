@@ -1,5 +1,8 @@
 #include "shoot_at_target.h"
 
+#include "ai_character_component.h"
+#include "../../managers/ai_manager.h"
+
 void BTShootAtTarget::_setup()
 {
   m_AICharacterComp = Object::cast_to<AICharacterComponent>(get_agent());

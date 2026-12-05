@@ -5,9 +5,8 @@
 #include "hsm/limbo_hsm.h"
 #include "bt/bt_player.h"
 
-#include "../../resources/ai_behaviour_props.h"
 #include "../character_component.h"
-#include "vision_component.h"
+#include "../../resources/ai_behaviour_props.h"
 
 class AIManager;
 
@@ -20,7 +19,6 @@ protected:
 
 public:
   void _ready() override;
-  void _unhandled_input(const Ref<InputEvent>& event) override;
   void _process(double delta) override;
   void _physics_process(double delta) override;
 

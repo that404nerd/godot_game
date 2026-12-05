@@ -4,13 +4,10 @@
 
 #include <godot_cpp/godot.hpp>
 #include <godot_cpp/classes/engine.hpp>
-
-#include "../globals.h"
-#include "../resources/anim_list_data.h"
-#include "../singletons/event_bus.h"
-
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/variant/typed_dictionary.hpp>
+
+#include "../globals.h"
 
 using namespace godot;
 

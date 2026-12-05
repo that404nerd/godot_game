@@ -1,5 +1,9 @@
 #include "damage_system.h"
 
+#include "../components/hitbox_component.h"
+#include "../components/physical_bone_hitbox.h"
+#include "../components/health_component.h"
+
 void DamageSystem::_ready()
 {
   if(hitboxType == HitBoxType::BoneHitbox)

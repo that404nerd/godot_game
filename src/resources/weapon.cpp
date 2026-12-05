@@ -29,6 +29,8 @@ void Weapon::_bind_methods() {
 
   // GD_BIND_CUSTOM_PROPERTY(Weapon, PackedScene, weaponRecoilPatternResource, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(Weapon, Curve, damage_curve, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(Weapon, AudioStream, shoot_audio_stream, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(Weapon, AudioStream, reload_audio_stream, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(Weapon, PackedScene, weaponDecalResource, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
 
   GD_BIND_PROPERTY(Weapon, time_between_shots, Variant::FLOAT);

@@ -1,5 +1,13 @@
 #include "ai_manager.h"
+
+#include "../player.h"
+#include "weapon_manager.h"
+#include "../systems/input_command_system.h"
+#include "../resources/ai_behaviour_props.h"
+#include "../components/health_component.h"
+#include "../components/ammo_component.h"
 #include "../components/ai/ai_character_component.h"
+#include "../components/ai/vision_component.h"
 
 void AIManager::_init()
 {

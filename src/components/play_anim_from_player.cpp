@@ -1,4 +1,5 @@
 #include "play_anim_from_player.h"
+#include "./play_anim_component.h"
 
 void PlayAnimFromPlayer::_ready()
 {

@@ -2,11 +2,11 @@
 
 #include <godot_cpp/godot.hpp>
 
-#include "../../managers/ai_manager.h"
-
-#include "ai_character_component.h"
 #include "bt/tasks/bt_action.h"
 #include "util/limbo_task_db.h"
+
+class AICharacterComponent;
+class AIManager;
 
 using namespace godot;
 

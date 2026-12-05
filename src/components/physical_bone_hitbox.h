@@ -5,8 +5,9 @@
 #include <godot_cpp/classes/physical_bone3d.hpp>
 #include <godot_cpp/classes/engine.hpp>
 
-#include "./hitbox_component.h"
 #include "../globals.h"
+
+class HitBoxComponent;
 
 using namespace godot;
 

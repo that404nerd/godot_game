@@ -10,6 +10,8 @@
 #include "../globals.h"
 #include "play_anim_component.h"
 
+class AnimListData;
+
 using namespace godot;
 
 typedef TypedDictionary<StringName, Ref<AnimListData>> AnimTreeList;

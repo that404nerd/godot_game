@@ -53,6 +53,7 @@ void initialize_module(ModuleInitializationLevel p_level) {
   GDREGISTER_RUNTIME_CLASS(WeaponManager);
   GDREGISTER_RUNTIME_CLASS(MovementManager);
   GDREGISTER_RUNTIME_CLASS(AIManager);
+  GDREGISTER_RUNTIME_CLASS(AudioManager);
 
   GDREGISTER_RUNTIME_CLASS(InputCommandSystem);
   GDREGISTER_RUNTIME_CLASS(DamageSystem);

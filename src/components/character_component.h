@@ -8,10 +8,11 @@
 #include <godot_cpp/classes/collision_shape3d.hpp>
 
 #include "../globals.h"
-#include "input_component.h"
-#include "weapon_component.h"
 
+class WeaponComponent;
+class InputCommandSystem;
 class WeaponEffects;
+class WeaponComponent;
 class MovementManager;
 class MovementStateMachine;
 class WeaponManager;

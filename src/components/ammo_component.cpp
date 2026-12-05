@@ -1,4 +1,5 @@
 #include "ammo_component.h"
+#include "../resources/weapon.h"
 
 void AmmoComponent::_init_data(Array weaponList)
 {

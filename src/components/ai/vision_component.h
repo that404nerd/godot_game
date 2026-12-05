@@ -8,19 +8,18 @@
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/cylinder_shape3d.hpp>
 #include <godot_cpp/classes/world3d.hpp>
+#include <godot_cpp/classes/marker3d.hpp>
 #include <godot_cpp/classes/skeleton_modifier3d.hpp>
-#include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include "godot_cpp/classes/physical_bone3d.hpp"
+#include <godot_cpp/classes/physics_direct_space_state3d.hpp>
+#include <godot_cpp/classes/physical_bone_simulator3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
 
-#include "../../dd3d_cpp_api.hpp"
+#include "../../globals.h"
 
-#include "../../player.h"
-#include "../../singletons/event_bus.h"
-#include "detection_area_component.h"
-#include "godot_cpp/classes/physical_bone_simulator3d.hpp"
-
+class Player;
 class AICharacterComponent;
+class DetectionAreaComponent;
 
 using namespace godot;
 

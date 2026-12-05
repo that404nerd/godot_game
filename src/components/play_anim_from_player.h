@@ -1,10 +1,9 @@
 #pragma once
 
-#include <godot_cpp/godot.hpp>
 #include <godot_cpp/classes/animation_player.hpp>
 
 #include "../globals.h"
-#include "./play_anim_component.h"
+#include "play_anim_component.h"
 
 using namespace godot;
 

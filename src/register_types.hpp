@@ -11,6 +11,7 @@
 #include "player.h"
 
 #include "managers/movement_manager.h"
+#include "managers/audio_manager.h"
 #include "managers/weapon_manager.h"
 #include "managers/ai_manager.h"
 

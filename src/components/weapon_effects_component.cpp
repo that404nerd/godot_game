@@ -1,7 +1,13 @@
 #include "weapon_effects_components.h"
-#include "character_component.h"
-#include "../managers/weapon_manager.h"
+
 #include "../player.h"
+#include "../resources/weapon.h"
+#include "character_component.h"
+#include "weapon_component.h"
+#include "character_component.h"
+#include "../singletons/event_bus.h"
+#include "../managers/weapon_manager.h"
+#include "../managers/movement_manager.h"
 
 void WeaponBobComponent::_init_data(const WeaponEffectsData& weaponEffectsData)
 {
@@ -317,10 +323,10 @@ void WeaponActionEffects::_bind_methods()
 {
   ClassDB::bind_method(D_METHOD("_on_weapon_fired", "currentWeapon", "characterComp"), &WeaponActionEffects::_on_weapon_fired);
   ClassDB::bind_method(D_METHOD("_on_weapon_switched", "currentWeapon", "characterComp"), &WeaponActionEffects::_on_weapon_switched);
-  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "skeleton3D", "characterComp"), &WeaponActionEffects::_on_weapon_reload_start);  
+  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "currentWeapon", "skeleton3D", "characterComp"), &WeaponActionEffects::_on_weapon_reload_start);  
 }
 
-void WeaponActionEffects::_on_weapon_reload_start(Skeleton3D* skeleton3D, CharacterComponent* characterComp)
+void WeaponActionEffects::_on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton3D, CharacterComponent* characterComp)
 {
   if(characterComp != m_Player)
     return;

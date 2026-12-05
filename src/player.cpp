@@ -1,8 +1,8 @@
 #include "player.h"
 
-Player::Player()
-{
-}
+#include "components/weapon_effects_components.h"
+#include "components/hitbox_component.h"
+#include "systems/input_command_system.h"
 
 void Player::_bind_methods()
 {

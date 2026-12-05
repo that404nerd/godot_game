@@ -1,5 +1,9 @@
 #include "weapon_states.h"
+
+#include "../resources/weapon.h"
 #include "../managers/weapon_manager.h"
+#include "../systems/input_command_system.h"
+#include "../components/ammo_component.h"
 
 BaseWeaponState::BaseWeaponState(WeaponStates weaponState, const WeaponStateData& weaponStateData)
   : State(static_cast<int>(weaponState)), m_WeaponManager(weaponStateData.weaponManager), m_WeaponStateMachine(weaponStateData.weaponStateMachine),
@@ -38,8 +42,11 @@ void WeaponIdleState::_enter()
 
 void WeaponIdleState::_update(double delta)
 {
+  ShootCommand& shoot_cmd = m_InputCmdSystem->get_shoot_command();
+
   if(m_ShootCmd.WantsToPressTrigger)
   {
+    shoot_cmd.WantsToPressTrigger = shoot_cmd.WantsToHoldTrigger = true;
     m_WeaponStateMachine->_change_state(static_cast<int>(WeaponStates::SHOOT));
   }
   

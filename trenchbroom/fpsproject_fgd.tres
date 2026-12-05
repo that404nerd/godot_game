@@ -10,10 +10,17 @@
 [ext_resource type="Resource" uid="uid://k0rorr1kpkgr" path="res://trenchbroom/fgd/model_entities/func_player_model_test.tres" id="7_v58lr"]
 [ext_resource type="Resource" uid="uid://de5o5ruuc60c0" path="res://trenchbroom/fgd/model_entities/func_metal_fence.tres" id="8_45mem"]
 [ext_resource type="Resource" uid="uid://cfqyx0axar0ud" path="res://trenchbroom/fgd/model_entities/func_garden_hose.tres" id="9_5tx5s"]
+[ext_resource type="Resource" uid="uid://5mxvd7nrbbis" path="res://trenchbroom/fgd/model_entities/func_large_pipe_base.tres" id="10_spk3p"]
+[ext_resource type="Resource" uid="uid://cc1q4mc3f4hkq" path="res://trenchbroom/fgd/model_entities/func_large_pipe_corner.tres" id="11_50lf0"]
+[ext_resource type="Resource" uid="uid://c2ehstikxqkr1" path="res://trenchbroom/fgd/model_entities/func_large_pipe_cross.tres" id="12_nxueb"]
+[ext_resource type="Resource" uid="uid://ftciaqbblr7q" path="res://trenchbroom/fgd/model_entities/func_large_sized_pipe_valve.tres" id="13_3hf5i"]
+[ext_resource type="Resource" uid="uid://2v5ljdgqo3mx" path="res://trenchbroom/fgd/model_entities/func_medium_pipe.tres" id="14_c0ly1"]
+[ext_resource type="Resource" uid="uid://b2jh33oxc56y6" path="res://trenchbroom/fgd/model_entities/func_medium_valve_pipe.tres" id="15_u8qbg"]
+[ext_resource type="Resource" uid="uid://bbj3ca1rj7rai" path="res://trenchbroom/fgd/model_entities/func_small_thickness_long_pipe.tres" id="16_gkyqi"]
 
 [resource]
 script = ExtResource("1_y4e8d")
 fgd_name = "FPSProject"
 base_fgd_files = Array[Resource]([ExtResource("1_egxrf")])
-entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("9_5tx5s")])
+entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("9_5tx5s"), ExtResource("10_spk3p"), ExtResource("11_50lf0"), ExtResource("12_nxueb"), ExtResource("13_3hf5i"), ExtResource("14_c0ly1"), ExtResource("15_u8qbg"), ExtResource("16_gkyqi")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

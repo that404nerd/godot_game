@@ -1,12 +1,10 @@
 #pragma once
 
 #include <godot_cpp/godot.hpp>
-
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/classes/collision_shape3d.hpp>
 
 #include "../globals.h"
-#include "../singletons/event_bus.h"
 
 using namespace godot;
 

@@ -1,7 +1,9 @@
 #include "character_component.h"
+
+#include "input_component.h"
+#include "weapon_component.h"
 #include "../managers/movement_manager.h"
 #include "../state_machines/movement_state_machine.h"
-#include "./weapon_component.h"
 #include "../managers/weapon_manager.h"
 #include "../state_machines/weapon_state_machine.h"
 #include "./weapon_effects_components.h"

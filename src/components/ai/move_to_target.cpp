@@ -1,5 +1,8 @@
 #include "move_to_target.h"
 
+#include "../../managers/ai_manager.h"
+#include "ai_character_component.h"
+
 void BTMoveToTarget::_setup()
 {
   m_AICharacterComp = Object::cast_to<AICharacterComponent>(get_agent());

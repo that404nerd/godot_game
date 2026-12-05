@@ -1,5 +1,10 @@
 #include "vision_component.h"
+
+#include "../../player.h"
+#include "../../dd3d_cpp_api.hpp"
+#include "../../singletons/event_bus.h"
 #include "../ai/ai_character_component.h"
+#include "detection_area_component.h"
 
 void VisionComponent::_init()
 {

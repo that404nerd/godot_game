@@ -12,15 +12,15 @@
 #include "bt/bt_player.h"
 #include "hsm/limbo_state.h"
 
-#include "state.h"
-#include "../resources/ai_behaviour_props.h"
-#include "../components/ai/ai_character_component.h"
-#include "../utils/damped_spring.h"
-#include "../systems/input_command_system.h"
-
-using namespace godot;
+#include "../globals.h"
 
 class AIStateMachine;
+class AICharacterComponent;
+class AIManager;
+class InputCommandSystem;
+class AIBehaviourProps;
+
+using namespace godot;
 
 class BaseAIState : public LimboState {
   GDCLASS(BaseAIState, LimboState);

@@ -7,13 +7,16 @@
 #include <godot_cpp/classes/curve2d.hpp>
 #include <godot_cpp/classes/skeleton3d.hpp>
 
+#include "../globals.h"
 #include "../utils/damped_spring.h"
-#include "../managers/movement_manager.h"
-#include "character_component.h"
-#include "weapon_component.h"
+#include "../resources/weapon.h"
 
 using namespace godot;
 
+class MovementManager;
+class WeaponComponent;
+class InputCommandSystem;
+class CharacterComponent;
 class WeaponManager;
 class Player;
 
@@ -159,7 +162,7 @@ public:
   void _init_data(const WeaponEffectsData& weaponEffectsData);
   void _update(double delta);
 
-  void _on_weapon_reload_start(Skeleton3D* skeleton3D, CharacterComponent* characterComp);
+  void _on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton3D, CharacterComponent* characterComp);
   void _on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* characterComp);
   void _on_weapon_fired(Ref<Weapon> currentWeapon, CharacterComponent* characterComp);
 

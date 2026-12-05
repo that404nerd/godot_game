@@ -1,4 +1,7 @@
 #include "step_handler_component.h"
+#include "character_component.h"
+#include "../states/movement_states.h"
+#include "../systems/input_command_system.h"
 
 StepHandlerComponent::StepHandlerComponent(StepHandlerData stepHandlerData) 
   : m_StepHandlerData(stepHandlerData) 
@@ -6,6 +9,11 @@ StepHandlerComponent::StepHandlerComponent(StepHandlerData stepHandlerData)
   ERR_FAIL_COND_MSG(!stepHandlerData.CharacterCompInst, "[StepHandler Component]: Character Component is null");
   ERR_FAIL_COND_MSG(!stepHandlerData.StairsAheadRaycast, "[StepHandler Component]: Stairs Ahead Raycast is null");
   ERR_FAIL_COND_MSG(!stepHandlerData.StairsBelowRaycast, "[StepHandler Component]: Stairs Below Raycast is null");
+}
+
+bool StepHandlerComponent::is_surface_too_steep(Vector3 normal) 
+{ 
+  return normal.angle_to(Vector3(0.0f, 1.0f, 0.0f)) > m_StepHandlerData.CharacterCompInst->get_floor_max_angle(); 
 }
 
 void StepHandlerComponent::_snap_down_to_stairs_check()

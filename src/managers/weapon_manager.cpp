@@ -1,5 +1,19 @@
 #include "weapon_manager.h"
 
+#include "../player.h"
+#include "../systems/input_command_system.h"
+#include "../state_machines/weapon_state_machine.h"
+#include "../components/ammo_component.h"
+#include "../components/weapon_component.h"
+#include "../components/hitbox_component.h"
+#include "../components/play_anim_component.h"
+#include "../components/physical_bone_hitbox.h"
+#include "../components/health_component.h"
+#include "../components/character_component.h"
+#include "../components/muzzle_flash_component.h"
+#include "../components/weapon_wrapper.h"
+#include "../singletons/event_bus.h"
+
 void WeaponManager::_init()
 {
   set_physics_process(false);
@@ -24,6 +38,18 @@ void WeaponManager::_init()
 
   print_line("Weapon Manager Initialized");
 }
+
+
+Node3D* WeaponManager::get_weapon_armature_node() { return m_WeaponWrapperInst->get_armature_node(); }
+int WeaponManager::get_current_weapon_ammo() { return m_AmmoComp->get_current_weapon_ammo(m_CurrentWeapon); }
+int WeaponManager::get_current_reserve_ammo() { return m_AmmoComp->get_current_weapon_reserve_ammo(m_CurrentWeapon); }
+StringName WeaponManager::get_current_weapon_name() { return m_CurrentWeapon->get_weaponName(); }
+
+bool WeaponManager::current_weapon_has_auto_reload() {
+  Ref<Weapon> currentWeapon = get_current_weapon();
+  return currentWeapon->get_auto_reload();
+}
+
 
 void WeaponManager::_init_weapons()
 {
@@ -410,7 +436,7 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_RELOAD) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_RELOAD))
   {
-    EventBus::get_singleton()->emit_signal("weapon_reload_start", m_Skeleton3D, get_owner());
+    EventBus::get_singleton()->emit_signal("weapon_reload_start", m_CurrentWeapon, m_Skeleton3D, get_owner());
   }
 }
 
@@ -518,8 +544,8 @@ void WeaponManager::_unequip_weapon()
 
 void WeaponManager::_shoot_weapon_start()
 {
-  ShootCommand& shoot_cmd = input_command_system->get_shoot_command();
-  shoot_cmd.WantsToPressTrigger = shoot_cmd.WantsToHoldTrigger = true;
+  // ShootCommand& shoot_cmd = input_command_system->get_shoot_command();
+  // shoot_cmd.WantsToPressTrigger = shoot_cmd.WantsToHoldTrigger = true;
 }
 
 void WeaponManager::_shoot_weapon(double delta)

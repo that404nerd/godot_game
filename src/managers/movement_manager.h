@@ -7,21 +7,22 @@
 #include <godot_cpp/classes/physics_test_motion_parameters3d.hpp>
 #include <godot_cpp/classes/physics_test_motion_result3d.hpp>
 #include <godot_cpp/classes/ray_cast3d.hpp>
+#include <godot_cpp/classes/collision_shape3d.hpp>
 #include <godot_cpp/classes/capsule_shape3d.hpp>
+#include <godot_cpp/classes/audio_stream_player3d.hpp>
 
-#include "../systems/input_command_system.h"
-#include "../components/character_component.h"
-#include "../components/input_component.h"
-#include "../components/step_handler_component.h"
-#include "../states/movement_states.h"
 #include "../utils/damped_spring.h"
-#include "../player.h"
+#include "../states/movement_states.h"
+#include "../globals.h"
 
-using namespace godot;
+class CharacterComponent;
+class InputCommandSystem;
+class StepHandlerComponent;
 
-struct MovementStateCtx;
 class MovementStateMachine;
 enum class MovementStates;
+
+using namespace godot;
 
 class MovementManager : public Node {
   GDCLASS(MovementManager, Node);
@@ -33,13 +34,22 @@ public:
 
 public:
   void _idle(double delta);
+
+  void _apply_bob(double delta);
+
+  void _walk_start();
   void _walk(double delta);
+  void _walk_end();
+
+  void _sprint_start();
   void _sprint(double delta);
   void _sprint_end();
 
+  void _jump_start();
   void _jump();
   void _jump_end();
 
+  void _fall_start();
   void _fall(double delta);
   void _fall_end();
 
@@ -74,6 +84,7 @@ public:
   bool IsJumpEnded() { return m_MovementStateCtx.IsJumpEnded; }
   bool IsFalling() { return m_MovementStateCtx.IsFalling; }
 
+  Vector2 get_bob_vector() { return m_BobVector; }
   MovementStateCtx& get_movement_state_ctx() { return m_MovementStateCtx; }
  
 private:
@@ -81,6 +92,11 @@ private:
   GD_DEFINE_PROPERTY(CharacterComponent*, character_component, nullptr);
   GD_DEFINE_PROPERTY(InputCommandSystem*, input_command_system, nullptr);
 
+  GD_DEFINE_PROPERTY(float, sprint_headbob_amp, 0.04f);
+  GD_DEFINE_PROPERTY(float, sprint_headbob_freq, 2.0f);
+  GD_DEFINE_PROPERTY(float, headbob_transition_value, 2.0f);
+  GD_DEFINE_PROPERTY(float, crouch_headbob_amp, 0.04f);
+  GD_DEFINE_PROPERTY(float, crouch_headbob_freq, 2.0f);
 private:
   RayCast3D *m_StairsBelowRaycast { nullptr }, *m_StairsAheadRayCast { nullptr };
   Ref<Tween> m_CrouchTween { nullptr };
@@ -92,11 +108,18 @@ private:
   StepHandlerComponent* m_StepHandlerComponent { nullptr };
 
 private:
-  MovementStateCtx m_MovementStateCtx;
+  MovementStateCtx m_MovementStateCtx {};
   DampedSpring m_DampedSpring {};
   Vector3 m_CrouchTranslateVel {};
 
+
+  float m_LastBobPosX { 0.0f };
+  int m_LastBobDirection { 0 };
+
+  float m_HeadbobTime { 0.0f };
   float m_FinalPos { 0.0f };
+
+  Vector2 m_BobVector { Vector2(0.0f, 0.0f) };
   Vector3 m_DashDir { Vector3(0.0f, 0.0f, 0.0f) };
   Vector3 m_OriginalHeadPosition { Vector3(0.0f, 0.0f, 0.0f) };
 };

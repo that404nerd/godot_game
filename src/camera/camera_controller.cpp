@@ -1,4 +1,7 @@
 #include "camera_controller.h"
+#include "../components/character_component.h"
+#include "../managers/movement_manager.h"
+#include "../systems/input_command_system.h"
 
 CameraController::CameraController() 
 {
@@ -55,35 +58,20 @@ void CameraController::_bind_methods()
   GD_BIND_PROPERTY(CameraController, slide_tilt_end_damping_ratio, Variant::FLOAT);
 
   ADD_GROUP("Headbob Settings", "");
-  GD_BIND_PROPERTY(CameraController, sprint_headbob_amp, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, sprint_headbob_freq, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, crouch_headbob_amp, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, crouch_headbob_freq, Variant::FLOAT);
   GD_BIND_PROPERTY(CameraController, headbob_transition_value, Variant::FLOAT);
 }
 
 void CameraController::_headbob_effect(double delta)
 {
-  bool onFloor = character_component->is_on_floor(); // so that bobbing doesn't occur during airborne states
-
-  float velocity = character_component->get_velocity().length(); 
-  m_HeadbobTime += velocity * onFloor * delta;
-
-  float x_bob = Math::cos(m_HeadbobTime * sprint_headbob_freq * 0.5f) * sprint_headbob_amp; 
-  float y_bob = Math::sin(m_HeadbobTime * sprint_headbob_freq) * sprint_headbob_amp;        
-
-  if(movement_manager->IsCrouching() && character_component->get_velocity().length() > 0.001f) {
-    x_bob = Math::cos(m_HeadbobTime * crouch_headbob_freq * 0.5f) * crouch_headbob_amp; 
-    y_bob = Math::sin(m_HeadbobTime * crouch_headbob_freq) * crouch_headbob_amp;        
-  }
-
   Vector3 currentPos = m_CharacterHead->get_position();
+
+  Vector2 bob_vector = movement_manager->get_bob_vector();
+
   m_HeadBobPos = Vector3(
-    Utils::exp_decay(currentPos.x, x_bob, headbob_transition_value, (float)delta),
-    Utils::exp_decay(currentPos.y, y_bob, headbob_transition_value, (float)delta), 
+    Utils::exp_decay(currentPos.x, bob_vector.x, headbob_transition_value, (float)delta),
+    Utils::exp_decay(currentPos.y, bob_vector.y, headbob_transition_value, (float)delta), 
     0.0f
   );
-  
 }
 
 void CameraController::_tilt_player(double delta)

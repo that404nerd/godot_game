@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b7khe2s865pte" path="res://assets/weapon_scenes/pistol.tscn" id="5_y4r1p"]
 [ext_resource type="Weapon" uid="uid://c6bcoxa876t4a" path="res://assets/weapon_resources/rifle_resource.tres" id="6_d2wvv"]
 [ext_resource type="PackedScene" uid="uid://1oiq6mop2pvk" path="res://assets/weapon_scenes/rifle.tscn" id="7_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://dusxy64opw1yx" path="res://assets/sounds/sfx/character/footsteps.ogg" id="7_fjrip"]
 [ext_resource type="Weapon" uid="uid://g6nbobyu2ifd" path="res://assets/weapon_resources/shotgun_resource.tres" id="8_jej6c"]
 [ext_resource type="PackedScene" uid="uid://lfo3x6xjd6h3" path="res://assets/weapon_scenes/shotgun.tscn" id="9_f1ej7"]
 
@@ -41,9 +42,10 @@ crouch_damping_ratio = 0.8
 slide_timer = 1.3
 slide_ang_freq = 30.0
 slide_damping_ratio = 0.5
-air_control_factor = 45.0
-ground_accel = 50.0
-ground_decel = 60.0
+max_air_move_speed = 8.0
+air_control_factor = 80.0
+ground_accel = 60.0
+ground_decel = 70.0
 collision_layer = 2
 collision_mask = 15
 velocity = Vector3(0, -689.29645, 0)
@@ -60,13 +62,10 @@ movement_manager = NodePath("../MovementManager")
 input_command_system = NodePath("../InputComponent")
 character_camera = NodePath("PlayerHead/WeaponActionsEffectHolder/PlayerCamera")
 character_component = NodePath("..")
-slide_fov = 85.0
+slide_fov = 100.0
 sprint_fov_zoom_out_transition_value = 4.0
 slide_tilt_angle = 3.0
 side_tilt_transition_value = 7.0
-sprint_headbob_amp = 0.1
-crouch_headbob_amp = 0.08
-crouch_headbob_freq = 3.0
 headbob_transition_value = 5.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
@@ -100,6 +99,18 @@ shape = SubResource("CapsuleShape3D_u8vuu")
 
 [node name="HitBoxComponent" type="HitBoxComponent" parent="." unique_id=320927936 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../DefaultPlayerCollider")
+
+[node name="Audio" type="Node3D" parent="." unique_id=1984875717]
+
+[node name="FootstepsAudio" type="AudioStreamPlayer3D" parent="Audio" unique_id=1597901482]
+stream = ExtResource("7_fjrip")
+volume_db = -20.0
+
+[node name="PistolShootPlayer" type="AudioStreamPlayer3D" parent="Audio" unique_id=1558827138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4882649, -0.81049716)
+
+[node name="PistolReloadPlayer" type="AudioStreamPlayer3D" parent="Audio" unique_id=261652972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4882649, -0.81049716)
 
 [node name="WeaponComponent" type="WeaponComponent" parent="." unique_id=1645035038]
 weapon_resource_list = Dictionary[Weapon, PackedScene]({
@@ -139,6 +150,8 @@ weapon_component = NodePath("../WeaponComponent")
 should_use_step_handler = true
 character_component = NodePath("..")
 input_command_system = NodePath("../InputComponent")
+sprint_headbob_freq = 0.2
+crouch_headbob_freq = 0.5
 unique_name_in_owner = true
 
 [node name="InputComponent" type="InputComponent" parent="." unique_id=1295549383]
@@ -155,3 +168,9 @@ healthComp = NodePath("../HealthComponent")
 
 [node name="HealthComponent" type="HealthComponent" parent="." unique_id=1634309217]
 max_health = 100.0
+
+[node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("footsteps_player", "pistol_shoot_player", "pistol_reload_player", "movement_manager")]
+footsteps_player = NodePath("../Audio/FootstepsAudio")
+pistol_shoot_player = NodePath("../Audio/PistolShootPlayer")
+pistol_reload_player = NodePath("../Audio/PistolReloadPlayer")
+movement_manager = NodePath("../MovementManager")

@@ -28,7 +28,7 @@ sh build.sh
 ```
 
 Weapons and Rigs from Sketchfab:
-- [Pistol](https://sketchfab.com/3d-models/pistol-animated-f4d14fe2e7d94070afe730ab99458714)
+- [Pistol](https://sketchfab.com/3d-models/animatedpistol-d52bd01ee951440294a73c40c830a541)
 - [Rifle](https://sketchfab.com/3d-models/fps-ak-74m-animations-94be8385c402474cacd39bc096c6ca14)
 - [Shotgun](https://sketchfab.com/3d-models/animated-shotgun-e048ba220f9e49c29a3e808cddc22a0a)
 

@@ -1,6 +1,10 @@
 #include "movement_states.h"
+
 #include "../state_machines/movement_state_machine.h"
 #include "../managers/movement_manager.h"
+#include "../components/character_component.h"
+#include "../singletons/event_bus.h"
+#include "../systems/input_command_system.h"
 
 BaseMovementState::BaseMovementState(MovementStates movementState, const MovementStateData& movementStateData)
     : State(static_cast<int>(movementState)), m_MovementStateMachine(movementStateData.MovementStateMachineInst),
@@ -106,6 +110,7 @@ void WalkMovementState::_physics_update(double delta)
 
 void WalkMovementState::_exit() 
 {
+  m_MovementManager->_walk_end();
 }
 
 

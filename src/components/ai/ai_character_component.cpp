@@ -1,5 +1,8 @@
 #include "ai_character_component.h"
+
 #include "../../managers/ai_manager.h"
+#include "../../resources/ai_behaviour_props.h"
+#include "vision_component.h"
 
 void AICharacterComponent::_ready()
 {
@@ -21,10 +24,6 @@ void AICharacterComponent::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(AICharacterComponent, LimboState, initial_state, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AICharacterComponent, BTPlayer, bt_player_inst, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
-}
-
-void AICharacterComponent::_unhandled_input(const Ref<InputEvent>& event)
-{
 }
 
 void AICharacterComponent::_process(double delta)

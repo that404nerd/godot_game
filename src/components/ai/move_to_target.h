@@ -4,8 +4,10 @@
 
 #include <bt/tasks/bt_action.h>
 
-#include "../../managers/ai_manager.h"
-#include "ai_character_component.h"
+#include "../../globals.h"
+
+class AICharacterComponent;
+class AIManager;
 
 using namespace godot;
 

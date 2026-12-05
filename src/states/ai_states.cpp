@@ -1,5 +1,10 @@
 #include "ai_states.h"
+
 #include "../managers/ai_manager.h"
+#include "../resources/ai_behaviour_props.h"
+#include "../components/ai/ai_character_component.h"
+#include "../utils/damped_spring.h"
+#include "../systems/input_command_system.h"
 
 void BaseAIState::_setup()
 {

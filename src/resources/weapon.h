@@ -3,6 +3,8 @@
 #include <godot_cpp/godot.hpp>
 #include <godot_cpp/classes/resource.hpp>
 #include <godot_cpp/classes/packed_scene.hpp>
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/classes/audio_stream_player3d.hpp>
 #include <godot_cpp/classes/node3d.hpp>
 #include <godot_cpp/classes/animation_player.hpp>
 
@@ -82,6 +84,8 @@ private:
   GD_DEFINE_PROPERTY(float, recoil_damping_ratio, 0.5f); 
 
   GD_DEFINE_PROPERTY(Ref<Curve>, damage_curve, nullptr);
+  GD_DEFINE_PROPERTY(Ref<AudioStream>, shoot_audio_stream, nullptr);
+  GD_DEFINE_PROPERTY(Ref<AudioStream>, reload_audio_stream, nullptr);
   GD_DEFINE_PROPERTY(WeaponType, weapon_type, WeaponType::MANUAL);
 
   GD_DEFINE_PROPERTY(float, weaponSwayAngularFreq, 0.0f);

@@ -8,6 +8,11 @@
 
 config_version=5
 
+[addons]
+
+csg_blockout/material_preset=0
+csg_blockout/openings/add_frame=true
+
 [ambientcg]
 
 extract_path="res://assets/textures"

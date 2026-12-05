@@ -2,11 +2,16 @@
 
 #include <godot_cpp/godot.hpp>
 
+#include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/variant/vector3.hpp>
+#include <godot_cpp/classes/physics_test_motion_result3d.hpp>
 #include <godot_cpp/classes/physics_test_motion_parameters3d.hpp>
+#include <godot_cpp/classes/ray_cast3d.hpp>
 
-#include "./character_component.h"
-#include "../states/movement_states.h"
+class CharacterComponent;
+enum class MovementStates;
+struct MovementStateCtx;
+struct MoveCommand;
 
 using namespace godot;
 
@@ -25,7 +30,7 @@ public:
 
   StepHandlerComponent(StepHandlerData stepHandlerData);
 
-  bool is_surface_too_steep(Vector3 normal) { return normal.angle_to(Vector3(0.0f, 1.0f, 0.0f)) > m_StepHandlerData.CharacterCompInst->get_floor_max_angle(); };
+  bool is_surface_too_steep(Vector3 normal);
   bool _run_body_test_motion(Transform3D from, Vector3 motion, Ref<PhysicsTestMotionResult3D> result);
 
   void _snap_down_to_stairs_check();

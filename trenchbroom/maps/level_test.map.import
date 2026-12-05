@@ -1,7 +1,7 @@
 [remap]
 
 importer="func_godot.map"
-type="Resource"
+type="QuakeMapFile"
 uid="uid://cn5wqrskkp4mj"
 path="res://.godot/imported/level_test.map-1d50041bc277f52b770763386218469d.tres"
 

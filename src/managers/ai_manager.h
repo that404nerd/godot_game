@@ -12,16 +12,19 @@
 #include "godot_cpp/classes/two_bone_ik3d.hpp"
 
 #include "blackboard/blackboard.h"
+#include "bt/tasks/bt_task.h"
 #include "hsm/limbo_hsm.h"
-
-#include "../systems/input_command_system.h"
-#include "../components/health_component.h"
-#include "../components/ai/ai_character_component.h"
-#include "../managers/weapon_manager.h"
-#include "../components/ammo_component.h"
-#include "../components/ai/vision_component.h"
-
 #include "environment_query3d.h"
+
+#include "../resources/ai_behaviour_props.h"
+#include "../globals.h"
+
+class AICharacterComponent;
+class VisionComponent;
+class HealthComponent;
+class InputCommandSystem;
+class AmmoComponent;
+class Player;
 
 using namespace godot;
 

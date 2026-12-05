@@ -1,4 +1,5 @@
 #include "physical_bone_hitbox.h"
+#include "./hitbox_component.h"
 
 void PhysicalBoneHitbox::_ready()
 {

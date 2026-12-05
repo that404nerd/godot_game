@@ -1,9 +1,13 @@
 #pragma once
 
 #include <godot_cpp/godot.hpp>
-
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/classes/skeleton3d.hpp>
+#include <godot_cpp/classes/marker3d.hpp>
 #include <godot_cpp/classes/camera3d.hpp>
+#include <godot_cpp/classes/curve.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
+#include <godot_cpp/classes/packed_scene.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/decal.hpp>
 #include <godot_cpp/classes/area3d.hpp>
@@ -12,24 +16,22 @@
 #include <godot_cpp/classes/standard_material3d.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 
-#include "../systems/input_command_system.h"
-#include "../components/ammo_component.h"
-#include "../components/physical_bone_hitbox.h"
-#include "../components/character_component.h"
-#include "../components/muzzle_flash_component.h"
-#include "../components/weapon_component.h"
-#include "../components/weapon_wrapper.h"
-#include "../components/health_component.h"
-#include "../components/play_anim_component.h"
-
 #include "../dd3d_cpp_api.hpp"
 
 #include "../globals.h"
-#include "../singletons/event_bus.h"
-#include "../state_machines/movement_state_machine.h"
-#include "../resources/weapon.h"
 #include "../states/weapon_states.h"
-#include "../state_machines/weapon_state_machine.h"
+#include "../components/ammo_component.h"
+
+class Player;
+class Weapon;
+class WeaponStateMachine;
+class PlayAnimComponent;
+class HealthComponent;
+class WeaponComponent;
+class InputCommandSystem;
+class CharacterComponent;
+class MuzzleFlashComponent;
+class WeaponWrapper;
 
 using namespace godot;
 
@@ -76,23 +78,20 @@ public:
   bool IsShooting() { return m_WeaponStateCtx.IsShooting; }
   bool IsReloading() { return m_WeaponStateCtx.IsReloading; }
 
-  bool current_weapon_has_auto_reload() {
-    Ref<Weapon> currentWeapon = get_current_weapon();
-    return currentWeapon->get_auto_reload();
-  }
+  bool current_weapon_has_auto_reload();
 
   WeaponStateContext& get_weapon_state_ctx() { return m_WeaponStateCtx; }
   float get_time_between_shots() { return m_TimeBetweenShots; }
 
-  int get_current_weapon_ammo() { return m_AmmoComp->get_current_weapon_ammo(m_CurrentWeapon); }
-  int get_current_reserve_ammo() { return m_AmmoComp->get_current_weapon_reserve_ammo(m_CurrentWeapon); }
-  StringName get_current_weapon_name() { return m_CurrentWeapon->get_weaponName(); }
+  int get_current_weapon_ammo();
+  int get_current_reserve_ammo();
+  StringName get_current_weapon_name();
 
   Ref<Weapon> get_current_weapon() { return m_CurrentWeapon; }
   Ref<Curve> get_current_weapon_damage_curve() { return m_DamageCurve; };
 
   AmmoComponent* get_ammo_component() { return m_AmmoComp; };
-  Node3D* get_weapon_armature_node() { return m_WeaponWrapperInst->get_armature_node(); }
+  Node3D* get_weapon_armature_node();
   Skeleton3D* get_armature_skeleton() { return m_Skeleton3D; }
 
   WeaponWrapper* get_weapon_wrapper_inst() { return m_WeaponWrapperInst; }

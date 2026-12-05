@@ -8,7 +8,12 @@
 #include <godot_cpp/classes/camera3d.hpp>
 
 #include "../globals.h"
-#include "../state_machines/movement_state_machine.h"
+#include "../utils/damped_spring.h"
+
+class MovementStateMachine;
+class InputCommandSystem;
+class CharacterComponent;
+class MovementManager;
 
 using namespace godot;
 
@@ -50,11 +55,7 @@ private:
   GD_DEFINE_PROPERTY(float, slide_tilt_end_ang_freq, 25.0f);
   GD_DEFINE_PROPERTY(float, slide_tilt_end_damping_ratio, 0.4f);
 
-  GD_DEFINE_PROPERTY(float, sprint_headbob_amp, 0.04f);
-  GD_DEFINE_PROPERTY(float, sprint_headbob_freq, 2.0f);
   GD_DEFINE_PROPERTY(float, headbob_transition_value, 2.0f);
-  GD_DEFINE_PROPERTY(float, crouch_headbob_amp, 0.04f);
-  GD_DEFINE_PROPERTY(float, crouch_headbob_freq, 2.0f);
 
 private:
   Node3D* m_CharacterHead { nullptr };

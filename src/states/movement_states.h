@@ -4,15 +4,15 @@
 #include <godot_cpp/classes/property_tweener.hpp>
 
 #include "state.h"
-#include "../components/character_component.h"
-#include "../singletons/event_bus.h"
 
-using namespace godot;
-
+class InputCommandSystem;
 class MovementManager;
 class MovementStateMachine;
+struct MoveCommand;
 struct MovementStateData;
 enum class MovementStates;
+
+using namespace godot;
 
 // This struct contains data that is persistent and depends on the state of the character
 struct MovementStateCtx
@@ -29,6 +29,7 @@ struct MovementStateCtx
   float SlideTimer = 0.0f;
 
   bool IsSprinting = false;
+  bool IsWalking = false;
   bool IsCrouching = false;
 
   bool IsFalling = false;
