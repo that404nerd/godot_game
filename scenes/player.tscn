@@ -106,12 +106,6 @@ hitboxCollider = NodePath("../DefaultPlayerCollider")
 stream = ExtResource("7_fjrip")
 volume_db = -20.0
 
-[node name="PistolShootPlayer" type="AudioStreamPlayer3D" parent="Audio" unique_id=1558827138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4882649, -0.81049716)
-
-[node name="PistolReloadPlayer" type="AudioStreamPlayer3D" parent="Audio" unique_id=261652972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4882649, -0.81049716)
-
 [node name="WeaponComponent" type="WeaponComponent" parent="." unique_id=1645035038]
 weapon_resource_list = Dictionary[Weapon, PackedScene]({
 ExtResource("4_ur7pv"): ExtResource("5_y4r1p"),
@@ -169,8 +163,6 @@ healthComp = NodePath("../HealthComponent")
 [node name="HealthComponent" type="HealthComponent" parent="." unique_id=1634309217]
 max_health = 100.0
 
-[node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("footsteps_player", "pistol_shoot_player", "pistol_reload_player", "movement_manager")]
+[node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("footsteps_player", "movement_manager")]
 footsteps_player = NodePath("../Audio/FootstepsAudio")
-pistol_shoot_player = NodePath("../Audio/PistolShootPlayer")
-pistol_reload_player = NodePath("../Audio/PistolReloadPlayer")
 movement_manager = NodePath("../MovementManager")

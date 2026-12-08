@@ -374,5 +374,5 @@ void MovementManager::_dash(double delta)
 MovementManager::~MovementManager()
 {
   if(m_StepHandlerComponent)
-    memfree(m_StepHandlerComponent);
+    memdelete(m_StepHandlerComponent);
 }

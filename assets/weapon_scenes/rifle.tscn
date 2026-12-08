@@ -2,8 +2,10 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://dcy4abfxytyuu" path="res://assets/weapon_resources/animations/rifle_anim.tres" id="1_2qp15"]
 [ext_resource type="Texture2D" uid="uid://cxdkbrffculfy" path="res://assets/meshes/weapons/rifle/gun_rifle_Image.png" id="1_xwf5d"]
+[ext_resource type="AudioStream" uid="uid://chovebhjnk0y2" path="res://assets/sounds/sfx/guns/rifle/rifle_shoot.mp3" id="2_2qp15"]
 [ext_resource type="Texture2D" uid="uid://ofemxogd62kt" path="res://assets/meshes/weapons/rifle/textures/ak74m_AlbedoTransparency.png" id="2_dycod"]
 [ext_resource type="Texture2D" uid="uid://d7bn86yuywbk" path="res://assets/meshes/weapons/rifle/textures/ak74m_AO.png" id="3_74nu3"]
+[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/guns/rifle/rifle_reload.mp3" id="3_nkql2"]
 [ext_resource type="Texture2D" uid="uid://ds860vabe8o4" path="res://assets/meshes/weapons/rifle/textures/ak74m_Metallic.png" id="4_ptx4k"]
 [ext_resource type="Texture2D" uid="uid://0atc8nrbk5ul" path="res://assets/meshes/weapons/rifle/textures/ak74m_Normal.png" id="5_2qp15"]
 [ext_resource type="Texture2D" uid="uid://cdwgwsuha1y2c" path="res://assets/meshes/weapons/rifle/textures/ak74m_Roughness.png" id="6_nkql2"]
@@ -397,6 +399,13 @@ ao_texture = ExtResource("3_74nu3")
 
 [node name="WeaponWrapper" type="WeaponWrapper" parent="." unique_id=796484657 node_paths=PackedStringArray("armature_node", "muzzle_point_marker", "muzzle_flash_component", "armature_skeleton", "weapon_anim_player", "play_anim_component")]
 mesh_instances = [NodePath("gun_rifle/Armature/Skeleton3D/Ak"), NodePath("gun_rifle/Armature/Skeleton3D/arms"), NodePath("gun_rifle/Armature/Skeleton3D/Mag_2")]
+audio_players = Dictionary[StringName, NodePath]({
+&"equip_audio": NodePath(""),
+&"reload_audio": NodePath("AudioHolders/RifleReloadPlayer"),
+&"shoot_audio": NodePath("AudioHolders/RifleShootPlayer"),
+&"unequip_audio": NodePath("")
+})
+is_init = true
 armature_node = NodePath("gun_rifle/Armature")
 muzzle_point_marker = NodePath("gun_rifle/Armature/MuzzleMarker")
 muzzle_flash_component = NodePath("gun_rifle/Armature/MuzzleFlashComponent")
@@ -419,6 +428,15 @@ anim_list = Dictionary[StringName, StringName]({
 &"shoot_anim": &"rifle_shoot",
 &"unequip_anim": &"rifle_unequip"
 })
+
+[node name="AudioHolders" type="Node3D" parent="WeaponWrapper" unique_id=1096595345]
+transform = Transform3D(1, 0, 0, 1.110223e-16, 1, 5.0681285e-16, -5.684342e-14, 1.5007222e-16, 1, 0, 0, 0)
+
+[node name="RifleShootPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1024071735]
+stream = ExtResource("2_2qp15")
+
+[node name="RifleReloadPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1131666747]
+stream = ExtResource("3_nkql2")
 
 [node name="gun_rifle" type="Node3D" parent="WeaponWrapper" unique_id=82778980]
 transform = Transform3D(-0.3, 0, -2.6226834e-08, 0, 0.3, 0, 2.6226834e-08, 0, -0.3, 0.035, -0.089, -0.039)

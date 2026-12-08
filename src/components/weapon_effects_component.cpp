@@ -321,18 +321,19 @@ void WeaponActionEffects::_init_data(const WeaponEffectsData& weaponEffectsData)
 
 void WeaponActionEffects::_bind_methods()
 {
-  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "currentWeapon", "characterComp"), &WeaponActionEffects::_on_weapon_fired);
-  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "currentWeapon", "characterComp"), &WeaponActionEffects::_on_weapon_switched);
-  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "currentWeapon", "skeleton3D", "characterComp"), &WeaponActionEffects::_on_weapon_reload_start);  
+  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "wepData"), &WeaponActionEffects::_on_weapon_fired);
+  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "weapon", "owner"), &WeaponActionEffects::_on_weapon_switched);
+  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "wepData", "skeleton3D"), &WeaponActionEffects::_on_weapon_reload_start);  
 }
 
-void WeaponActionEffects::_on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton3D, CharacterComponent* characterComp)
+void WeaponActionEffects::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton3D)
 {
-  if(characterComp != m_Player)
+  if(wepData->owner != m_Player)
     return;
 
   StringName boneName = m_CurrentWeapon->get_weaponReloadRootBoneName();
   m_BoneID = skeleton3D->find_bone(boneName);
+
   if(m_BoneID == -1)
   {
     print_error("Bone ID is not valid!");
@@ -340,17 +341,17 @@ void WeaponActionEffects::_on_weapon_reload_start(Ref<Weapon> currentWeapon, Ske
   m_CurrentSkeleton = skeleton3D;
 }
 
-void WeaponActionEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* characterComp)
+void WeaponActionEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* owner)
 {
   m_CurrentWeapon = currentWeapon;
 }
 
-void WeaponActionEffects::_on_weapon_fired(Ref<Weapon> currentWeapon, CharacterComponent* characterComp)
+void WeaponActionEffects::_on_weapon_fired(WeaponEventData* wepData)
 {
-  if(characterComp != m_Player)
+  if(wepData->owner != m_Player)
     return;
 
-  m_RecoilVel = currentWeapon->get_recoilVector();
+  m_RecoilVel = wepData->currentWeapon->get_recoilVector();
 }
 
 void WeaponActionEffects::_weapon_recoil_effect(double delta)
@@ -453,7 +454,6 @@ void WeaponEffects::_update_data(Ref<Weapon> currentWeapon)
 
 void WeaponEffects::_update(double delta)
 {
-
   if(Input::get_singleton()->get_mouse_mode() == Input::MOUSE_MODE_CAPTURED)
   {
     m_MouseVel = Vector3(input_command_system->get_mouse_vel().x, input_command_system->get_mouse_vel().y, 0.0f);

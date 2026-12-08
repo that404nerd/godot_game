@@ -15,6 +15,7 @@
 #include <godot_cpp/classes/base_material3d.hpp>
 #include <godot_cpp/classes/standard_material3d.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/audio_stream_player3d.hpp>
 
 #include "../dd3d_cpp_api.hpp"
 
@@ -35,6 +36,13 @@ class WeaponWrapper;
 
 using namespace godot;
 
+struct WeaponEventData : public Object
+{
+  Ref<Weapon> currentWeapon;
+  AudioStreamPlayer3D* audioStreamNode;
+  Node* owner;
+};
+
 class WeaponManager : public Node {
 
   GDCLASS(WeaponManager, Node);
@@ -43,6 +51,8 @@ public:
   void _init();
   void _update(double delta);
   void _physics_update(double delta);
+
+  ~WeaponManager();
 
 public:
 
@@ -125,6 +135,8 @@ private:
   MuzzleFlashComponent* m_MuzzleComp { nullptr };
   
   Skeleton3D* m_Skeleton3D { nullptr };
+
+  WeaponEventData* m_WeaponEventData { nullptr };
 
 private:
   float m_TimeBetweenShots { 0.0f };

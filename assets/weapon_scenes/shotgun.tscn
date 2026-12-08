@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://lfo3x6xjd6h3"]
 
+[ext_resource type="AudioStream" uid="uid://cy0gib7trnjjy" path="res://assets/sounds/sfx/guns/shotgun/shotgun_shoot.mp3" id="1_pv1oe"]
 [ext_resource type="Texture2D" uid="uid://cb2r38p6fmb3m" path="res://assets/meshes/weapons/shotgun/gun_shotgun_Image.png" id="1_sun5c"]
 [ext_resource type="Texture2D" uid="uid://cy6hk1asydfqv" path="res://assets/meshes/weapons/shotgun/textures/ammo_albedo.png" id="2_iuvhe"]
+[ext_resource type="AudioStream" uid="uid://dqliqpdqsrcog" path="res://assets/sounds/sfx/guns/shotgun/shotgun_reload.mp3" id="2_pv1oe"]
 [ext_resource type="Texture2D" uid="uid://c527llq2p64n5" path="res://assets/meshes/weapons/shotgun/textures/ammo_ao.png" id="3_5blxk"]
 [ext_resource type="Texture2D" uid="uid://b5gk00fihjxx4" path="res://assets/meshes/weapons/shotgun/textures/ammo_metallic.png" id="4_hnpij"]
 [ext_resource type="Texture2D" uid="uid://ce03ymqlhmwyj" path="res://assets/meshes/weapons/shotgun/textures/ammo_normal.png" id="5_pv1oe"]
@@ -3690,6 +3692,13 @@ blend_shape_mode = 0
 
 [node name="WeaponWrapper" type="WeaponWrapper" parent="." unique_id=1829011072 node_paths=PackedStringArray("armature_node", "muzzle_point_marker", "muzzle_flash_component", "armature_skeleton", "weapon_anim_player", "play_anim_component")]
 mesh_instances = [NodePath("gun_shotgun/Armature/Skeleton3D/shotgun_ammo"), NodePath("gun_shotgun/Armature/Skeleton3D/hardknuckle"), NodePath("gun_shotgun/Armature/Skeleton3D/shotgun"), NodePath("gun_shotgun/Armature/Skeleton3D/shotgun_pump"), NodePath("gun_shotgun/Armature/Skeleton3D/sleeve")]
+audio_players = Dictionary[StringName, NodePath]({
+&"equip_audio": NodePath(""),
+&"reload_audio": NodePath("AudioHolders/ShotgunReloadPlayer"),
+&"shoot_audio": NodePath("AudioHolders/ShotgunShootPlayer"),
+&"unequip_audio": NodePath("")
+})
+is_init = true
 armature_node = NodePath("gun_shotgun/Armature")
 muzzle_point_marker = NodePath("gun_shotgun/Armature/MuzzleMarker")
 muzzle_flash_component = NodePath("gun_shotgun/Armature/MuzzleFlashComponent")
@@ -3712,6 +3721,15 @@ anim_list = Dictionary[StringName, StringName]({
 &"shoot_anim": &"shotgun_shoot",
 &"unequip_anim": &"shotgun_unequip"
 })
+
+[node name="AudioHolders" type="Node3D" parent="WeaponWrapper" unique_id=2107574909]
+transform = Transform3D(1, 0, 0, 1.110223e-16, 1, 5.0681285e-16, -5.684342e-14, 1.5007222e-16, 1, 0, 0, 0)
+
+[node name="ShotgunShootPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1001572073]
+stream = ExtResource("1_pv1oe")
+
+[node name="ShotgunReloadPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1361305474]
+stream = ExtResource("2_pv1oe")
 
 [node name="gun_shotgun" type="Node3D" parent="WeaponWrapper" unique_id=2000760311]
 transform = Transform3D(-0.6, 0, -9.059749e-08, 0, 0.6, 0, 9.059749e-08, 0, -0.6, 0.022, -0.377, 0.033)

@@ -31,7 +31,8 @@ void WeaponManager::_init()
   // Init the weapon wrapper instance nodes
   _init_weapon_manager_data();
 
-  m_AmmoComp = memnew(AmmoComponent());
+  m_WeaponEventData = memnew(WeaponEventData);
+  m_AmmoComp = memnew(AmmoComponent);
   add_child(m_AmmoComp);
 
   m_AmmoComp->_init_data(weapon_component->get_weapon_res_list());
@@ -426,7 +427,12 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
 
     _calculate_ray_intersection();
     _generate_decal();
-    EventBus::get_singleton()->emit_signal("weapon_fired", m_CurrentWeapon, get_owner());
+
+    m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::SHOOT);
+    m_WeaponEventData->owner = get_owner();
+
+    EventBus::get_singleton()->emit_signal("weapon_fired", m_WeaponEventData);
   }
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_EQUIP) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_EQUIP))
@@ -436,7 +442,11 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_RELOAD) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_RELOAD))
   {
-    EventBus::get_singleton()->emit_signal("weapon_reload_start", m_CurrentWeapon, m_Skeleton3D, get_owner());
+    m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::RELOAD);
+    m_WeaponEventData->owner = get_owner();
+
+    EventBus::get_singleton()->emit_signal("weapon_reload_start", m_WeaponEventData, m_Skeleton3D);
   }
 }
 
@@ -648,6 +658,7 @@ void WeaponManager::_reload_weapon()
 void WeaponManager::_weapon_unequip_over()
 {
   weapon_component->set_current_weapon_res(weapon_component->get_next_weapon());
+
   EventBus::get_singleton()->emit_signal("weapon_switched", weapon_component->get_current_weapon_res(), get_owner());
 }
 
@@ -690,4 +701,13 @@ void WeaponManager::_switch_weapon_data(int weaponIndex)
   weapon_component->set_next_weapon(next_weapon);
   weapon_component->set_next_weapon_name(next_weapon->get_weaponName());
   m_WeaponIndex = weaponIndex;
+}
+
+WeaponManager::~WeaponManager()
+{
+  if(m_WeaponEventData)
+  {
+    memdelete(m_WeaponEventData);
+    m_WeaponEventData = nullptr;
+  }
 }

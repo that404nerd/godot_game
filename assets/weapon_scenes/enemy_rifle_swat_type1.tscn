@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://c2mvgb8b6nuk5"]
 
 [ext_resource type="Texture2D" uid="uid://du0kcanripneo" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/enemy_operative_rifle_Image.png" id="1_8apaq"]
+[ext_resource type="AudioStream" uid="uid://chovebhjnk0y2" path="res://assets/sounds/sfx/guns/rifle/rifle_shoot.mp3" id="1_gj14b"]
+[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/guns/rifle/rifle_reload.mp3" id="2_cg1ea"]
 [ext_resource type="Material" uid="uid://degq8qg0teo2c" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_body.tres" id="2_yh23j"]
 [ext_resource type="Material" uid="uid://cp20v4ksgfu6q" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_silencer.tres" id="3_gj14b"]
 [ext_resource type="Material" uid="uid://d06p75337fu77" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_scope.tres" id="4_cg1ea"]
@@ -179,11 +181,27 @@ transform = Transform3D(1.1350494e-09, 1.0000002, 2.3841858e-07, 6.109476e-07, -
 
 [node name="WeaponWrapper" type="WeaponWrapper" parent="." unique_id=1681881635 node_paths=PackedStringArray("armature_node", "muzzle_point_marker", "muzzle_flash_component", "armature_skeleton")]
 mesh_instances = [NodePath("gun_rifle/Armature/Skeleton3D/ACRRifle"), NodePath("gun_rifle/Armature/GunTargets/RightHandTarget"), NodePath("gun_rifle/Armature/GunTargets/LeftHandTarget")]
+audio_players = Dictionary[StringName, NodePath]({
+&"equip_audio": NodePath(""),
+&"reload_audio": NodePath("AudioHolders/RifleReloadPlayer"),
+&"shoot_audio": NodePath("AudioHolders/RifleShootPlayer"),
+&"unequip_audio": NodePath("")
+})
 anim_component_required = false
+is_init = true
 armature_node = NodePath("gun_rifle/Armature")
 muzzle_point_marker = NodePath("gun_rifle/Armature/MuzzleMarker")
 muzzle_flash_component = NodePath("gun_rifle/Armature/MuzzleFlashComponent")
 armature_skeleton = NodePath("gun_rifle/Armature/Skeleton3D")
+
+[node name="AudioHolders" type="Node3D" parent="WeaponWrapper" unique_id=36028566]
+transform = Transform3D(1, 0, 0, 1.110223e-16, 1, 5.0681285e-16, -5.684342e-14, 1.5007222e-16, 1, 0, 0, 0)
+
+[node name="RifleShootPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1288889886]
+stream = ExtResource("1_gj14b")
+
+[node name="RifleReloadPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=767188076]
+stream = ExtResource("2_cg1ea")
 
 [node name="gun_rifle" type="Node3D" parent="WeaponWrapper" unique_id=1074308750]
 transform = Transform3D(0.69999975, -9.313229e-09, -7.450583e-09, 9.313226e-09, 0.7, -1.7347243e-16, 7.450581e-09, 7.43453e-17, 0.7, -0.059175722, 0.024145842, -0.10150996)

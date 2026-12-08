@@ -13,6 +13,7 @@
 
 using namespace godot;
 
+struct WeaponEventData;
 class MovementManager;
 class WeaponComponent;
 class InputCommandSystem;
@@ -162,9 +163,9 @@ public:
   void _init_data(const WeaponEffectsData& weaponEffectsData);
   void _update(double delta);
 
-  void _on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton3D, CharacterComponent* characterComp);
-  void _on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* characterComp);
-  void _on_weapon_fired(Ref<Weapon> currentWeapon, CharacterComponent* characterComp);
+  void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton3D);
+  void _on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* owner);
+  void _on_weapon_fired(WeaponEventData* wepData);
 
   void _weapon_recoil_effect(double delta);
   void _weapon_reload_effect(double delta);

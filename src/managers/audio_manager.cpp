@@ -13,36 +13,36 @@ void AudioManager::_ready()
 void AudioManager::_bind_methods()
 {
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, footsteps_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, pistol_shoot_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, pistol_reload_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, MovementManager, movement_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
-  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "currentWeapon", "owner"), &AudioManager::_on_weapon_fired);
-  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "currentWeapon", "skeleton", "owner"), &AudioManager::_on_weapon_reload_start);
+  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "wepData"), &AudioManager::_on_weapon_fired);
+  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "wepData", "skeleton"), &AudioManager::_on_weapon_reload_start);
 }
 
-void AudioManager::_on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton, Node *owner)
+void AudioManager::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton)
 {
-  if(!pistol_reload_player)
+  m_AudioStreamNode = wepData->audioStreamNode;
+
+  if(!m_AudioStreamNode)
   {
     print_error("Reload sound invalid!");
     return;
   }
 
-  pistol_reload_player->set_stream(currentWeapon->get_reload_audio_stream());
-  pistol_reload_player->play();
+  m_AudioStreamNode->play();
 }
 
-void AudioManager::_on_weapon_fired(Ref<Weapon> currentWeapon, Node* owner)
+void AudioManager::_on_weapon_fired(WeaponEventData* wepData)
 {
-  if(!pistol_shoot_player)
+  m_AudioStreamNode = wepData->audioStreamNode;
+
+  if(!m_AudioStreamNode)
   {
-    print_error("Shoot sound invalid!");
+    print_error(wepData->owner, ": Shoot sound invalid!");
     return;
   }
 
-  pistol_shoot_player->set_stream(currentWeapon->get_shoot_audio_stream());
-  pistol_shoot_player->play();
+  m_AudioStreamNode->play();
 }
 
 void AudioManager::_play_footsteps_sound(double delta)
@@ -77,4 +77,10 @@ void AudioManager::_play_footsteps_sound(double delta)
 void AudioManager::_process(double delta)
 {
   _play_footsteps_sound(delta);
+}
+
+void AudioManager::_exit_tree()
+{
+  if(m_AudioStreamNode)
+    m_AudioStreamNode->queue_free();
 }

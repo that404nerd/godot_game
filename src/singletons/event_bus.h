@@ -1,10 +1,12 @@
 #pragma once
 
 #include <godot_cpp/godot.hpp>
+#include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/core/object.hpp>
 #include <godot_cpp/classes/ref.hpp>
 
 using namespace godot;
+
 
 class EventBus : public Object {
   GDCLASS(EventBus, Object);

@@ -1,18 +1,15 @@
 #pragma once
 
+#include <godot_cpp/godot.hpp>
 #include <godot_cpp/core/math.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/property_info.hpp>
 #include <godot_cpp/core/print_string.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string_name.hpp>
-#include <godot_cpp/godot.hpp>
 #include <godot_cpp/templates/list.hpp>
 
 #include <magic_enum/magic_enum.hpp>
-
-#include <iostream>
-#include <functional>
 
 using namespace godot;
 

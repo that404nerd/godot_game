@@ -8,6 +8,7 @@
 
 #include "../globals.h"
 
+struct WeaponEventData;
 class MovementManager;
 class Weapon;
 
@@ -21,16 +22,18 @@ public:
 
   void _process(double delta) override;
 
-  void _on_weapon_reload_start(Ref<Weapon> currentWeapon, Skeleton3D* skeleton, Node* owner);
-  void _on_weapon_fired(Ref<Weapon> currentWeapon, Node* owner);
+  void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton);
+  void _on_weapon_fired(WeaponEventData* wepData);
   void _play_footsteps_sound(double delta);
+
+  void _exit_tree() override;
 protected:
   static void _bind_methods();
 private:
   GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, footsteps_player, nullptr);
-  GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, pistol_shoot_player, nullptr);
-  GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, pistol_reload_player, nullptr);
   GD_DEFINE_PROPERTY(MovementManager*, movement_manager, nullptr);
+
+  AudioStreamPlayer3D* m_AudioStreamNode { nullptr };
 
   float m_LastBobPosX { 0.0f };
   int m_LastBobDirection { 0 };

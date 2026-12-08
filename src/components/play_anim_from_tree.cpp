@@ -5,7 +5,7 @@ void PlayAnimFromTree::_ready()
 {
   PlayAnimComponent::_ready();
 
-  if(Engine::get_singleton()->is_editor_hint() && !is_init)
+  if(!is_init)
   {
     Ref<AnimListData> animListData;
     animListData.instantiate();
