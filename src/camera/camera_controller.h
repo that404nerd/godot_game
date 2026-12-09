@@ -24,9 +24,6 @@ protected:
   static void _bind_methods();
 
 public:
-  CameraController();
-  ~CameraController();
-
   void _unhandled_input(const Ref<InputEvent>& event) override;
 
   void _ready() override;
@@ -40,20 +37,13 @@ private:
   float m_OriginalFOV { 0.0f };
   float m_HeadbobTime { 0.0f };
 
-  GD_DEFINE_PROPERTY(float, sprint_fov_zoom_out_transition_value, 20.0f);
-  GD_DEFINE_PROPERTY(float, sprint_fov_zoom_in_transition_value, 10.0f);
-  GD_DEFINE_PROPERTY(float, slide_fov_zoom_in_transition_value, 10.0f);
-  GD_DEFINE_PROPERTY(float, slide_fov, 0.0f);
-  
   GD_DEFINE_PROPERTY(float, side_tilt_angle, 2.0f);
   GD_DEFINE_PROPERTY(float, side_tilt_transition_value, 15.0f);
+  GD_DEFINE_PROPERTY(float, slide_tilt_transition_value, 15.0f);
 
-  GD_DEFINE_PROPERTY(float, slide_start_timer, 0.1f);
   GD_DEFINE_PROPERTY(float, slide_tilt_angle, 2.0f);
-  GD_DEFINE_PROPERTY(float, slide_tilt_start_ang_freq, 25.0f);
-  GD_DEFINE_PROPERTY(float, slide_tilt_start_damping_ratio, 0.3f);
-  GD_DEFINE_PROPERTY(float, slide_tilt_end_ang_freq, 25.0f);
-  GD_DEFINE_PROPERTY(float, slide_tilt_end_damping_ratio, 0.4f);
+  GD_DEFINE_PROPERTY(float, slide_tilt_ang_freq, 25.0f);
+  GD_DEFINE_PROPERTY(float, slide_tilt_damping_ratio, 0.3f);
 
   GD_DEFINE_PROPERTY(float, headbob_transition_value, 2.0f);
 
@@ -65,7 +55,9 @@ private:
 
   Vector3 m_LandShakePos {}, m_LandShakePosVel {};
   Vector3 m_HeadBobPos {};
-  Vector3 m_SideTiltRot {};
+
+  Vector3 m_SlideTiltRotVel {};
+  Vector3 m_SideTiltRot {}, m_SlideTiltRot {};
 
   Vector3 m_FinalPos {}, m_FinalRot {};
   

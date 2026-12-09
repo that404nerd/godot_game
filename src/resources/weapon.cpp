@@ -32,6 +32,8 @@ void Weapon::_bind_methods() {
   GD_BIND_CUSTOM_PROPERTY(Weapon, PackedScene, weaponDecalResource, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE);
 
   GD_BIND_PROPERTY(Weapon, time_between_shots, Variant::FLOAT);
+  GD_BIND_PROPERTY(Weapon, min_spread, Variant::FLOAT);
+  GD_BIND_PROPERTY(Weapon, max_spread, Variant::FLOAT);
   GD_BIND_PROPERTY(Weapon, noOfProjectilesAtSameTime, Variant::INT);
   GD_BIND_PROPERTY(Weapon, hold_max_time, Variant::FLOAT);
 

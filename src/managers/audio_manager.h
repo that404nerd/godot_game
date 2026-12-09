@@ -29,7 +29,6 @@ public:
 
   void _play_footsteps_sound(double delta);
 
-  void _exit_tree() override;
 protected:
   static void _bind_methods();
 private:

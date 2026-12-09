@@ -34,6 +34,7 @@ void WeaponManager::_init()
   m_WeaponEventData = memnew(WeaponEventData);
   m_AmmoComp = memnew(AmmoComponent);
   add_child(m_AmmoComp);
+  m_WeaponSpreadRNG.instantiate();
 
   m_AmmoComp->_init_data(weapon_component->get_weapon_res_list());
 
@@ -295,11 +296,19 @@ void WeaponManager::_calculate_ray_intersection()
     return;
   }
 
+  float max_weapon_spread = m_CurrentWeapon->get_max_spread();
+  float min_weapon_spread = m_CurrentWeapon->get_min_spread();
+
+  Vector3 weapon_spread = Vector3(m_WeaponSpreadRNG->randf_range(min_weapon_spread, max_weapon_spread),
+                                  m_WeaponSpreadRNG->randf_range(min_weapon_spread, max_weapon_spread),
+                                  m_WeaponSpreadRNG->randf_range(min_weapon_spread, max_weapon_spread));
+
   m_RayStart = m_WeaponMuzzleMarker->get_global_position();
   m_ForwardVector = (m_WeaponMuzzleMarker->get_global_basis().get_column(2)).normalized();
-  m_RayEnd = m_RayStart + m_ForwardVector * m_DamageCurve->get_max_domain();
+  m_RayEnd = m_RayStart + weapon_spread + m_ForwardVector * m_DamageCurve->get_max_domain();
 
   Ref<PhysicsRayQueryParameters3D> hitQuery = PhysicsRayQueryParameters3D::create(m_RayStart, m_RayEnd);
+  // DebugDraw3D::draw_line(m_RayStart, m_RayEnd, Color(1.0f, 0.0f, 0.0f), 10.0f);
 
   if(!hitQuery.is_valid())
   {
@@ -308,10 +317,68 @@ void WeaponManager::_calculate_ray_intersection()
   }
 
   hitQuery->set_collide_with_bodies(true);
+
   // Make sure that the bullet can collide with everything except the the enemy layer (which includes the default capsule collision shape)
   hitQuery->set_collision_mask((1 << 0 | 1 << 1 | 1 << 3)); 
 
   m_Result = m_SpaceState->intersect_ray(hitQuery);
+}
+
+void WeaponManager::_generate_decal()
+{
+  CollisionObject3D* colliderBody = nullptr;
+  Node3D* hitBody = nullptr;
+
+  for(int i = 1; i <= m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
+  {
+    _calculate_ray_intersection();
+    if(!m_Result.is_empty())
+    {
+      m_BulletDecalInstNode = m_DecalScene->instantiate();
+      m_BulletDecalNode = Object::cast_to<Decal>(m_BulletDecalInstNode);
+      
+      if(m_Result["collider"])
+      {
+        colliderBody = Object::cast_to<CollisionObject3D>(m_Result["collider"]);
+        hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
+
+        Vector3 decalPos = m_Result["position"];
+        colliderBody->add_child(m_BulletDecalNode);
+      }  
+    }
+
+    m_HitPos = Vector3(m_Result["position"]);
+    if(!hitBody->get_owner()->is_in_group("enemies"))
+    {
+      m_BulletDecalNode->set_global_position(m_HitPos);
+      m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
+      m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
+    }
+  }
+    
+  // The hit position
+  Vector3 hitDirection = (m_HitPos - m_WeaponMuzzleMarker->get_global_position()).normalized();
+  // DebugDraw3D::draw_line(m_WeaponMuzzleMarker->get_global_position(), hit_position, Color(0, 0, 0, 0), 10.0f);
+
+  // FIXME: Clean this up soon
+  if(hitBody->get_owner()->is_in_group("enemies"))
+  {
+    Ref<PackedScene> bloodScene = ResourceLoader::get_singleton()->load("res://scenes/asset_scenes/blood.tscn");
+    GPUParticles3D* bloodNode = Object::cast_to<GPUParticles3D>(bloodScene->instantiate());
+
+    if(m_Result["collider"])
+      colliderBody->add_child(bloodNode);
+
+    bloodNode->set_emitting(true);
+    bloodNode->set_global_position(m_HitPos);
+  }
+
+  // DebugDraw3D::draw_sphere(hit_position, 0.05f);
+
+
+
+  // Since each hitBody is a bone, we need to get the actual enemy that has the HealthComponent
+  _apply_damage(hitBody); 
 }
 
 void WeaponManager::_apply_damage(Node3D* hitEntity)
@@ -358,62 +425,6 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
   }
 }
 
-void WeaponManager::_generate_decal()
-{
-  CollisionObject3D* colliderBody = nullptr;
-  HitBoxComponent* colliderArea = nullptr;
-  Node3D* hitBody = nullptr;
-
-  // for(int i = 0; i < m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
-  {
-    if(!m_Result.is_empty())
-    {
-      m_BulletDecalInstNode = m_DecalScene->instantiate();
-      m_BulletDecalNode = Object::cast_to<Decal>(m_BulletDecalInstNode);
-
-      if(m_Result["collider"])
-      {
-        colliderBody = Object::cast_to<CollisionObject3D>(m_Result["collider"]);
-        colliderArea = Object::cast_to<HitBoxComponent>(m_Result["collider"]);
-        hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
-        colliderBody->add_child(m_BulletDecalNode);
-
-      }  
-      
-      // The hit position
-      Vector3 hit_position = Vector3(m_Result["position"]);
-
-      Vector3 hitDirection = (hit_position - m_WeaponMuzzleMarker->get_global_position()).normalized();
-      // DebugDraw3D::draw_line(m_WeaponMuzzleMarker->get_global_position(), hit_position, Color(0, 0, 0, 0), 10.0f);
-
-      // FIXME: Clean this up soon
-      if(hitBody->get_owner()->is_in_group("enemies"))
-      {
-        Ref<PackedScene> bloodScene = ResourceLoader::get_singleton()->load("res://scenes/asset_scenes/blood.tscn");
-        GPUParticles3D* bloodNode = Object::cast_to<GPUParticles3D>(bloodScene->instantiate());
-
-        if(m_Result["collider"])
-          colliderBody->add_child(bloodNode);
-
-        bloodNode->set_emitting(true);
-        bloodNode->set_global_position(hit_position);
-      }
-
-      // DebugDraw3D::draw_sphere(hit_position, 0.05f);
-
-      if(!hitBody->get_owner()->is_in_group("enemies"))
-      {
-        m_BulletDecalNode->set_global_position(hit_position);
-        m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
-        m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
-      }
-
-      // Since each hitBody is a bone, we need to get the actual enemy that has the HealthComponent
-      _apply_damage(hitBody); 
-    }
-  }
-}
-
 void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
 {
 
@@ -425,7 +436,6 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
 
     m_AmmoComp->consume_ammo(m_CurrentWeapon, 1);
 
-    _calculate_ray_intersection();
     _generate_decal();
 
     m_WeaponEventData->currentWeapon = m_CurrentWeapon;

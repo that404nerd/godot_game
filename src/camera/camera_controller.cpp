@@ -3,10 +3,6 @@
 #include "../managers/movement_manager.h"
 #include "../systems/input_command_system.h"
 
-CameraController::CameraController() 
-{
-}
-
 void CameraController::_ready()
 {
   m_CharacterHead = character_component->get_character_head();
@@ -22,7 +18,6 @@ void CameraController::_unhandled_input(const Ref<InputEvent>& event)
 
     if(Input::get_singleton()->get_mouse_mode() == Input::MOUSE_MODE_CAPTURED)
     {
-
       character_component->rotate_y(-mouse_event->get_relative().x * character_component->get_mouse_sensitivity());
       character_camera->rotate_x(-mouse_event->get_relative().y * character_component->get_mouse_sensitivity());
       
@@ -40,22 +35,12 @@ void CameraController::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(CameraController, Camera3D, character_camera, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(CameraController, CharacterComponent, character_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
-  ADD_GROUP("FOV Settings", "");
-  GD_BIND_PROPERTY(CameraController, slide_fov, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, slide_fov_zoom_in_transition_value, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, sprint_fov_zoom_out_transition_value, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, sprint_fov_zoom_in_transition_value, Variant::FLOAT);
-
-  ADD_GROUP("Side Tilt Rot Settings", "");
-  GD_BIND_PROPERTY(CameraController, slide_tilt_angle, Variant::FLOAT);
+  ADD_GROUP("Tilt Rot Settings", "");
   GD_BIND_PROPERTY(CameraController, side_tilt_transition_value, Variant::FLOAT);
-
-  ADD_GROUP("Side Tilt Rot Settings", "");
-  GD_BIND_PROPERTY(CameraController, slide_start_timer, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, slide_tilt_start_ang_freq, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, slide_tilt_start_damping_ratio, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, slide_tilt_end_ang_freq, Variant::FLOAT);
-  GD_BIND_PROPERTY(CameraController, slide_tilt_end_damping_ratio, Variant::FLOAT);
+  GD_BIND_PROPERTY(CameraController, slide_tilt_angle, Variant::FLOAT);
+  GD_BIND_PROPERTY(CameraController, slide_tilt_transition_value, Variant::FLOAT);
+  GD_BIND_PROPERTY(CameraController, slide_tilt_ang_freq, Variant::FLOAT);
+  GD_BIND_PROPERTY(CameraController, slide_tilt_damping_ratio, Variant::FLOAT);
 
   ADD_GROUP("Headbob Settings", "");
   GD_BIND_PROPERTY(CameraController, headbob_transition_value, Variant::FLOAT);
@@ -81,9 +66,16 @@ void CameraController::_tilt_player(double delta)
   if(movement_manager->IsSprinting())
   {
     m_SideTiltRot.z = Utils::exp_decay(m_SideTiltRot.z, Math::deg_to_rad(side_tilt_angle) * -input_command_system->get_input_dir().x, side_tilt_transition_value, (float)delta);
-  }
+  } else if(movement_manager->IsSliding())
+  {
+    m_SlideTiltRot.z = Math::deg_to_rad(slide_tilt_angle);
+
+    m_DampedSpring.CalcDampedSpringMotionParams(delta, slide_tilt_ang_freq, slide_tilt_damping_ratio);
+    m_DampedSpring.UpdateDampedSpringMotion(m_SlideTiltRot, m_SlideTiltRotVel, m_SlideTiltRot);
+  } 
 
   m_SideTiltRot.z = Math::lerp(m_SideTiltRot.z, 0.0f, (float)delta * side_tilt_transition_value);
+  m_SlideTiltRot.z = Math::lerp(m_SlideTiltRot.z, 0.0f, (float)delta * slide_tilt_transition_value);
 }
 
 void CameraController::_land_shake(double delta)
@@ -98,10 +90,8 @@ void CameraController::_physics_process(double delta)
   _land_shake(delta);
   
   m_FinalPos = m_BasePos + m_HeadBobPos;
-  m_FinalRot = m_BaseRot + m_SideTiltRot;
+  m_FinalRot = m_BaseRot + m_SideTiltRot + m_SlideTiltRot;
 
   m_CharacterHead->set_position(m_FinalPos);
   set_rotation(m_FinalRot);
 }
-
-CameraController::~CameraController() {}

@@ -7,6 +7,7 @@
 #include <godot_cpp/classes/camera3d.hpp>
 #include <godot_cpp/classes/curve.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
+#include <godot_cpp/classes/random_number_generator.hpp>
 #include <godot_cpp/classes/packed_scene.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/decal.hpp>
@@ -121,10 +122,10 @@ private:
   Ref<Curve> m_DamageCurve { nullptr };
   Ref<Weapon> m_CurrentWeapon { nullptr };
   Ref<PackedScene> m_DecalScene { nullptr };
-  
-  PhysicsDirectSpaceState3D* m_SpaceState { nullptr };
+  Ref<RandomNumberGenerator> m_WeaponSpreadRNG { nullptr };
   Ref<PhysicsRayQueryParameters3D> m_Query { nullptr };
   
+  PhysicsDirectSpaceState3D* m_SpaceState { nullptr };
   WeaponWrapper* m_WeaponWrapperInst { nullptr };
   
   Player* m_PlayerInst { nullptr };
@@ -149,6 +150,7 @@ private:
 
   Vector3 m_TargetRot {}, m_CurrentRot {};
   Vector3 m_RayStart {}, m_ForwardVector {}, m_RayEnd {};
+  Vector3 m_HitPos {};
 
   const float MAX_SHOOT_STATE_TIME { 1.0f };
 

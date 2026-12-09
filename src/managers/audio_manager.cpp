@@ -108,9 +108,3 @@ void AudioManager::_process(double delta)
 {
   _play_footsteps_sound(delta);
 }
-
-void AudioManager::_exit_tree()
-{
-  if(m_AudioStreamNode)
-    m_AudioStreamNode->queue_free();
-}

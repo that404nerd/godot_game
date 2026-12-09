@@ -7,7 +7,6 @@
 #include <godot_cpp/classes/audio_stream_player3d.hpp>
 #include <godot_cpp/classes/node3d.hpp>
 #include <godot_cpp/classes/animation_player.hpp>
-
 #include <godot_cpp/classes/editor_interface.hpp>
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/curve.hpp>
@@ -72,6 +71,8 @@ private:
   
   GD_DEFINE_PROPERTY(float, magEnteredTimestamp, 0.0f); 
   GD_DEFINE_PROPERTY(float, time_between_shots, 0.0f);
+  GD_DEFINE_PROPERTY(float, min_spread, -1.0f);
+  GD_DEFINE_PROPERTY(float, max_spread, 1.0f);
   GD_DEFINE_PROPERTY(int, noOfProjectilesAtSameTime, 1);
   
   GD_DEFINE_PROPERTY(bool, auto_reload, false);
