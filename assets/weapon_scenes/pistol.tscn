@@ -3,10 +3,12 @@
 [ext_resource type="Material" uid="uid://dm8cscxafgbm2" path="res://assets/meshes/weapons/rifle/materials/arms_material.tres" id="1_b7cxp"]
 [ext_resource type="AudioStream" uid="uid://dmw5dw7tqm36o" path="res://assets/sounds/sfx/guns/pistol/pistol_fire.mp3" id="1_pp6eu"]
 [ext_resource type="Texture2D" uid="uid://cton2u26418u3" path="res://assets/meshes/weapons/rifle/textures/armColor.png" id="1_q6rp4"]
-[ext_resource type="AudioStream" uid="uid://ugrhxwrsc5e8" path="res://assets/sounds/sfx/guns/pistol/pistol_reload.mp3" id="2_7mp0o"]
+[ext_resource type="AudioStream" uid="uid://dfis3gnw0iqaq" path="res://assets/sounds/sfx/guns/pistol/pistol_equip.mp3" id="1_vk5ba"]
+[ext_resource type="AudioStream" uid="uid://cvk7fkcf64e73" path="res://assets/sounds/sfx/guns/pistol/pistol_reload.mp3" id="2_7mp0o"]
 [ext_resource type="Texture2D" uid="uid://bcjclvf6g0y5w" path="res://assets/meshes/weapons/pistol/textures/hands_normal.png" id="2_pp6eu"]
 [ext_resource type="Material" uid="uid://daqs0ocsyo5vl" path="res://assets/meshes/weapons/pistol/materials/pistol_material.tres" id="2_yklq8"]
 [ext_resource type="Texture2D" uid="uid://dybyv6jg4qs3u" path="res://assets/meshes/weapons/rifle/textures/armRoughness.png" id="3_7mp0o"]
+[ext_resource type="AudioStream" uid="uid://dt8pot151shyw" path="res://assets/sounds/sfx/guns/pistol/pistol_unequip.mp3" id="4_1f5yj"]
 
 [sub_resource type="Animation" id="Animation_q6rp4"]
 length = 0.001
@@ -2947,10 +2949,10 @@ blend_shape_mode = 0
 [node name="WeaponWrapper" type="WeaponWrapper" parent="." unique_id=978507075 node_paths=PackedStringArray("armature_node", "muzzle_point_marker", "muzzle_flash_component", "armature_skeleton", "weapon_anim_player", "play_anim_component")]
 mesh_instances = [NodePath("gun_pistol/Armature/Skeleton3D/DMC5_Soldier_Gloves"), NodePath("gun_pistol/Armature/Skeleton3D/DMC5_Soldier_Shirt"), NodePath("gun_pistol/Armature/Skeleton3D/DMC5_Soldier_Skin"), NodePath("gun_pistol/Armature/Skeleton3D/xd_grip_safe"), NodePath("gun_pistol/Armature/Skeleton3D/xd_mag"), NodePath("gun_pistol/Armature/Skeleton3D/xd_slide")]
 audio_players = Dictionary[StringName, NodePath]({
-&"equip_audio": NodePath(""),
+&"equip_audio": NodePath("AudioHolders/PistolEquipPlayer"),
 &"reload_audio": NodePath("AudioHolders/PistolReloadPlayer"),
 &"shoot_audio": NodePath("AudioHolders/PistolShootPlayer"),
-&"unequip_audio": NodePath("")
+&"unequip_audio": NodePath("AudioHolders/PistolUnequipPlayer")
 })
 is_init = true
 armature_node = NodePath("gun_pistol/Armature")
@@ -2978,6 +2980,10 @@ anim_list = Dictionary[StringName, StringName]({
 
 [node name="AudioHolders" type="Node3D" parent="WeaponWrapper" unique_id=1443147286]
 
+[node name="PistolEquipPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=31316942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109317705, -0.08685061, -0.46930978)
+stream = ExtResource("1_vk5ba")
+
 [node name="PistolShootPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=61899524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109317705, -0.08685061, -0.46930978)
 stream = ExtResource("1_pp6eu")
@@ -2985,6 +2991,10 @@ stream = ExtResource("1_pp6eu")
 [node name="PistolReloadPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=375286447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109317705, -0.08685061, -0.46930978)
 stream = ExtResource("2_7mp0o")
+
+[node name="PistolUnequipPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1669611632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109317705, -0.08685061, -0.46930978)
+stream = ExtResource("4_1f5yj")
 
 [node name="gun_pistol" type="Node3D" parent="WeaponWrapper" unique_id=80644053]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.105, -1.636, -0.041)

@@ -1,8 +1,6 @@
 [gd_resource type="Weapon" format=3 uid="uid://c6bcoxa876t4a"]
 
-[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/guns/rifle/rifle_reload.mp3" id="1_687w1"]
 [ext_resource type="PackedScene" uid="uid://beolpb36xthnb" path="res://assets/decals/bullet_decal.tscn" id="1_bdfqo"]
-[ext_resource type="AudioStream" uid="uid://chovebhjnk0y2" path="res://assets/sounds/sfx/guns/rifle/rifle_shoot.mp3" id="1_ck3av"]
 
 [sub_resource type="Curve" id="Curve_bdfqo"]
 _limits = [0.0, 12.0, 0.0, 200.0]
@@ -21,8 +19,6 @@ weaponVerticalAngFreq = 30.0
 weaponVerticalDampingRatio = 0.2
 weapon_type = 2
 damage_curve = SubResource("Curve_bdfqo")
-shoot_audio_stream = ExtResource("1_ck3av")
-reload_audio_stream = ExtResource("1_687w1")
 weaponDecalResource = ExtResource("1_bdfqo")
 time_between_shots = 0.15
 hold_max_time = 0.2

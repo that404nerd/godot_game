@@ -22,8 +22,11 @@ public:
 
   void _process(double delta) override;
 
-  void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton);
+  void _on_weapon_equip(WeaponEventData* wepData);
   void _on_weapon_fired(WeaponEventData* wepData);
+  void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton);
+  void _on_weapon_unequip(WeaponEventData* wepData);
+
   void _play_footsteps_sound(double delta);
 
   void _exit_tree() override;

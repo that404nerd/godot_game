@@ -438,6 +438,12 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_EQUIP) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_EQUIP))
   {
     m_WeaponStateCtx.IsEquipOver = false;
+
+    m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::EQUIP);
+    m_WeaponEventData->owner = get_owner();
+
+    EventBus::get_singleton()->emit_signal("weapon_fired", m_WeaponEventData);
   }
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_RELOAD) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_RELOAD))
@@ -542,6 +548,12 @@ void WeaponManager::_unequip_weapon()
   {
     // if(m_CurrentWeaponAnimPlayer->get_current_animation() != play_anim_component->get_anim_name(AnimTypes::WEAPON_UNEQUIP))
     {
+      m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+      m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::UNEQUIP);
+      m_WeaponEventData->owner = get_owner();
+
+      EventBus::get_singleton()->emit_signal("weapon_unequip", m_WeaponEventData);
+
       m_WeaponStateCtx.CanUnequip = true;
 
       // The unequip anim for the current weapon is played here.
@@ -554,8 +566,6 @@ void WeaponManager::_unequip_weapon()
 
 void WeaponManager::_shoot_weapon_start()
 {
-  // ShootCommand& shoot_cmd = input_command_system->get_shoot_command();
-  // shoot_cmd.WantsToPressTrigger = shoot_cmd.WantsToHoldTrigger = true;
 }
 
 void WeaponManager::_shoot_weapon(double delta)

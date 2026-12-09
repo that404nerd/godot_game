@@ -30,4 +30,5 @@ private:
   float m_HoldCounter { 0.0f };
   bool m_WasHeldBefore { false };
   bool m_CanJump { false };
+  bool m_DidPress { false };
 };
