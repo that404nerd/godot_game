@@ -14,8 +14,9 @@ height = 0.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
-[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_hitbox", "stairs_below_raycast", "stairs_ahead_raycast", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "character_head", "character_marker", "crouch_raycast", "default_collision_shape") groups=["player"]]
+[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_camera", "player_hitbox", "stairs_below_raycast", "stairs_ahead_raycast", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "character_head", "character_marker", "crouch_raycast", "default_collision_shape") groups=["player"]]
 weapon_effects_component = NodePath("WeaponEffects")
+player_camera = NodePath("CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera")
 player_hitbox = NodePath("HitBoxComponent")
 stairs_below_raycast = NodePath("RayCasts/StairsBelowRayCast3D")
 stairs_ahead_raycast = NodePath("RayCasts/StairsAheadRayCast3D")
@@ -62,8 +63,6 @@ movement_manager = NodePath("../MovementManager")
 input_command_system = NodePath("../InputComponent")
 character_camera = NodePath("PlayerHead/WeaponActionsEffectHolder/PlayerCamera")
 character_component = NodePath("..")
-slide_fov = 100.0
-sprint_fov_zoom_out_transition_value = 4.0
 side_tilt_transition_value = 20.0
 slide_tilt_angle = 3.0
 headbob_transition_value = 5.0
@@ -123,6 +122,8 @@ unique_name_in_owner = true
 weapons_init_required = true
 weapon_fov_override_required = true
 animations_from_weapon = true
+show_bullet_path = true
+infinite_ammo = true
 input_command_system = NodePath("../InputComponent")
 weapon_state_machine = NodePath("../WeaponStateMachine")
 weapon_component = NodePath("../WeaponComponent")
@@ -162,6 +163,7 @@ healthComp = NodePath("../HealthComponent")
 
 [node name="HealthComponent" type="HealthComponent" parent="." unique_id=1634309217]
 max_health = 100.0
+infinite_health = true
 
 [node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("footsteps_player", "movement_manager")]
 footsteps_player = NodePath("../Audio/FootstepsAudio")

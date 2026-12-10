@@ -21,7 +21,6 @@ weapon_type = 2
 damage_curve = SubResource("Curve_eol0p")
 weaponDecalResource = ExtResource("1_eol0p")
 time_between_shots = 0.15
-hold_max_time = 0.2
 slide_armature_tilt_rot = Vector3(0, 0, -5)
 slide_armature_dip = Vector3(0, -0.02, 0)
 slide_armature_tilt_ang_freq = 9.0

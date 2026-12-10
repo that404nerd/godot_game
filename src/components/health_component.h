@@ -23,5 +23,7 @@ protected:
   
 private:
   GD_DEFINE_PROPERTY(float, max_health, 0);
+  GD_DEFINE_PROPERTY(bool, infinite_health, false);
+
   float m_CurrentHealth { 0 };
 };

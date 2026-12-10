@@ -16,12 +16,6 @@ void VisionComponent::_init()
 
   inner_detection_area->connect("body_entered", Callable(this, "_on_body_entered_inner_area"));
   inner_detection_area->connect("body_exited", Callable(this, "_on_body_exited_inner_area"));
-
-  // for(int i = 0; i < ragdoll_simulator->get_children().size(); i++)
-  // {
-  //   PhysicalBone3D* bone = Object::cast_to<PhysicalBone3D>(ragdoll_simulator->get_children()[i]);
-  //   m_BoneRIDs.append(bone->get_rid());
-  // }
 }
 
 void VisionComponent::_bind_methods()
@@ -35,6 +29,7 @@ void VisionComponent::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(VisionComponent, PhysicalBoneSimulator3D, ragdoll_simulator, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   
   GD_BIND_PROPERTY(VisionComponent, can_debug, Variant::BOOL);
+  GD_BIND_PROPERTY(VisionComponent, can_see, Variant::BOOL);
   GD_BIND_PROPERTY(VisionComponent, eye_fov, Variant::FLOAT);
   GD_BIND_PROPERTY(VisionComponent, eye_raycast_ray_rot, Variant::FLOAT);
   GD_BIND_PROPERTY(VisionComponent, eye_raycast_length, Variant::FLOAT);
@@ -68,14 +63,7 @@ void VisionComponent::_update(double delta)
 
 void VisionComponent::_physics_update(double delta)
 {
-  /*
-    NOTE: Since the AI has a PhysicalBoneSimulator3D and each bone from the Skeleton3D is connected to 
-    the PhysicalBone3D in the PhysicalBoneSimulator3D, each bone except the head bone has it's own collision layer in this case 4.
-
-    Now the reason for the head having no collision layer of 4 is because
-  
-  */
-
+  if(!can_see) return;
 
   Vector3 enemyForward = ai_character_component->get_basis().get_column(2).normalized();
   Vector3 toPlayerDirection = (m_PlayerInst->get_global_position() - ai_character_component->get_global_position()).normalized();
@@ -99,7 +87,6 @@ void VisionComponent::_physics_update(double delta)
     
       m_SpaceState = ai_character_component->get_world_3d()->get_direct_space_state();
       m_Query = PhysicsRayQueryParameters3D::create(eyeStart, eyeEnd, m_PlayerInst->get_collision_mask());
-      // m_Query->set_exclude(m_BoneRIDs);
 
       m_CollisionResult = m_SpaceState->intersect_ray(m_Query);
      

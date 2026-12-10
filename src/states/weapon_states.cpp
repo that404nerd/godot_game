@@ -44,10 +44,13 @@ void WeaponIdleState::_update(double delta)
 {
   ShootCommand& shoot_cmd = m_InputCmdSystem->get_shoot_command();
 
-  if(m_ShootCmd.WantsToPressTrigger || m_ShootCmd.WantsToHoldTrigger)
-  {
+  if(m_ShootCmd.WantsToPressTrigger)
     shoot_cmd.WantsToPressTrigger = true;
+  else if(m_ShootCmd.WantsToHoldTrigger)
     shoot_cmd.WantsToHoldTrigger = true;
+
+  if(m_ShootCmd.WantsToHoldTrigger || m_ShootCmd.WantsToPressTrigger)
+  {
     m_WeaponStateMachine->_change_state(static_cast<int>(WeaponStates::SHOOT));
   }
   

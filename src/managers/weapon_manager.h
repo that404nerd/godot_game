@@ -73,6 +73,7 @@ public:
   void _reload_weapon();
   void _weapon_switch();
 
+  void _on_viewport_size_changed();
   void _on_weapon_anim_finished(const StringName& anim_name);
   void _on_weapon_anim_started(const StringName& anim_name);
 
@@ -113,8 +114,11 @@ protected:
   static void _bind_methods();
 
 private:
+  Rect2 m_WindowRect {};
   WeaponStateContext m_WeaponStateCtx;
   Dictionary m_Result;
+
+  Array m_HitBodies {};
   
   Ref<StandardMaterial3D> m_StdMaterial { nullptr };
   Vector<Node3D*> m_WeaponNodes;
@@ -148,6 +152,7 @@ private:
 
   float m_DamageFromWeapon { 0.0f };
 
+  Vector2i m_ScreenCenter {};
   Vector3 m_TargetRot {}, m_CurrentRot {};
   Vector3 m_RayStart {}, m_ForwardVector {}, m_RayEnd {};
   Vector3 m_HitPos {};
@@ -166,4 +171,6 @@ private:
   GD_DEFINE_PROPERTY(bool, weapons_init_required, false);
   GD_DEFINE_PROPERTY(bool, weapon_fov_override_required, false);
   GD_DEFINE_PROPERTY(bool, animations_from_weapon, false);
+  GD_DEFINE_PROPERTY(bool, show_bullet_path, false);
+  GD_DEFINE_PROPERTY(bool, infinite_ammo, false);
 };

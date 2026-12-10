@@ -7,13 +7,13 @@ void HealthComponent::_ready()
 
 void HealthComponent::_take_damage(float damage, Node* hitBody)
 {
-  if(m_CurrentHealth <= 0.0f)
+  if(m_CurrentHealth <= 0.0f || infinite_health)
     return;
-
-  print_line(hitBody->get_name(), " current health is: ", m_CurrentHealth);
-
+  
   float actual_damage = Math::max(0.0f, damage);
   m_CurrentHealth = Math::max(0.0f, m_CurrentHealth - actual_damage);
+
+  print_line(hitBody->get_name(), " current health is: ", m_CurrentHealth);
 
   if(m_CurrentHealth <= 0.0f)
   {
@@ -26,6 +26,7 @@ void HealthComponent::_take_damage(float damage, Node* hitBody)
 void HealthComponent::_bind_methods()
 {
   GD_BIND_PROPERTY(HealthComponent, max_health, Variant::FLOAT);
+  GD_BIND_PROPERTY(HealthComponent, infinite_health, Variant::BOOL);
 
   ADD_SIGNAL(MethodInfo("health_changed", PropertyInfo(Variant::FLOAT, "currentHealth"), PropertyInfo(Variant::FLOAT, "maxHealth")));
   ADD_SIGNAL(MethodInfo("death"));

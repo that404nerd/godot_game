@@ -62,7 +62,6 @@ private:
   Ref<PhysicsRayQueryParameters3D> m_Query { nullptr };
 
   Dictionary m_CollisionResult;
-  Array m_BoneRIDs {};
 
 private:
   GD_DEFINE_PROPERTY(AICharacterComponent*, ai_character_component, nullptr);
@@ -71,6 +70,7 @@ private:
   GD_DEFINE_PROPERTY(Marker3D*, vision_marker, nullptr);
 
   GD_DEFINE_PROPERTY(bool, can_debug, false);
+  GD_DEFINE_PROPERTY(bool, can_see, true);
 
   GD_DEFINE_PROPERTY(float, eye_fov, 60.0f);
   GD_DEFINE_PROPERTY(float, eye_raycast_ray_rot, 10.0f);

@@ -24,6 +24,12 @@ void WeaponManager::_init()
   ERR_FAIL_COND_MSG(!input_command_system, "[Weapon Manager]: Input Command System is null");
   ERR_FAIL_COND_MSG(!weapon_state_machine, "[Weapon Manager]: Weapon State Machine is null");
   ERR_FAIL_COND_MSG(!weapon_component, "[Weapon Manager]: Weapon Component is null");
+
+  Viewport* viewport = get_viewport();
+  viewport->connect("size_changed", Callable(this, "_on_viewport_size_changed"));
+
+  m_WindowRect = get_viewport()->get_visible_rect();
+  m_ScreenCenter = m_WindowRect.get_size() / 2.0f;
   
   _init_weapons();
   _init_weapon_anim_connections();
@@ -41,6 +47,11 @@ void WeaponManager::_init()
   print_line("Weapon Manager Initialized");
 }
 
+void WeaponManager::_on_viewport_size_changed()
+{
+  m_WindowRect = get_viewport()->get_visible_rect();
+  m_ScreenCenter = m_WindowRect.get_size() / 2.0f;
+}
 
 Node3D* WeaponManager::get_weapon_armature_node() { return m_WeaponWrapperInst->get_armature_node(); }
 int WeaponManager::get_current_weapon_ammo() { return m_AmmoComp->get_current_weapon_ammo(m_CurrentWeapon); }
@@ -233,10 +244,13 @@ void WeaponManager::_bind_methods()
 {
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_started", "anim_name"), &WeaponManager::_on_weapon_anim_started);
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_finished", "anim_name"), &WeaponManager::_on_weapon_anim_finished);
+  ClassDB::bind_method(D_METHOD("_on_viewport_size_changed"), &WeaponManager::_on_viewport_size_changed);
  
   GD_BIND_PROPERTY(WeaponManager, weapons_init_required, Variant::BOOL);
   GD_BIND_PROPERTY(WeaponManager, weapon_fov_override_required, Variant::BOOL);
   GD_BIND_PROPERTY(WeaponManager, animations_from_weapon, Variant::BOOL);
+  GD_BIND_PROPERTY(WeaponManager, show_bullet_path, Variant::BOOL);
+  GD_BIND_PROPERTY(WeaponManager, infinite_ammo, Variant::BOOL);
 
   ADD_GROUP("Manager Nodes", "");
   GD_BIND_CUSTOM_PROPERTY(WeaponManager, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
@@ -303,12 +317,24 @@ void WeaponManager::_calculate_ray_intersection()
                                   m_WeaponSpreadRNG->randf_range(min_weapon_spread, max_weapon_spread),
                                   m_WeaponSpreadRNG->randf_range(min_weapon_spread, max_weapon_spread));
 
-  m_RayStart = m_WeaponMuzzleMarker->get_global_position();
-  m_ForwardVector = (m_WeaponMuzzleMarker->get_global_basis().get_column(2)).normalized();
-  m_RayEnd = m_RayStart + weapon_spread + m_ForwardVector * m_DamageCurve->get_max_domain();
+  Camera3D* ray_start_node = nullptr;
+
+  // The rays must project from the camera for the player so that it matches the crosshair
+  if(get_owner() == m_PlayerInst)
+  {
+    ray_start_node = Object::cast_to<Camera3D>(m_PlayerInst->get_player_camera());
+    m_RayStart = ray_start_node->project_ray_origin(m_ScreenCenter);
+    m_RayEnd = m_RayStart + weapon_spread + ray_start_node->project_ray_normal(m_ScreenCenter) * m_DamageCurve->get_max_domain();
+  } else {
+    m_RayStart = m_WeaponMuzzleMarker->get_global_position();
+    m_ForwardVector = (m_WeaponMuzzleMarker->get_global_basis().get_column(2)).normalized();
+    m_RayEnd = m_RayStart + weapon_spread + m_ForwardVector * m_DamageCurve->get_max_domain();
+  }
 
   Ref<PhysicsRayQueryParameters3D> hitQuery = PhysicsRayQueryParameters3D::create(m_RayStart, m_RayEnd);
-  // DebugDraw3D::draw_line(m_RayStart, m_RayEnd, Color(1.0f, 0.0f, 0.0f), 10.0f);
+
+  if(show_bullet_path)
+    DebugDraw3D::draw_line(m_RayStart, m_RayEnd, Color(1.0f, 0.0f, 0.0f), 5.0f);
 
   if(!hitQuery.is_valid())
   {
@@ -348,37 +374,47 @@ void WeaponManager::_generate_decal()
     }
 
     m_HitPos = Vector3(m_Result["position"]);
-    if(!hitBody->get_owner()->is_in_group("enemies"))
+    if(hitBody && !hitBody->get_owner()->is_in_group("enemies"))
     {
       m_BulletDecalNode->set_global_position(m_HitPos);
       m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
       m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
     }
+
+    // TODO: Right now this only cares about the enemy which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!
+    // TODO2: Also the condition is a string comparison, need to change that
+    if(hitBody->get_class() == PhysicalBoneHitbox::get_class_static())
+    {
+      m_HitBodies.append(hitBody);
+    }
   }
-    
-  // The hit position
-  Vector3 hitDirection = (m_HitPos - m_WeaponMuzzleMarker->get_global_position()).normalized();
-  // DebugDraw3D::draw_line(m_WeaponMuzzleMarker->get_global_position(), hit_position, Color(0, 0, 0, 0), 10.0f);
 
   // FIXME: Clean this up soon
-  if(hitBody->get_owner()->is_in_group("enemies"))
+  if(hitBody && hitBody->get_owner()->is_in_group("enemies"))
   {
     Ref<PackedScene> bloodScene = ResourceLoader::get_singleton()->load("res://scenes/asset_scenes/blood.tscn");
     GPUParticles3D* bloodNode = Object::cast_to<GPUParticles3D>(bloodScene->instantiate());
-
+    
     if(m_Result["collider"])
       colliderBody->add_child(bloodNode);
-
+  
     bloodNode->set_emitting(true);
     bloodNode->set_global_position(m_HitPos);
   }
 
-  // DebugDraw3D::draw_sphere(hit_position, 0.05f);
+  // The hitBodies array allows us to only apply damage to the collided PhysicalBoneHitboxes instead of trying to apply damage to all the bodies that aren't just hitboxes
+  for(int i = 0; i < m_HitBodies.size(); i++)
+  {
+    // The hit position
+    Vector3 hitDirection = (m_HitPos - m_WeaponMuzzleMarker->get_global_position()).normalized();
+    
+    // DebugDraw3D::draw_sphere(hit_position, 0.05f);
+    
+    // Since each hitBody is a bone, we need to get the actual enemy that has the HealthComponent
+    _apply_damage(Object::cast_to<PhysicalBoneHitbox>(m_HitBodies[i])); 
+  }
 
-
-
-  // Since each hitBody is a bone, we need to get the actual enemy that has the HealthComponent
-  _apply_damage(hitBody); 
+  m_HitBodies.clear();
 }
 
 void WeaponManager::_apply_damage(Node3D* hitEntity)
@@ -395,9 +431,13 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
   HitBoxComponent* hitBoxComp = nullptr;
   float total_damage = 0.0f;
 
+  // print_line("Applying damage: ", hitEntity->get_name());
+
   // This is the most cursed code I've written in this whole project. This needs a big change if I need environmental weapons (like say explosive tanks) but for now its fine
+  // this checks if the hitEntity is a player since the player has a single collision capsule unlike the enemy which has one for each limb
   if(hitEntity == m_PlayerInst)
   {
+    // print_line("Hit the player!");
     hitBoxComp = m_PlayerInst->get_player_hitbox();
     total_damage = m_DamageFromWeapon * hitBoxComp->get_damage_multiplier();
 
@@ -407,8 +447,10 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
     // Send the hitEntity directly since it hits the player directly
     hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity); 
   } else {
+    // print_line("Hit entity class: ", hitEntity->get_class(), " ", PhysicalBoneHitbox::get_class_static());
     if(hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
     {
+      // print_line("Hit the enemy bones!");
       PhysicalBoneHitbox* physicalHitbox = Object::cast_to<PhysicalBoneHitbox>(hitEntity);
       hitBoxComp = Object::cast_to<HitBoxComponent>(physicalHitbox->get_boneHitBox());
 
@@ -417,12 +459,12 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
 
       total_damage = m_DamageFromWeapon * hitBoxComp->get_damage_multiplier();
 
-      // print_line("Damage from weapon: ", m_DamageFromWeapon);
 
       // Send the owner since the hit entity is a bone and we need the owner i.e the enemy
       hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity->get_owner()); 
     }
   }
+
 }
 
 void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
@@ -434,7 +476,8 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     m_MuzzleComp->_enable_light_status(true);
     m_MuzzleLightTimeout = m_MuzzleComp->get_particle_lifetime();
 
-    m_AmmoComp->consume_ammo(m_CurrentWeapon, 1);
+    if(!infinite_ammo)
+      m_AmmoComp->consume_ammo(m_CurrentWeapon, 1);
 
     _generate_decal();
 
