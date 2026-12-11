@@ -34,6 +34,4 @@ private:
   GD_DEFINE_PROPERTY(WeaponEffects*, weapon_effects_component, nullptr);
   GD_DEFINE_PROPERTY(Camera3D*, player_camera, nullptr);
   GD_DEFINE_PROPERTY(HitBoxComponent*, player_hitbox, nullptr);
-  GD_DEFINE_PROPERTY(RayCast3D*, stairs_below_raycast, nullptr);
-  GD_DEFINE_PROPERTY(RayCast3D*, stairs_ahead_raycast, nullptr);
 };

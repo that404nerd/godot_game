@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dej7bde2kb3lu"]
+
+[ext_resource type="Texture2D" uid="uid://civ7gunhyeads" path="res://assets/meshes/double_doors/textures/glass_roughness.png" id="1_b3no4"]
+
+[resource]
+albedo_color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+roughness_texture = ExtResource("1_b3no4")

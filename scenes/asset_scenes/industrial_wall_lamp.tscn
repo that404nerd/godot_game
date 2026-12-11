@@ -113,7 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0029850006, 0.11759436)
 shape = SubResource("CapsuleShape3D_kfp3r")
 
 [node name="industrial_wall_lamp" type="Node3D" parent="StaticBody3D" unique_id=516247235]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [node name="industrial_wall_lamp" type="MeshInstance3D" parent="StaticBody3D/industrial_wall_lamp" unique_id=305313107]
 mesh = SubResource("ArrayMesh_r6slo")

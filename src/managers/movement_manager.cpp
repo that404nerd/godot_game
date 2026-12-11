@@ -6,7 +6,6 @@
 #include "../components/step_handler_component.h"
 #include "../states/movement_states.h"
 #include "../utils/damped_spring.h"
-#include "../player.h"
 
 void MovementManager::_init()
 {
@@ -25,21 +24,15 @@ void MovementManager::_init()
   const MoveCommand& move_cmd = input_command_system->get_move_command();
   m_FinalPos = m_CharacterHead->get_position().y - character_component->get_crouch_translate();
 
-  // This is weird but I don't wanna move this to the player (for now)
-  if(should_use_step_handler)
-  {
-    Player* player = Object::cast_to<Player>(get_tree()->get_first_node_in_group("player"));
+  m_StairsBelowRaycast = character_component->get_stairs_below_raycast();
+  m_StairsAheadRayCast = character_component->get_stairs_ahead_raycast();
 
-    m_StairsBelowRaycast = player->get_stairs_below_raycast();
-    m_StairsAheadRayCast = player->get_stairs_ahead_raycast();
-
-    // For some reason, if I use StepHandlerComponent with a custom constructor like this, it won't let me compile. So using it as a pure C++ object
-    m_StepHandlerComponent = memnew(StepHandlerComponent(
-      StepHandlerData {
-        character_component, m_StairsBelowRaycast, m_StairsAheadRayCast, m_MovementStateCtx, move_cmd
-      }
-    ));
-  }
+  // For some reason, if I use StepHandlerComponent with a custom constructor like this, it won't let me compile. So using it as a pure C++ object
+  m_StepHandlerComponent = memnew(StepHandlerComponent(
+    StepHandlerData {
+      character_component, m_StairsBelowRaycast, m_StairsAheadRayCast, m_MovementStateCtx, move_cmd
+    }
+  ));
 
   print_line("Movement Manager Initialized");
 }

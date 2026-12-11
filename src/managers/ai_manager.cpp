@@ -1,6 +1,7 @@
 #include "ai_manager.h"
 
 #include "../player.h"
+#include "godot_cpp/core/math.hpp"
 #include "weapon_manager.h"
 #include "../systems/input_command_system.h"
 #include "../resources/ai_behaviour_props.h"
@@ -35,7 +36,10 @@ void AIManager::_bind_methods()
 {
   ClassDB::bind_method(D_METHOD("_on_query_finished", "queryResult"), &AIManager::_on_query_finished);
   ClassDB::bind_method(D_METHOD("_idle", "delta"), &AIManager::_idle);
+  ClassDB::bind_method(D_METHOD("_chase", "delta", "shouldRotate", "toPlayer"), &AIManager::_chase);
+  ClassDB::bind_method(D_METHOD("_patrol", "delta", "shouldRotate", "toPlayer"), &AIManager::_patrol);
   ClassDB::bind_method(D_METHOD("_shoot", "delta"), &AIManager::_shoot);
+  ClassDB::bind_method(D_METHOD("_stop_shoot"), &AIManager::_stop_shoot);
   ClassDB::bind_method(D_METHOD("_on_health_finished"), &AIManager::_on_health_finished);
   ClassDB::bind_method(D_METHOD("_death"), &AIManager::_death);
 
@@ -203,6 +207,7 @@ BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
     .WantsToSprint = true,
   };
 
+
   if(toPlayer)
   {
     m_BlackboardInst->set_var("AIMovePosition", m_Target->get_global_position());
@@ -288,6 +293,16 @@ BT::Status AIManager::_shoot(double delta)
   shoot_cmd = {};
 
   return BT::FAILURE;
+}
+
+void AIManager::_stop_shoot()
+{
+  WeaponCommand& weapon_cmd = input_cmd_system->get_weapon_command();
+  ShootCommand& shoot_cmd = input_cmd_system->get_shoot_command();
+
+
+  weapon_cmd = {};
+  shoot_cmd = {};
 }
 
 void AIManager::_reload()

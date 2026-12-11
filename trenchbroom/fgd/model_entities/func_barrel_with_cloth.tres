@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://p7b08ueee400"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_5tro3"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_qr0q5"]
+[ext_resource type="PackedScene" uid="uid://8k81raggqm8i" path="res://scenes/asset_scenes/barrel_with_cloth.tscn" id="2_v4f3g"]
+
+[resource]
+script = ExtResource("2_qr0q5")
+target_map_editor = 1
+scene_file = ExtResource("2_v4f3g")
+classname = "func_barrel_with_cloth"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/func_barrel_with_cloth.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

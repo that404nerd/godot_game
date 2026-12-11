@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("2_yvffg")
 target_map_editor = 1
+rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_sc73f")
-apply_rotation_on_map_build = false
 classname = "func_worn_metal_rack"
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),

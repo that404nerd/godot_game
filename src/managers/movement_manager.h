@@ -88,7 +88,7 @@ public:
   MovementStateCtx& get_movement_state_ctx() { return m_MovementStateCtx; }
  
 private:
-  GD_DEFINE_PROPERTY(bool, should_use_step_handler, false);
+  GD_DEFINE_PROPERTY(bool, should_use_step_handler, true);
   GD_DEFINE_PROPERTY(CharacterComponent*, character_component, nullptr);
   GD_DEFINE_PROPERTY(InputCommandSystem*, input_command_system, nullptr);
 

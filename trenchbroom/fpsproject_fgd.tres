@@ -9,7 +9,6 @@
 [ext_resource type="Resource" uid="uid://m50m7a5spoxs" path="res://trenchbroom/fgd/model_entities/func_industrial_wall_lamp.tres" id="6_msgf4"]
 [ext_resource type="Resource" uid="uid://k0rorr1kpkgr" path="res://trenchbroom/fgd/model_entities/func_player_model_test.tres" id="7_v58lr"]
 [ext_resource type="Resource" uid="uid://de5o5ruuc60c0" path="res://trenchbroom/fgd/model_entities/func_metal_fence.tres" id="8_45mem"]
-[ext_resource type="Resource" uid="uid://cfqyx0axar0ud" path="res://trenchbroom/fgd/model_entities/func_garden_hose.tres" id="9_5tx5s"]
 [ext_resource type="Resource" uid="uid://5mxvd7nrbbis" path="res://trenchbroom/fgd/model_entities/func_large_pipe_base.tres" id="10_spk3p"]
 [ext_resource type="Resource" uid="uid://cc1q4mc3f4hkq" path="res://trenchbroom/fgd/model_entities/func_large_pipe_corner.tres" id="11_50lf0"]
 [ext_resource type="Resource" uid="uid://c2ehstikxqkr1" path="res://trenchbroom/fgd/model_entities/func_large_pipe_cross.tres" id="12_nxueb"]
@@ -17,10 +16,15 @@
 [ext_resource type="Resource" uid="uid://2v5ljdgqo3mx" path="res://trenchbroom/fgd/model_entities/func_medium_pipe.tres" id="14_c0ly1"]
 [ext_resource type="Resource" uid="uid://b2jh33oxc56y6" path="res://trenchbroom/fgd/model_entities/func_medium_valve_pipe.tres" id="15_u8qbg"]
 [ext_resource type="Resource" uid="uid://bbj3ca1rj7rai" path="res://trenchbroom/fgd/model_entities/func_small_thickness_long_pipe.tres" id="16_gkyqi"]
+[ext_resource type="Resource" uid="uid://b4erq8ci74wjq" path="res://trenchbroom/fgd/model_entities/func_door.tres" id="17_50lf0"]
+[ext_resource type="Resource" uid="uid://cccdmj8hoasg3" path="res://trenchbroom/fgd/model_entities/func_double_door.tres" id="18_nxueb"]
+[ext_resource type="Resource" uid="uid://cr0wf5e7fuxm2" path="res://trenchbroom/fgd/model_entities/func_barrel.tres" id="19_u8qbg"]
+[ext_resource type="Resource" uid="uid://p7b08ueee400" path="res://trenchbroom/fgd/model_entities/func_barrel_with_cloth.tres" id="20_gkyqi"]
+[ext_resource type="Resource" uid="uid://c4s7bcqyg5qiq" path="res://trenchbroom/fgd/model_entities/func_crate.tres" id="21_dljlk"]
 
 [resource]
 script = ExtResource("1_y4e8d")
 fgd_name = "FPSProject"
 base_fgd_files = Array[Resource]([ExtResource("1_egxrf")])
-entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("9_5tx5s"), ExtResource("10_spk3p"), ExtResource("11_50lf0"), ExtResource("12_nxueb"), ExtResource("13_3hf5i"), ExtResource("14_c0ly1"), ExtResource("15_u8qbg"), ExtResource("16_gkyqi")])
+entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("10_spk3p"), ExtResource("11_50lf0"), ExtResource("12_nxueb"), ExtResource("13_3hf5i"), ExtResource("14_c0ly1"), ExtResource("15_u8qbg"), ExtResource("16_gkyqi"), ExtResource("17_50lf0"), ExtResource("18_nxueb"), ExtResource("19_u8qbg"), ExtResource("20_gkyqi"), ExtResource("21_dljlk")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

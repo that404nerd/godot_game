@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkdxylg7dek5u"]
+
+[ext_resource type="Texture2D" uid="uid://hyc4e5yhcxys" path="res://assets/meshes/double_doors/textures/double_door_albedo.png" id="1_2i3en"]
+[ext_resource type="Texture2D" uid="uid://ca0riqqbybrlq" path="res://assets/meshes/double_doors/textures/double_door_metallic.png" id="2_eoqe1"]
+[ext_resource type="Texture2D" uid="uid://cup0lw714n24q" path="res://assets/meshes/double_doors/textures/double_door_normal.png" id="3_vv1u7"]
+[ext_resource type="Texture2D" uid="uid://dookno6e0dl1e" path="res://assets/meshes/double_doors/textures/double_door_roughness.png" id="4_sof16"]
+
+[resource]
+albedo_texture = ExtResource("1_2i3en")
+metallic = 1.0
+metallic_texture = ExtResource("2_eoqe1")
+roughness_texture = ExtResource("4_sof16")
+normal_enabled = true
+normal_texture = ExtResource("3_vv1u7")

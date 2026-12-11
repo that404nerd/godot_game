@@ -457,8 +457,8 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
       m_RayEnd = hitEntity->get_global_position();
       m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
 
+      // TODO: Instead of multiplying the damage from the weapon with a multiplier instead distribute the damage according to the hitbox info
       total_damage = m_DamageFromWeapon * hitBoxComp->get_damage_multiplier();
-
 
       // Send the owner since the hit entity is a bone and we need the owner i.e the enemy
       hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity->get_owner()); 

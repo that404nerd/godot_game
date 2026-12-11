@@ -52,6 +52,8 @@ public:
   void _on_ammo_finished();
 
   BT::Status _shoot(double delta);
+  void _stop_shoot();
+
   void _reload();
 
   void _on_health_finished();

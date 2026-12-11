@@ -1,9 +1,6 @@
 ## TODO 
 
-- Gather hit direction info []
 - Add a hit impulse to the bones []
-- Fix an issue where enemy collider doesn't follow the enemy's transform [x]
-- Generate a blood splatter on the hit point [x]
 
 - ADD LICENSE seperately for assets []
 - Clean up weapon manager and weapon effects component []
@@ -58,3 +55,6 @@
 - Set the commands in the InputCommandSystem using setters instead of modifying the struct members directly [x]
 - [NOT CRITICAL] Fix EventBus Singleton unregisteration [x]
 - Use PlayerComponent in WeaponEffects Component instead of a generic Character Component [x]
+- Fix an issue where enemy collider doesn't follow the enemy's transform [x]
+- Generate a blood splatter on the hit point [x]
+- Gather hit direction info [x]

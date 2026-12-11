@@ -14,7 +14,7 @@ height = 0.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
-[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_camera", "player_hitbox", "stairs_below_raycast", "stairs_ahead_raycast", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "character_head", "character_marker", "crouch_raycast", "default_collision_shape") groups=["player"]]
+[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_camera", "player_hitbox", "stairs_below_raycast", "stairs_ahead_raycast", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "character_head", "character_marker", "crouch_raycast", "stairs_below_raycast", "stairs_ahead_raycast", "default_collision_shape") groups=["player"]]
 weapon_effects_component = NodePath("WeaponEffects")
 player_camera = NodePath("CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera")
 player_hitbox = NodePath("HitBoxComponent")
@@ -29,6 +29,8 @@ input_command_system = NodePath("InputComponent")
 character_head = NodePath("CameraController/PlayerHead")
 character_marker = NodePath("PlayerMarker")
 crouch_raycast = NodePath("RayCasts/CrouchColliderRay")
+stairs_below_raycast = NodePath("RayCasts/StairsBelowRayCast3D")
+stairs_ahead_raycast = NodePath("RayCasts/StairsAheadRayCast3D")
 default_collision_shape = NodePath("DefaultPlayerCollider")
 crouch_speed = 4.0
 walk_speed = 7.0
@@ -122,8 +124,6 @@ unique_name_in_owner = true
 weapons_init_required = true
 weapon_fov_override_required = true
 animations_from_weapon = true
-show_bullet_path = true
-infinite_ammo = true
 input_command_system = NodePath("../InputComponent")
 weapon_state_machine = NodePath("../WeaponStateMachine")
 weapon_component = NodePath("../WeaponComponent")
