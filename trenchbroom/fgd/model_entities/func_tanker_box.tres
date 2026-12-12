@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://bipudwwo0a558"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_nim5o"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="2_l1kj7"]
+[ext_resource type="PackedScene" uid="uid://dk5as0rvq6ee8" path="res://scenes/asset_scenes/tanker_box.tscn" id="2_tfajs"]
+
+[sub_resource type="Resource" id="Resource_iag3l"]
+script = ExtResource("1_nim5o")
+display_asset_path = "\"assets/meshes/tanker_box/tanker_box.glb\""
+metadata/_custom_type_script = "uid://d1nwwgcrner8b"
+
+[resource]
+script = ExtResource("2_l1kj7")
+scene_file = ExtResource("2_tfajs")
+display_descriptors = Array[ExtResource("1_nim5o")]([SubResource("Resource_iag3l")])
+classname = "func_tanker_box"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "assets/meshes/tanker_box/tanker_box.glb",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

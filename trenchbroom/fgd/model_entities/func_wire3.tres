@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cp3g4i6sgtrji"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_nnexn"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_8ts7h"]
+[ext_resource type="PackedScene" uid="uid://bkc6mx4s7nf11" path="res://scenes/asset_scenes/wire_3.tscn" id="2_xbtk4"]
+
+[resource]
+script = ExtResource("2_8ts7h")
+target_map_editor = 1
+scene_file = ExtResource("2_xbtk4")
+classname = "func_wire3"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/func_wire3.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

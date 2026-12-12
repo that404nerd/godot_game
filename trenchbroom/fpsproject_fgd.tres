@@ -21,10 +21,16 @@
 [ext_resource type="Resource" uid="uid://cr0wf5e7fuxm2" path="res://trenchbroom/fgd/model_entities/func_barrel.tres" id="19_u8qbg"]
 [ext_resource type="Resource" uid="uid://p7b08ueee400" path="res://trenchbroom/fgd/model_entities/func_barrel_with_cloth.tres" id="20_gkyqi"]
 [ext_resource type="Resource" uid="uid://c4s7bcqyg5qiq" path="res://trenchbroom/fgd/model_entities/func_crate.tres" id="21_dljlk"]
+[ext_resource type="Resource" uid="uid://bm0we2yq1nebr" path="res://trenchbroom/fgd/model_entities/func_wire1.tres" id="21_ftbyn"]
+[ext_resource type="Resource" uid="uid://rnis51t8gs8s" path="res://trenchbroom/fgd/model_entities/func_wire2.tres" id="22_aq51u"]
+[ext_resource type="Resource" uid="uid://cp3g4i6sgtrji" path="res://trenchbroom/fgd/model_entities/func_wire3.tres" id="23_ls07n"]
+[ext_resource type="Resource" uid="uid://535pvk5anaxt" path="res://trenchbroom/fgd/model_entities/func_crate2.tres" id="24_y6tng"]
+[ext_resource type="Resource" uid="uid://cq6q6fxgf18b4" path="res://trenchbroom/fgd/model_entities/func_crate3.tres" id="25_0kaa3"]
+[ext_resource type="Resource" uid="uid://bipudwwo0a558" path="res://trenchbroom/fgd/model_entities/func_tanker_box.tres" id="26_aq51u"]
 
 [resource]
 script = ExtResource("1_y4e8d")
 fgd_name = "FPSProject"
 base_fgd_files = Array[Resource]([ExtResource("1_egxrf")])
-entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("10_spk3p"), ExtResource("11_50lf0"), ExtResource("12_nxueb"), ExtResource("13_3hf5i"), ExtResource("14_c0ly1"), ExtResource("15_u8qbg"), ExtResource("16_gkyqi"), ExtResource("17_50lf0"), ExtResource("18_nxueb"), ExtResource("19_u8qbg"), ExtResource("20_gkyqi"), ExtResource("21_dljlk")])
+entity_definitions = Array[Resource]([ExtResource("2_j3lxe"), ExtResource("3_ftpks"), ExtResource("4_nhllk"), ExtResource("5_y2tj2"), ExtResource("6_msgf4"), ExtResource("7_v58lr"), ExtResource("8_45mem"), ExtResource("10_spk3p"), ExtResource("11_50lf0"), ExtResource("12_nxueb"), ExtResource("13_3hf5i"), ExtResource("14_c0ly1"), ExtResource("15_u8qbg"), ExtResource("16_gkyqi"), ExtResource("17_50lf0"), ExtResource("18_nxueb"), ExtResource("19_u8qbg"), ExtResource("20_gkyqi"), ExtResource("21_dljlk"), ExtResource("21_ftbyn"), ExtResource("22_aq51u"), ExtResource("23_ls07n"), ExtResource("24_y6tng"), ExtResource("25_0kaa3"), ExtResource("26_aq51u")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

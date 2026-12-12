@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://db1i3mu0gikvl"]
+
+[ext_resource type="Texture2D" uid="uid://b4tiknl6e5kcp" path="res://assets/meshes/wires/textures/wire_albedo.png" id="1_mof5n"]
+[ext_resource type="Texture2D" uid="uid://d3tvpc1ay1bre" path="res://assets/meshes/wires/textures/wire_metallic.jpeg" id="2_7iujv"]
+[ext_resource type="Texture2D" uid="uid://cfi1jm3s70qp8" path="res://assets/meshes/wires/textures/wire_normal.jpeg" id="3_1t2er"]
+[ext_resource type="Texture2D" uid="uid://577hg4b3uh8b" path="res://assets/meshes/wires/textures/wire_roughness.jpeg" id="4_ktqw5"]
+
+[resource]
+albedo_texture = ExtResource("1_mof5n")
+metallic = 1.0
+metallic_texture = ExtResource("2_7iujv")
+roughness_texture = ExtResource("4_ktqw5")
+normal_enabled = true
+normal_texture = ExtResource("3_1t2er")
