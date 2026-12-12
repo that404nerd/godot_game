@@ -37,31 +37,31 @@
 [ext_resource type="PackedScene" uid="uid://3fuaraaxg6dp" path="res://scenes/asset_scenes/crate_1.tscn" id="35_03yse"]
 [ext_resource type="PackedScene" uid="uid://byx33rvajykej" path="res://scenes/asset_scenes/barrel.tscn" id="36_bfkdb"]
 [ext_resource type="PackedScene" uid="uid://cxc2r5knsbgtb" path="res://scenes/asset_scenes/crate_2.tscn" id="37_bfkdb"]
-[ext_resource type="PackedScene" uid="uid://bkc6mx4s7nf11" path="res://scenes/asset_scenes/wire_3.tscn" id="38_3gl5e"]
+[ext_resource type="PackedScene" uid="uid://bkc6mx4s7nf11" path="res://scenes/asset_scenes/wire.tscn" id="38_3gl5e"]
 [ext_resource type="PackedScene" uid="uid://ywiaaptfm2y4" path="res://scenes/asset_scenes/crate_3.tscn" id="39_hheg6"]
 [ext_resource type="PackedScene" uid="uid://dk5as0rvq6ee8" path="res://scenes/asset_scenes/tanker_box.tscn" id="40_y5bv5"]
 [ext_resource type="PackedScene" uid="uid://wpk2s8wkd1ov" path="res://scenes/asset_scenes/pipes/large_pipe_cross.tscn" id="41_862i4"]
 [ext_resource type="PackedScene" uid="uid://cuker7y321sbk" path="res://scenes/asset_scenes/pipes/small_thickness_long_pipe.tscn" id="42_j2q83"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_y5bv5"]
-seed = 10
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vq11q"]
-noise = SubResource("FastNoiseLite_y5bv5")
-seamless = true
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_862i4"]
-seed = 100
-frequency = 0.008
+seed = 10
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j2q83"]
 noise = SubResource("FastNoiseLite_862i4")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_aiwlc"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aiwlc"]
+seed = 100
+frequency = 0.008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vdiom"]
+noise = SubResource("FastNoiseLite_aiwlc")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pgob"]
 shader = ExtResource("1_ypn4w")
-shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_vq11q")
-shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_j2q83")
+shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_j2q83")
+shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_vdiom")
 shader_parameter/lower_sky_color = Color(0.655, 0.706, 0.79, 1)
 shader_parameter/horizon_color = Color(0.832, 0.86, 0.886, 1)
 shader_parameter/zenith_color = Color(0.2373352, 0.4190016, 0.7890625, 1)
@@ -141,12 +141,12 @@ shader_parameter/cloud_evolution_time = 0.0
 shader_parameter/cloud_evolution_strength = 0.18
 shader_parameter/cloud_evolution_scale = 0.018
 
-[sub_resource type="Sky" id="Sky_vdiom"]
-sky_material = SubResource("ShaderMaterial_aiwlc")
+[sub_resource type="Sky" id="Sky_dr5eu"]
+sky_material = SubResource("ShaderMaterial_0pgob")
 
 [sub_resource type="Environment" id="Environment_171oe"]
 background_mode = 2
-sky = SubResource("Sky_vdiom")
+sky = SubResource("Sky_dr5eu")
 ambient_light_source = 3
 reflected_light_source = 2
 tonemap_mode = 4
