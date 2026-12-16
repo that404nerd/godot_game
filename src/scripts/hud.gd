@@ -45,7 +45,9 @@ var current_weapon_name: StringName
 }
 
 func _ready():
+	# This is a problem if we have a main menu (for future ref)
 	visible = true
+	crosshair.texture = null
 	
 	EventBus.weapon_equip.connect(_on_weapon_equip)
 	print_rich("[color=GREEN]HUD Initialized")

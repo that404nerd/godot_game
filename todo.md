@@ -1,15 +1,32 @@
 ## TODO 
 
-- Add a hit impulse to the bones []
+#### Enemy AI Fixes & Additions:
+- If we collide with the enemy when the enemy isn't in active combat state, we simply want the enemy to see the player immediately and enter combat state []
+- If in combat mode and suddenly the enemy can't see the player (like if the player hides behind a wall or smtg), relocate the enemy so that he can see the player again []
+- While chasing, shoot the player if the enemy is in a certain distance []
+- When shooting, check LOS so that the enemy actually moves to aim the player instead of shooting the wall or some other object []
+- When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
+- For multiple enemies, tweak the rifle shoot value, adjust how an enemy moves (one enemy keeps long range, other pushes you, etc..) and maybe change the color to make them look different []
+- Test multiple enemies and find some issues and fix them []
+- Make sure that when there are multiple enemies, they can't shoot each other []
 
-- ADD LICENSE seperately for assets []
-- Clean up weapon manager and weapon effects component []
+#### Player Fixes & Additions:
+- Add player death state with some kinda pre baked anim for falling down []
+- Change the damage calculation so that, we take the average of all the individual damage applied to each bone for a gun like shotgun and use the average as the final damage []
+- Clear all the managers and resources once an entity (whether a player or enemy) is dead []
+- Script the elevator door open sequence []
 - Add effects like landing on floor shake etc... []
-- Move the CharacterComponent properties into a custom resource file to swap between multiple profiles quickly []
-
 - Make slide detection work for objects like boxes, crates and etc.. []
 - Transition to idle state when sliding into world objects []
 - Allow sliding when crouch is toggled during falling state []
+
+#### LICENSE stuff:
+- ADD LICENSE seperately for assets (package this seperately externally instead of pushing to Github) []
+
+## After Demo Is Done:
+- Clean up weapon manager and weapon effects component []
+- Move the CharacterComponent properties into a custom resource file to swap between multiple profiles quickly []
+- Add a hit impulse to the bones []
 - Add decal patterns for guns []
 
 ## DONE:

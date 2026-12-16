@@ -79,11 +79,12 @@ void VisionComponent::_physics_update(double delta)
   if(m_DidEnterInnerArea)
   {
 
-    Ref<KinematicCollision3D> kCollision = ai_character_component->move_and_collide(toPlayerDirection * delta);
-    if(kCollision.is_valid())
-    {
-      print_line(kCollision->get_collider());
-    }
+    
+    // Ref<KinematicCollision3D> kCollision = ai_character_component->move_and_collide(toPlayerDirection * delta);
+    // if(kCollision.is_valid())
+    // {
+    //   print_line(kCollision->get_collider());
+    // }
 
     // This doesn't depend on the FOV and is useful if the player tries to sneak behind the enemy at a very close distance (No crouching/stealth implemented)
     if(Math::abs((playerPos - enemyPos).length()) <= 15.0f)
