@@ -14,7 +14,7 @@ void AmmoComponent::_init_data(Array weaponList)
 
 void AmmoComponent::_bind_methods()
 {
-  ADD_SIGNAL(MethodInfo("ammo_finished"));
+  ADD_SIGNAL(MethodInfo("ammo_finished", PropertyInfo(Variant::BOOL, "is_mag_empty")));
 }
 
 bool AmmoComponent::is_ammo_empty(Ref<Weapon> currentWeapon)

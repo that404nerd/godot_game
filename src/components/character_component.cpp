@@ -82,7 +82,7 @@ void CharacterComponent::_update_gravity(double delta)
 {
   Vector3 characterVel = get_velocity();
   
-  if(!is_on_floor())
+  if(!is_on_floor() || characterVel.y < 0.0f)
   {
     characterVel.y -= down_gravity * delta;
   }

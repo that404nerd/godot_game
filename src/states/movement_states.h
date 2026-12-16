@@ -25,7 +25,7 @@ struct MovementStateCtx
   float CharacterSprintSpeed = 0.0f;
   float CharacterOriginalCapsuleHeight = 0.0f;
   float CharacterCurrentCapsuleHeight = 0.0f;
-  float FallThreshold = -1.0f;
+  float FallThreshold = 0.0f;
   float SlideTimer = 0.0f;
 
   bool IsSprinting = false;
@@ -38,7 +38,7 @@ struct MovementStateCtx
   bool IsSliding = false;
   bool IsSlideOver = false;
 
-  bool IsJumping = false;
+  bool DidPressJump = false;
   bool IsJumpEnded = false;
 
   bool IsCrouchPressed = false;

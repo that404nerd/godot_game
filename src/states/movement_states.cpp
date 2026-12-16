@@ -220,7 +220,7 @@ void FallMovementState::_physics_update(double delta)
   {
     if(m_MovementStateCtx.IsCrouchPressed)
     {
-      m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
+      // m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
     } else {
       m_MovementManager->_fall_end();
       m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));

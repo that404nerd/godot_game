@@ -5,12 +5,13 @@
 #include "../../singletons/event_bus.h"
 #include "../ai/ai_character_component.h"
 #include "detection_area_component.h"
+#include "godot_cpp/classes/kinematic_collision3d.hpp"
 
 void VisionComponent::_init()
 {
   m_PlayerInst = Object::cast_to<Player>(get_tree()->get_first_node_in_group("player"));
 
-  m_RememberTime = max_remember_time;
+  m_RememberTime = 0.0f;
 
   m_PlayerMarker = m_PlayerInst->get_character_marker();
 
@@ -65,13 +66,32 @@ void VisionComponent::_physics_update(double delta)
 {
   if(!can_see) return;
 
-  Vector3 enemyForward = ai_character_component->get_basis().get_column(2).normalized();
-  Vector3 toPlayerDirection = (m_PlayerInst->get_global_position() - ai_character_component->get_global_position()).normalized();
+  Vector3 enemyForward = ai_character_component->get_basis().get_column(2);
+  Vector3 enemyForwardDirection = enemyForward.normalized();
 
-  float angle = Math::clamp(enemyForward.dot(toPlayerDirection.normalized()), -1.0f, 1.0f);
-  
+  Vector3 playerPos = m_PlayerInst->get_global_position();
+  Vector3 enemyPos = ai_character_component->get_global_position();
+
+  Vector3 toPlayerDirection = (playerPos - enemyPos).normalized();
+
+  float angle = Math::clamp(enemyForwardDirection.dot(toPlayerDirection.normalized()), -1.0f, 1.0f);
+
   if(m_DidEnterInnerArea)
   {
+
+    Ref<KinematicCollision3D> kCollision = ai_character_component->move_and_collide(toPlayerDirection * delta);
+    if(kCollision.is_valid())
+    {
+      print_line(kCollision->get_collider());
+    }
+
+    // This doesn't depend on the FOV and is useful if the player tries to sneak behind the enemy at a very close distance (No crouching/stealth implemented)
+    if(Math::abs((playerPos - enemyPos).length()) <= 15.0f)
+    {
+      m_CanSeePlayer = true;
+      m_RememberTime = max_remember_time;
+    }
+
     // Check if player is in the given FOV
     if(Math::acos(angle) <= Math::deg_to_rad(eye_fov / 2.0f))
     {

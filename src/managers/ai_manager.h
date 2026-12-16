@@ -49,8 +49,9 @@ public:
 
   bool get_alive_status() { return m_IsAlive; }
 
-  void _on_ammo_finished();
+  void _on_ammo_finished(bool isMagEmpty);
 
+  void _request_env_query();
   BT::Status _shoot(double delta);
   void _stop_shoot();
 
@@ -97,7 +98,8 @@ private:
 
   AmmoComponent* m_AmmoComp { nullptr };
 
+
   bool m_IsAlive { false };
-  bool m_IsAmmoFinished { false };
+
   Player* m_Target { nullptr };
 };

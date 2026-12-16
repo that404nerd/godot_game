@@ -9,6 +9,7 @@
 #include <godot_cpp/classes/ray_cast3d.hpp>
 
 class CharacterComponent;
+class MovementManager;
 enum class MovementStates;
 struct MovementStateCtx;
 struct MoveCommand;
@@ -33,11 +34,15 @@ public:
   bool is_surface_too_steep(Vector3 normal);
   bool _run_body_test_motion(Transform3D from, Vector3 motion, Ref<PhysicsTestMotionResult3D> result);
 
+  // When going downstairs
   void _snap_down_to_stairs_check();
+
+  // When going upstairs
   bool _snap_up_stairs_check(double delta);
 
 private:
   StepHandlerData m_StepHandlerData;
+  MovementManager* m_MovementManager;
 
   const float MAX_STEP_HEIGHT { 0.25f };
   bool _snapped_to_stairs_last_frame { false };

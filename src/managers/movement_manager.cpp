@@ -55,7 +55,7 @@ void MovementManager::_update(double delta)
   ERR_FAIL_COND_MSG(!character_component->get_crouch_raycast(), "[Movement Manager]: Crouch Raycast is null");
   const MoveCommand& move_cmd = input_command_system->get_move_command();
 
-  if(move_cmd.IsOnFloor)
+  if(character_component->is_on_floor())
   {
     m_MovementStateCtx.LastFrameOnFloor = Engine::get_singleton()->get_physics_frames();
   }
@@ -72,17 +72,24 @@ void MovementManager::_update(double delta)
 
 void MovementManager::_physics_update(double delta)
 {
+
+
   character_component->_update_gravity(delta);
+
 
   if(should_use_step_handler)
   {
     if(!m_StepHandlerComponent) return;
+
+    // For downstairs and everything else except upstairs. If jumped on the stairs and jumped again, this condition still works
     if(!m_StepHandlerComponent->_snap_up_stairs_check(delta))
     {
       character_component->_update_velocity();
       m_StepHandlerComponent->_snap_down_to_stairs_check();
     }
+
   } else {
+    // Do the regular move_and_slide() instead
     character_component->_update_velocity();
   }
   
@@ -110,14 +117,10 @@ void MovementManager::_apply_bob(double delta)
 
 void MovementManager::_idle(double delta)
 {
-  const MoveCommand& move_cmd = input_command_system->get_move_command();
-
-  if(!move_cmd.IsOnFloor)
-  {
+  if(!character_component->is_on_floor())
     return;
-  }
 
-  Vector3 characterVel = move_cmd.CharacterVelocity;
+  Vector3 characterVel = character_component->get_velocity();
 
   characterVel.x = Math::move_toward(characterVel.x, 0.0f, character_component->get_ground_decel() * (float)delta);
   characterVel.z = Math::move_toward(characterVel.z, 0.0f, character_component->get_ground_decel() * (float)delta);
@@ -132,13 +135,12 @@ void MovementManager::_walk_start()
 
 void MovementManager::_walk(double delta)
 {
-  const MoveCommand& move_cmd = input_command_system->get_move_command();
   m_MovementStateCtx.IsWalking = true;
 
-  if(!move_cmd.IsOnFloor)
+  if(!character_component->is_on_floor())
     return;
   
-  Vector3 characterVel = move_cmd.CharacterVelocity;
+  Vector3 characterVel = character_component->get_velocity();
 
   characterVel.x = Math::move_toward(characterVel.x, character_component->get_walk_speed() * character_component->get_wish_dir().x, character_component->get_ground_accel() * (float)delta);
   characterVel.z = Math::move_toward(characterVel.z, character_component->get_walk_speed() * character_component->get_wish_dir().z, character_component->get_ground_accel() * (float)delta);
@@ -158,13 +160,12 @@ void MovementManager::_sprint_start()
 
 void MovementManager::_sprint(double delta)
 {
-  const MoveCommand& move_cmd = input_command_system->get_move_command();
   m_MovementStateCtx.IsSprinting = true;
 
-  if(!move_cmd.IsOnFloor)
+  if(!character_component->is_on_floor())
     return;
 
-  Vector3 characterVel = move_cmd.CharacterVelocity;
+  Vector3 characterVel = character_component->get_velocity();
 
   characterVel.x = Math::move_toward(characterVel.x, character_component->get_sprint_speed() * character_component->get_wish_dir().x, character_component->get_ground_accel() * (float)delta);
   characterVel.z = Math::move_toward(characterVel.z, character_component->get_sprint_speed() * character_component->get_wish_dir().z, character_component->get_ground_accel() * (float)delta);
@@ -179,13 +180,11 @@ void MovementManager::_sprint_end()
 
 void MovementManager::_jump()
 {
-  const MoveCommand& move_cmd = input_command_system->get_move_command();
-
-  if(!move_cmd.IsOnFloor)
+  if(!character_component->is_on_floor())
     return;
 
-  Vector3 characterVel = move_cmd.CharacterVelocity;
-  m_MovementStateCtx.IsJumping = true;
+  Vector3 characterVel = character_component->get_velocity();
+  m_MovementStateCtx.DidPressJump = true;
   m_MovementStateCtx.IsJumpEnded = false;
 
   characterVel.y = character_component->get_jump_height();
@@ -195,7 +194,7 @@ void MovementManager::_jump()
 
 void MovementManager::_jump_end()
 {
-  m_MovementStateCtx.IsJumping = false;
+  m_MovementStateCtx.DidPressJump = false;
   m_MovementStateCtx.IsJumpEnded = true;
 }
 

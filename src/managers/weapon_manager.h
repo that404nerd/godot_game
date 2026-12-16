@@ -39,7 +39,18 @@ using namespace godot;
 
 struct WeaponEventData : public Object
 {
+  GDCLASS(WeaponEventData, Object);
+protected:
+  static void _bind_methods() {
+    ClassDB::bind_method(D_METHOD("get_currentWeaponName"), &WeaponEventData::get_currentWeaponName);
+  }
+
+public:
+  StringName get_currentWeaponName() { return weaponName; }
+
+public:
   Ref<Weapon> currentWeapon;
+  StringName weaponName;
   AudioStreamPlayer3D* audioStreamNode;
   Node* owner;
 };

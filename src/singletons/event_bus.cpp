@@ -18,7 +18,8 @@ void EventBus::_bind_methods()
   ADD_SIGNAL(MethodInfo("weapon_fired", PropertyInfo(Variant::OBJECT, "weaponEventData")));
   ADD_SIGNAL(MethodInfo("weapon_reload_start", PropertyInfo(Variant::OBJECT, "weaponEventData"), PropertyInfo(Variant::OBJECT, "skeleton")));
 
-  ADD_SIGNAL(MethodInfo("weapon_switched", PropertyInfo(Variant::OBJECT, "currentWeapon"), PropertyInfo(Variant::OBJECT, "owner")));
+  ADD_SIGNAL(MethodInfo("weapon_switched", PropertyInfo(Variant::OBJECT, "currentWeapon"), PropertyInfo(Variant::STRING, "weaponName"), 
+                        PropertyInfo(Variant::OBJECT, "owner")));
   ADD_SIGNAL(MethodInfo("weapon_unequip", PropertyInfo(Variant::OBJECT, "weaponEventData")));
 }
 

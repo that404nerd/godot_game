@@ -6,7 +6,6 @@
 #include "limbo_register_types.h"
 #include "geqo_register_types.h"
 
-#include "game.h"
 #include "camera/camera_controller.h"
 #include "player.h"
 

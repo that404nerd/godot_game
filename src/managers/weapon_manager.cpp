@@ -215,6 +215,7 @@ void WeaponManager::_change_fov()
           m_StdMaterial = material;
 
           if(m_StdMaterial.is_valid()) {
+            m_StdMaterial->set_flag(BaseMaterial3D::FLAG_DONT_RECEIVE_SHADOWS, true);
             m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_Z_CLIP_SCALE, true);
             m_StdMaterial->set_z_clip_scale(m_CurrentWeapon->get_weaponZClipScale());
             m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_FOV_OVERRIDE, true);
@@ -230,6 +231,7 @@ void WeaponManager::_change_fov()
         m_StdMaterial = material;
         if(m_StdMaterial.is_valid())
         {
+          m_StdMaterial->set_flag(BaseMaterial3D::FLAG_DONT_RECEIVE_SHADOWS, true);
           m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_Z_CLIP_SCALE, true);
           m_StdMaterial->set_z_clip_scale(m_CurrentWeapon->get_weaponZClipScale());
           m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_FOV_OVERRIDE, true);
@@ -373,6 +375,7 @@ void WeaponManager::_generate_decal()
       }  
     }
 
+
     m_HitPos = Vector3(m_Result["position"]);
     if(hitBody && !hitBody->get_owner()->is_in_group("enemies"))
     {
@@ -381,16 +384,16 @@ void WeaponManager::_generate_decal()
       m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
     }
 
-    // TODO: Right now this only cares about the enemy which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!
-    // TODO2: Also the condition is a string comparison, need to change that
-    if(hitBody->get_class() == PhysicalBoneHitbox::get_class_static())
+    // TODO: Right now this only cares about the enemy or player which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!
+    // TODO2: Also this is a string comparison, need to change that
+    if(hitBody->get_class() == PhysicalBoneHitbox::get_class_static() || hitBody->get_class() == Player::get_class_static())
     {
       m_HitBodies.append(hitBody);
     }
   }
 
   // FIXME: Clean this up soon
-  if(hitBody && hitBody->get_owner()->is_in_group("enemies"))
+  if(hitBody->get_owner()->is_in_group("enemies"))
   {
     Ref<PackedScene> bloodScene = ResourceLoader::get_singleton()->load("res://scenes/asset_scenes/blood.tscn");
     GPUParticles3D* bloodNode = Object::cast_to<GPUParticles3D>(bloodScene->instantiate());
@@ -410,8 +413,7 @@ void WeaponManager::_generate_decal()
     
     // DebugDraw3D::draw_sphere(hit_position, 0.05f);
     
-    // Since each hitBody is a bone, we need to get the actual enemy that has the HealthComponent
-    _apply_damage(Object::cast_to<PhysicalBoneHitbox>(m_HitBodies[i])); 
+    _apply_damage(Object::cast_to<Node3D>(m_HitBodies[i])); 
   }
 
   m_HitBodies.clear();
@@ -482,6 +484,7 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     _generate_decal();
 
     m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->weaponName = m_CurrentWeapon->get_weaponName();
     m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::SHOOT);
     m_WeaponEventData->owner = get_owner();
 
@@ -493,15 +496,18 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     m_WeaponStateCtx.IsEquipOver = false;
 
     m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->weaponName = m_CurrentWeapon->get_weaponName();
     m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::EQUIP);
     m_WeaponEventData->owner = get_owner();
 
-    EventBus::get_singleton()->emit_signal("weapon_fired", m_WeaponEventData);
+    // TODO: Make the equip anim also apply the shake to the camera
+    EventBus::get_singleton()->emit_signal("weapon_equip", m_WeaponEventData);
   }
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_RELOAD) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_RELOAD))
   {
     m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+    m_WeaponEventData->weaponName = m_CurrentWeapon->get_weaponName();
     m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::RELOAD);
     m_WeaponEventData->owner = get_owner();
 
@@ -602,6 +608,7 @@ void WeaponManager::_unequip_weapon()
     // if(m_CurrentWeaponAnimPlayer->get_current_animation() != play_anim_component->get_anim_name(AnimTypes::WEAPON_UNEQUIP))
     {
       m_WeaponEventData->currentWeapon = m_CurrentWeapon;
+      m_WeaponEventData->weaponName = m_CurrentWeapon->get_weaponName();
       m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::UNEQUIP);
       m_WeaponEventData->owner = get_owner();
 
@@ -626,7 +633,7 @@ void WeaponManager::_shoot_weapon(double delta)
   // Don't even shoot, just switch to the idle state instead
   if(m_AmmoComp->is_ammo_empty(m_CurrentWeapon))
   {
-    m_AmmoComp->emit_signal("ammo_finished");
+    m_AmmoComp->emit_signal("ammo_finished", (m_AmmoComp->get_current_weapon_reserve_ammo(m_CurrentWeapon) == 0));
     m_WeaponStateCtx.ShootTimeBeforeIdle = 0.0f;
     return;
   }
@@ -722,7 +729,9 @@ void WeaponManager::_weapon_unequip_over()
 {
   weapon_component->set_current_weapon_res(weapon_component->get_next_weapon());
 
-  EventBus::get_singleton()->emit_signal("weapon_switched", weapon_component->get_current_weapon_res(), get_owner());
+  Ref<Weapon> nextWeapon = weapon_component->get_current_weapon_res();
+
+  EventBus::get_singleton()->emit_signal("weapon_switched", nextWeapon, nextWeapon->get_weaponName(), get_owner());
 }
 
 

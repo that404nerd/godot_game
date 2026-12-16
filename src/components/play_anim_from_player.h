@@ -7,6 +7,13 @@
 
 using namespace godot;
 
+/*
+  "For TypedArrays I had to specify the type when I binded the property in C++, maybe it's the same thing for TypedDictionaries"
+
+  TypedArray<FixedCollider> colliders;
+
+  ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "colliders", PROPERTY_HINT_ARRAY_TYPE, "FixedCollider"), "set_colliders", "get_colliders");
+*/
 typedef TypedDictionary<StringName, StringName> AnimList;
 
 class PlayAnimFromPlayer : public PlayAnimComponent {

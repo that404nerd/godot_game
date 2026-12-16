@@ -1519,6 +1519,15 @@
 ( 377 -357 429 ) ( 378 -357 429 ) ( 377 -357 430 ) emissive_textures/emmisive [ -1 0 0 0 ] [ 0 0 -1 0 ] 270 1 1
 ( 377 -357 429 ) ( 377 -357 430 ) ( 377 -356 429 ) emissive_textures/emmisive [ 0 1 0 0 ] [ 0 0 -1 0 ] 270 1 1
 }
+// brush 168
+{
+( 338 1248 156 ) ( 338 1249 156 ) ( 338 1248 157 ) __TB_empty [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 338 1248 156 ) ( 338 1248 157 ) ( 339 1248 156 ) __TB_empty [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 338 1248 156 ) ( 339 1248 156 ) ( 338 1249 156 ) __TB_empty [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 342 1253 157 ) ( 342 1254 157 ) ( 343 1253 157 ) __TB_empty [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 342 1253 157 ) ( 343 1253 157 ) ( 342 1253 158 ) __TB_empty [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 342 1253 157 ) ( 342 1253 158 ) ( 342 1254 157 ) __TB_empty [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
 }
 // entity 1
 {
@@ -4545,311 +4554,6 @@
 "classname" "func_group"
 "_tb_type" "_tb_group"
 "_tb_name" "func_stairs"
-"_tb_id" "63"
-"_tb_linked_group_id" "33aa1b9b-772e-40ec-a70c-76f411d9e788"
-// brush 0
-{
-( 744 398 137 ) ( 744 390 137 ) ( 744 390 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 390 137 ) ( 900 390 137 ) ( 900 390 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 390 133 ) ( 900 398 133 ) ( 744 398 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 398 137 ) ( 900 398 137 ) ( 900 390 137 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 398 133 ) ( 900 398 137 ) ( 744 398 137 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 390 137 ) ( 900 398 137 ) ( 900 398 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 1
-{
-( 744 390 141 ) ( 744 382 141 ) ( 744 382 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 382 141 ) ( 900 382 141 ) ( 900 382 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 382 133 ) ( 900 390 133 ) ( 744 390 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 390 141 ) ( 900 390 141 ) ( 900 382 141 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 390 133 ) ( 900 390 141 ) ( 744 390 141 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 382 141 ) ( 900 390 141 ) ( 900 390 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 2
-{
-( 744 382 145 ) ( 744 373 145 ) ( 744 373 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 373 145 ) ( 900 373 145 ) ( 900 373 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 373 133 ) ( 900 382 133 ) ( 744 382 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 382 145 ) ( 900 382 145 ) ( 900 373 145 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 382 133 ) ( 900 382 145 ) ( 744 382 145 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 373 145 ) ( 900 382 145 ) ( 900 382 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 3
-{
-( 744 373 149 ) ( 744 365 149 ) ( 744 365 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 365 149 ) ( 900 365 149 ) ( 900 365 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 365 133 ) ( 900 373 133 ) ( 744 373 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 373 149 ) ( 900 373 149 ) ( 900 365 149 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 373 133 ) ( 900 373 149 ) ( 744 373 149 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 365 149 ) ( 900 373 149 ) ( 900 373 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 4
-{
-( 744 365 153 ) ( 744 357 153 ) ( 744 357 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 357 153 ) ( 900 357 153 ) ( 900 357 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 357 133 ) ( 900 365 133 ) ( 744 365 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 365 153 ) ( 900 365 153 ) ( 900 357 153 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 365 133 ) ( 900 365 153 ) ( 744 365 153 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 357 153 ) ( 900 365 153 ) ( 900 365 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 5
-{
-( 744 357 157 ) ( 744 349 157 ) ( 744 349 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 349 157 ) ( 900 349 157 ) ( 900 349 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 349 133 ) ( 900 357 133 ) ( 744 357 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 357 157 ) ( 900 357 157 ) ( 900 349 157 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 357 133 ) ( 900 357 157 ) ( 744 357 157 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 349 157 ) ( 900 357 157 ) ( 900 357 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 6
-{
-( 744 349 161 ) ( 744 341 161 ) ( 744 341 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 341 161 ) ( 900 341 161 ) ( 900 341 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 341 133 ) ( 900 349 133 ) ( 744 349 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 349 161 ) ( 900 349 161 ) ( 900 341 161 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 349 133 ) ( 900 349 161 ) ( 744 349 161 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 341 161 ) ( 900 349 161 ) ( 900 349 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 7
-{
-( 744 341 165 ) ( 744 333 165 ) ( 744 333 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 333 165 ) ( 900 333 165 ) ( 900 333 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 333 133 ) ( 900 341 133 ) ( 744 341 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 341 165 ) ( 900 341 165 ) ( 900 333 165 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 341 133 ) ( 900 341 165 ) ( 744 341 165 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 333 165 ) ( 900 341 165 ) ( 900 341 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 8
-{
-( 744 333 169 ) ( 744 324 169 ) ( 744 324 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 324 169 ) ( 900 324 169 ) ( 900 324 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 324 133 ) ( 900 333 133 ) ( 744 333 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 333 169 ) ( 900 333 169 ) ( 900 324 169 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 333 133 ) ( 900 333 169 ) ( 744 333 169 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 324 169 ) ( 900 333 169 ) ( 900 333 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 9
-{
-( 744 324 173 ) ( 744 316 173 ) ( 744 316 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 316 173 ) ( 900 316 173 ) ( 900 316 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 316 133 ) ( 900 324 133 ) ( 744 324 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 324 173 ) ( 900 324 173 ) ( 900 316 173 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 324 133 ) ( 900 324 173 ) ( 744 324 173 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 316 173 ) ( 900 324 173 ) ( 900 324 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 10
-{
-( 744 316 177 ) ( 744 308 177 ) ( 744 308 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 308 177 ) ( 900 308 177 ) ( 900 308 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 308 133 ) ( 900 316 133 ) ( 744 316 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 316 177 ) ( 900 316 177 ) ( 900 308 177 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 316 133 ) ( 900 316 177 ) ( 744 316 177 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 308 177 ) ( 900 316 177 ) ( 900 316 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 11
-{
-( 744 308 181 ) ( 744 300 181 ) ( 744 300 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 300 181 ) ( 900 300 181 ) ( 900 300 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 300 133 ) ( 900 308 133 ) ( 744 308 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 308 181 ) ( 900 308 181 ) ( 900 300 181 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 308 133 ) ( 900 308 181 ) ( 744 308 181 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 300 181 ) ( 900 308 181 ) ( 900 308 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 12
-{
-( 744 300 185 ) ( 744 292 185 ) ( 744 292 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 292 185 ) ( 900 292 185 ) ( 900 292 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 292 133 ) ( 900 300 133 ) ( 744 300 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 300 185 ) ( 900 300 185 ) ( 900 292 185 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 300 133 ) ( 900 300 185 ) ( 744 300 185 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 292 185 ) ( 900 300 185 ) ( 900 300 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 13
-{
-( 744 292 189 ) ( 744 283 189 ) ( 744 283 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 283 189 ) ( 900 283 189 ) ( 900 283 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 283 133 ) ( 900 292 133 ) ( 744 292 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 292 189 ) ( 900 292 189 ) ( 900 283 189 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 292 133 ) ( 900 292 189 ) ( 744 292 189 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 283 189 ) ( 900 292 189 ) ( 900 292 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 14
-{
-( 744 283 193 ) ( 744 275 193 ) ( 744 275 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 275 193 ) ( 900 275 193 ) ( 900 275 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 275 133 ) ( 900 283 133 ) ( 744 283 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 283 193 ) ( 900 283 193 ) ( 900 275 193 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 283 133 ) ( 900 283 193 ) ( 744 283 193 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 275 193 ) ( 900 283 193 ) ( 900 283 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 15
-{
-( 744 275 197 ) ( 744 267 197 ) ( 744 267 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 267 197 ) ( 900 267 197 ) ( 900 267 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 267 133 ) ( 900 275 133 ) ( 744 275 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 275 197 ) ( 900 275 197 ) ( 900 267 197 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 275 133 ) ( 900 275 197 ) ( 744 275 197 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 267 197 ) ( 900 275 197 ) ( 900 275 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 16
-{
-( 744 267 201 ) ( 744 259 201 ) ( 744 259 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 259 201 ) ( 900 259 201 ) ( 900 259 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 259 133 ) ( 900 267 133 ) ( 744 267 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 267 201 ) ( 900 267 201 ) ( 900 259 201 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 267 133 ) ( 900 267 201 ) ( 744 267 201 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 259 201 ) ( 900 267 201 ) ( 900 267 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 17
-{
-( 744 259 205 ) ( 744 251 205 ) ( 744 251 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 251 205 ) ( 900 251 205 ) ( 900 251 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 251 133 ) ( 900 259 133 ) ( 744 259 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 259 205 ) ( 900 259 205 ) ( 900 251 205 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 259 133 ) ( 900 259 205 ) ( 744 259 205 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 251 205 ) ( 900 259 205 ) ( 900 259 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 18
-{
-( 744 251 209 ) ( 744 243 209 ) ( 744 243 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 243 209 ) ( 900 243 209 ) ( 900 243 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 243 133 ) ( 900 251 133 ) ( 744 251 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 251 209 ) ( 900 251 209 ) ( 900 243 209 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 251 133 ) ( 900 251 209 ) ( 744 251 209 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 243 209 ) ( 900 251 209 ) ( 900 251 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 19
-{
-( 744 243 213 ) ( 744 234 213 ) ( 744 234 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 234 213 ) ( 900 234 213 ) ( 900 234 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 234 133 ) ( 900 243 133 ) ( 744 243 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 243 213 ) ( 900 243 213 ) ( 900 234 213 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 243 133 ) ( 900 243 213 ) ( 744 243 213 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 234 213 ) ( 900 243 213 ) ( 900 243 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 20
-{
-( 744 234 217 ) ( 744 226 217 ) ( 744 226 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 226 217 ) ( 900 226 217 ) ( 900 226 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 226 133 ) ( 900 234 133 ) ( 744 234 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 234 217 ) ( 900 234 217 ) ( 900 226 217 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 234 133 ) ( 900 234 217 ) ( 744 234 217 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 226 217 ) ( 900 234 217 ) ( 900 234 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 21
-{
-( 744 226 221 ) ( 744 218 221 ) ( 744 218 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 218 221 ) ( 900 218 221 ) ( 900 218 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 218 133 ) ( 900 226 133 ) ( 744 226 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 226 221 ) ( 900 226 221 ) ( 900 218 221 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 226 133 ) ( 900 226 221 ) ( 744 226 221 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 218 221 ) ( 900 226 221 ) ( 900 226 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 22
-{
-( 744 218 225 ) ( 744 210 225 ) ( 744 210 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 210 225 ) ( 900 210 225 ) ( 900 210 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 210 133 ) ( 900 218 133 ) ( 744 218 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 218 225 ) ( 900 218 225 ) ( 900 210 225 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 218 133 ) ( 900 218 225 ) ( 744 218 225 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 210 225 ) ( 900 218 225 ) ( 900 218 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 23
-{
-( 744 210 229 ) ( 744 202 229 ) ( 744 202 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 202 229 ) ( 900 202 229 ) ( 900 202 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 202 133 ) ( 900 210 133 ) ( 744 210 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 210 229 ) ( 900 210 229 ) ( 900 202 229 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 210 133 ) ( 900 210 229 ) ( 744 210 229 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 202 229 ) ( 900 210 229 ) ( 900 210 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 24
-{
-( 744 202 233 ) ( 744 193 233 ) ( 744 193 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 193 233 ) ( 900 193 233 ) ( 900 193 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 193 133 ) ( 900 202 133 ) ( 744 202 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 202 233 ) ( 900 202 233 ) ( 900 193 233 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 202 133 ) ( 900 202 233 ) ( 744 202 233 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 193 233 ) ( 900 202 233 ) ( 900 202 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 25
-{
-( 744 193 237 ) ( 744 185 237 ) ( 744 185 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 185 237 ) ( 900 185 237 ) ( 900 185 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 185 133 ) ( 900 193 133 ) ( 744 193 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 193 237 ) ( 900 193 237 ) ( 900 185 237 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 193 133 ) ( 900 193 237 ) ( 744 193 237 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 185 237 ) ( 900 193 237 ) ( 900 193 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 26
-{
-( 744 185 241 ) ( 744 177 241 ) ( 744 177 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 177 241 ) ( 900 177 241 ) ( 900 177 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 177 133 ) ( 900 185 133 ) ( 744 185 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 185 241 ) ( 900 185 241 ) ( 900 177 241 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 185 133 ) ( 900 185 241 ) ( 744 185 241 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 177 241 ) ( 900 185 241 ) ( 900 185 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 27
-{
-( 744 177 245 ) ( 744 169 245 ) ( 744 169 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 169 245 ) ( 900 169 245 ) ( 900 169 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 169 133 ) ( 900 177 133 ) ( 744 177 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 177 245 ) ( 900 177 245 ) ( 900 169 245 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 177 133 ) ( 900 177 245 ) ( 744 177 245 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 169 245 ) ( 900 177 245 ) ( 900 177 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 28
-{
-( 744 169 249 ) ( 744 161 249 ) ( 744 161 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 161 249 ) ( 900 161 249 ) ( 900 161 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 161 133 ) ( 900 169 133 ) ( 744 169 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 169 249 ) ( 900 169 249 ) ( 900 161 249 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 169 133 ) ( 900 169 249 ) ( 744 169 249 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 161 249 ) ( 900 169 249 ) ( 900 169 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 29
-{
-( 744 161 253 ) ( 744 153 253 ) ( 744 153 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 153 253 ) ( 900 153 253 ) ( 900 153 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 153 133 ) ( 900 161 133 ) ( 744 161 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 161 253 ) ( 900 161 253 ) ( 900 153 253 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 161 133 ) ( 900 161 253 ) ( 744 161 253 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 153 253 ) ( 900 161 253 ) ( 900 161 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 30
-{
-( 744 153 257 ) ( 744 144 257 ) ( 744 144 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 144 257 ) ( 900 144 257 ) ( 900 144 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 144 133 ) ( 900 153 133 ) ( 744 153 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 153 257 ) ( 900 153 257 ) ( 900 144 257 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 153 133 ) ( 900 153 257 ) ( 744 153 257 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 144 257 ) ( 900 153 257 ) ( 900 153 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 31
-{
-( 744 144 261 ) ( 744 136 261 ) ( 744 136 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 136 261 ) ( 900 136 261 ) ( 900 136 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 136 133 ) ( 900 144 133 ) ( 744 144 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 144 262 ) ( 900 144 262 ) ( 900 136 262 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 270 1 1
-( 900 144 133 ) ( 900 144 261 ) ( 744 144 261 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 136 261 ) ( 900 144 261 ) ( 900 144 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-// brush 32
-{
-( 744 136 262 ) ( 744 128 262 ) ( 744 128 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 744 128 262 ) ( 900 128 262 ) ( 900 128 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 128 133 ) ( 900 136 133 ) ( 744 136 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 744 136 262 ) ( 900 136 262 ) ( 900 128 262 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
-( 900 136 133 ) ( 900 136 262 ) ( 744 136 262 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
-( 900 128 262 ) ( 900 136 262 ) ( 900 136 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
-}
-}
-// entity 45
-{
-"classname" "func_group"
-"_tb_type" "_tb_group"
-"_tb_name" "func_stairs"
 "_tb_id" "64"
 "_tb_linked_group_id" "38d3621d-f226-4e37-9a83-29e1330ce0be"
 "_tb_transformation" "1 0 0 -739 0 1 0 0 0 0 1 0 0 0 0 1"
@@ -5151,7 +4855,7 @@
 ( 161 128 262 ) ( 161 136 262 ) ( 161 136 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
 }
 }
-// entity 46
+// entity 45
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -5457,7 +5161,7 @@
 ( 901 1150 262 ) ( 901 1158 262 ) ( 901 1158 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
 }
 }
-// entity 47
+// entity 46
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -5763,536 +5467,536 @@
 ( 150 1150 262 ) ( 150 1158 262 ) ( 150 1158 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
 }
 }
-// entity 48
+// entity 47
 {
 "classname" "func_industrial_wall_lamp"
 "origin" "1123 679 378"
 "angle" "0"
 }
-// entity 49
+// entity 48
 {
 "classname" "func_player_reference"
 "origin" "348 -322 260"
 }
-// entity 50
+// entity 49
 {
 "classname" "func_metal_fence"
 "origin" "910 284 280"
 }
-// entity 51
+// entity 50
 {
 "classname" "func_metal_fence"
 "origin" "910 220 280"
 }
-// entity 52
+// entity 51
 {
 "classname" "func_metal_fence"
 "origin" "910 156 280"
 }
-// entity 53
+// entity 52
 {
 "classname" "func_metal_fence"
 "origin" "910 478 280"
 }
-// entity 54
+// entity 53
 {
 "classname" "func_metal_fence"
 "origin" "910 414 280"
 }
-// entity 55
+// entity 54
 {
 "classname" "func_metal_fence"
 "origin" "910 350 280"
 }
-// entity 56
+// entity 55
 {
 "classname" "func_metal_fence"
 "origin" "910 580 280"
 }
-// entity 57
+// entity 56
 {
 "classname" "func_metal_fence"
 "origin" "910 646 280"
 }
-// entity 58
+// entity 57
 {
 "classname" "func_metal_fence"
 "origin" "910 712 280"
 }
-// entity 59
+// entity 58
 {
 "classname" "func_metal_fence"
 "origin" "910 794 280"
 }
-// entity 60
+// entity 59
 {
 "classname" "func_worn_metal_rack"
 "origin" "1092 505 262"
 }
-// entity 61
+// entity 60
 {
 "classname" "func_worn_metal_rack"
 "origin" "1092 441 262"
 }
-// entity 62
+// entity 61
 {
 "classname" "func_worn_metal_rack"
 "origin" "1092 373 262"
 }
-// entity 63
+// entity 62
 {
 "classname" "func_caged_hanging_light"
 "origin" "39 61 592"
 "angle" "90"
 }
-// entity 64
+// entity 63
 {
 "classname" "func_caged_hanging_light"
 "origin" "39 1237 592"
 "angle" "90"
 }
-// entity 65
+// entity 64
 {
 "classname" "func_caged_hanging_light"
 "origin" "891 1237 584"
 "angle" "90"
 }
-// entity 66
+// entity 65
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1632 498"
 }
-// entity 67
+// entity 66
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1440 498"
 }
-// entity 68
+// entity 67
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1248 498"
 }
-// entity 69
+// entity 68
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1630 516"
 }
-// entity 70
+// entity 69
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1438 516"
 }
-// entity 71
+// entity 70
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1246 516"
 }
-// entity 72
+// entity 71
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1054 516"
 }
-// entity 73
+// entity 72
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1056 498"
 }
-// entity 74
+// entity 73
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1133 551"
 }
-// entity 75
+// entity 74
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1069 551"
 }
-// entity 76
+// entity 75
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1005 551"
 }
-// entity 77
+// entity 76
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 941 551"
 }
-// entity 78
+// entity 77
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1325 551"
 }
-// entity 79
+// entity 78
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1389 551"
 }
-// entity 80
+// entity 79
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1261 551"
 }
-// entity 81
+// entity 80
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1197 551"
 }
-// entity 82
+// entity 81
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1581 551"
 }
-// entity 83
+// entity 82
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1645 551"
 }
-// entity 84
+// entity 83
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1517 551"
 }
-// entity 85
+// entity 84
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 1453 551"
 }
-// entity 86
+// entity 85
 {
 "classname" "func_large_pipe_corner"
 "origin" "1108 846 518"
 "angles" "0 90 90"
 }
-// entity 87
+// entity 86
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 845 455"
 "angles" "0 0 -90"
 }
-// entity 88
+// entity 87
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 845 393"
 "angles" "0 0 -90"
 }
-// entity 89
+// entity 88
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 845 331"
 "angles" "0 0 -90"
 }
-// entity 90
+// entity 89
 {
 "classname" "func_large_pipe_base"
 "origin" "1108 845 269"
 "angles" "0 0 -90"
 }
-// entity 91
+// entity 90
 {
 "classname" "func_medium_pipe"
 "origin" "1117 876 490"
 "angles" "0 0 90"
 }
-// entity 92
+// entity 91
 {
 "classname" "func_medium_pipe"
 "origin" "1117 886 490"
 "angles" "0 0 90"
 }
-// entity 93
+// entity 92
 {
 "classname" "func_medium_valve_pipe"
 "origin" "1117 978 392"
 }
-// entity 94
+// entity 93
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1032 490"
 "angles" "0 0 90"
 }
-// entity 95
+// entity 94
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1050 490"
 "angles" "0 0 90"
 }
-// entity 96
+// entity 95
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1583 551"
 }
-// entity 97
+// entity 96
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1519 551"
 }
-// entity 98
+// entity 97
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1647 551"
 }
-// entity 99
+// entity 98
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1391 551"
 }
-// entity 100
+// entity 99
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1455 551"
 }
-// entity 101
+// entity 100
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1327 551"
 }
-// entity 102
+// entity 101
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1263 551"
 }
-// entity 103
+// entity 102
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1199 551"
 }
-// entity 104
+// entity 103
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1135 551"
 }
-// entity 105
+// entity 104
 {
 "classname" "func_large_pipe_corner"
 "origin" "-203 912 518"
 "angles" "0 90 90"
 }
-// entity 106
+// entity 105
 {
 "classname" "func_large_pipe_base"
 "origin" "-205 911 455"
 "angles" "0 0 -90"
 }
-// entity 107
+// entity 106
 {
 "classname" "func_large_pipe_base"
 "origin" "-207 911 393"
 "angles" "0 0 -90"
 }
-// entity 108
+// entity 107
 {
 "classname" "func_large_pipe_base"
 "origin" "-205 911 331"
 "angles" "0 0 -90"
 }
-// entity 109
+// entity 108
 {
 "classname" "func_large_pipe_base"
 "origin" "-205 911 269"
 "angles" "0 0 -90"
 }
-// entity 110
+// entity 109
 {
 "classname" "func_medium_valve_pipe"
 "origin" "-209 980 392"
 }
-// entity 111
+// entity 110
 {
 "classname" "func_medium_pipe"
 "origin" "-211 1052 490"
 "angles" "0 0 90"
 }
-// entity 112
+// entity 111
 {
 "classname" "func_medium_pipe"
 "origin" "-211 1034 490"
 "angles" "0 0 90"
 }
-// entity 113
+// entity 112
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1600 516"
 }
-// entity 114
+// entity 113
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1602 498"
 }
-// entity 115
+// entity 114
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1408 516"
 }
-// entity 116
+// entity 115
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1410 498"
 }
-// entity 117
+// entity 116
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1216 516"
 }
-// entity 118
+// entity 117
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1218 498"
 }
-// entity 119
+// entity 118
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1071 551"
 }
-// entity 120
+// entity 119
 {
 "classname" "func_large_pipe_base"
 "origin" "-203 1007 551"
 }
-// entity 121
+// entity 120
 {
 "classname" "func_large_pipe_base"
 "origin" "1107 845 209"
 "angles" "0 0 -90"
 }
-// entity 122
+// entity 121
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1050 298"
 "angles" "0 0 90"
 }
-// entity 123
+// entity 122
 {
 "classname" "func_medium_pipe"
 "origin" "1117 1033 298"
 "angles" "0 0 90"
 }
-// entity 124
+// entity 123
 {
 "classname" "func_medium_pipe"
 "origin" "1117 886 298"
 "angles" "0 0 90"
 }
-// entity 125
+// entity 124
 {
 "classname" "func_medium_pipe"
 "origin" "1117 876 298"
 "angles" "0 0 90"
 }
-// entity 126
+// entity 125
 {
 "classname" "func_medium_pipe"
 "origin" "-211 1052 298"
 "angles" "0 0 90"
 }
-// entity 127
+// entity 126
 {
 "classname" "func_medium_pipe"
 "origin" "-211 1034 298"
 "angles" "0 0 90"
 }
-// entity 128
+// entity 127
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1792 516"
 }
-// entity 129
+// entity 128
 {
 "classname" "func_medium_pipe"
 "origin" "-209 1794 498"
 }
-// entity 130
+// entity 129
 {
 "classname" "func_metal_fence"
 "origin" "910 958 280"
 }
-// entity 131
+// entity 130
 {
 "classname" "func_metal_fence"
 "origin" "918 892 280"
 "angle" "15"
 }
-// entity 132
+// entity 131
 {
 "classname" "func_metal_fence"
 "origin" "910 1024 280"
 }
-// entity 133
+// entity 132
 {
 "classname" "func_metal_fence"
 "origin" "910 1090 280"
 }
-// entity 134
+// entity 133
 {
 "classname" "func_metal_fence"
 "origin" "-10 220 280"
 }
-// entity 135
+// entity 134
 {
 "classname" "func_metal_fence"
 "origin" "-10 156 280"
 }
-// entity 136
+// entity 135
 {
 "classname" "func_metal_fence"
 "origin" "-10 284 280"
 }
-// entity 137
+// entity 136
 {
 "classname" "func_metal_fence"
 "origin" "-10 350 280"
 }
-// entity 138
+// entity 137
 {
 "classname" "func_metal_fence"
 "origin" "-10 478 280"
 }
-// entity 139
+// entity 138
 {
 "classname" "func_metal_fence"
 "origin" "-10 414 280"
 }
-// entity 140
+// entity 139
 {
 "classname" "func_metal_fence"
 "origin" "-10 580 280"
 }
-// entity 141
+// entity 140
 {
 "classname" "func_metal_fence"
 "origin" "-10 646 280"
 }
-// entity 142
+// entity 141
 {
 "classname" "func_metal_fence"
 "origin" "-10 794 280"
 }
-// entity 143
+// entity 142
 {
 "classname" "func_metal_fence"
 "origin" "-6 892 280"
 "angle" "5"
 }
-// entity 144
+// entity 143
 {
 "classname" "func_metal_fence"
 "origin" "-10 958 280"
 }
-// entity 145
+// entity 144
 {
 "classname" "func_metal_fence"
 "origin" "-10 1024 280"
 }
-// entity 146
+// entity 145
 {
 "classname" "func_metal_fence"
 "origin" "-10 1090 280"
 }
-// entity 147
+// entity 146
 {
 "classname" "func_metal_fence"
 "origin" "-10 712 280"
 }
-// entity 148
+// entity 147
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6301,35 +6005,35 @@
 "_tb_linked_group_id" "a1789175-6aa0-4c21-b650-3ac304419e35"
 "_tb_transformation" "1 0 0 0 0 1 0 6 0 0 1 0 0 0 0 1"
 }
-// entity 149
+// entity 148
 {
 "classname" "func_worn_metal_rack"
 "origin" "887 -333 266"
 "angle" "270"
 "_tb_group" "67"
 }
-// entity 150
+// entity 149
 {
 "classname" "func_worn_metal_rack"
 "origin" "888 -333 382"
 "angle" "270"
 "_tb_group" "67"
 }
-// entity 151
+// entity 150
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 -333 266"
 "angle" "90"
 "_tb_group" "67"
 }
-// entity 152
+// entity 151
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 -333 382"
 "angle" "90"
 "_tb_group" "67"
 }
-// entity 153
+// entity 152
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6338,35 +6042,35 @@
 "_tb_linked_group_id" "26f60e73-d056-4fd1-96b9-06e3c8ea0bd2"
 "_tb_transformation" "1 0 0 134 0 1 0 6 0 0 1 0 0 0 0 1"
 }
-// entity 154
+// entity 153
 {
 "classname" "func_worn_metal_rack"
 "origin" "1021 -333 266"
 "angle" "270"
 "_tb_group" "68"
 }
-// entity 155
+// entity 154
 {
 "classname" "func_worn_metal_rack"
 "origin" "1022 -333 382"
 "angle" "270"
 "_tb_group" "68"
 }
-// entity 156
+// entity 155
 {
 "classname" "func_worn_metal_rack"
 "origin" "1080 -333 266"
 "angle" "90"
 "_tb_group" "68"
 }
-// entity 157
+// entity 156
 {
 "classname" "func_worn_metal_rack"
 "origin" "1080 -333 382"
 "angle" "90"
 "_tb_group" "68"
 }
-// entity 158
+// entity 157
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6375,35 +6079,35 @@
 "_tb_linked_group_id" "3c8e9c33-3454-47fb-9fd4-de3760f6c4b1"
 "_tb_transformation" "5.053215498074303e-16 -1 0 323.99999999999955 1 5.053215498074303e-16 0 -387.9999999999998 0 0 1 -128 0 0 0 1"
 }
-// entity 159
+// entity 158
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 499 138"
 "angle" "0"
 "_tb_group" "69"
 }
-// entity 160
+// entity 159
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 500 254"
 "angle" "0"
 "_tb_group" "69"
 }
-// entity 161
+// entity 160
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 558 138"
 "angle" "180"
 "_tb_group" "69"
 }
-// entity 162
+// entity 161
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 558 254"
 "angle" "180"
 "_tb_group" "69"
 }
-// entity 163
+// entity 162
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6412,35 +6116,35 @@
 "_tb_linked_group_id" "f55edbf2-b5e3-4bfe-9db7-05eac13d4c87"
 "_tb_transformation" "5.053215498074303e-16 -1 0 323.99999999999955 1 5.053215498074303e-16 0 -107.99999999999977 0 0 1 -128 0 0 0 1"
 }
-// entity 164
+// entity 163
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 779 138"
 "angle" "0"
 "_tb_group" "71"
 }
-// entity 165
+// entity 164
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 780 254"
 "angle" "0"
 "_tb_group" "71"
 }
-// entity 166
+// entity 165
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 838 138"
 "angle" "180"
 "_tb_group" "71"
 }
-// entity 167
+// entity 166
 {
 "classname" "func_worn_metal_rack"
 "origin" "663 838 254"
 "angle" "180"
 "_tb_group" "71"
 }
-// entity 168
+// entity 167
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6449,35 +6153,35 @@
 "_tb_linked_group_id" "ad1e74d9-55fe-421e-b16f-6bff5f23f12c"
 "_tb_transformation" "5.053215498074303e-16 -1 0 -128.00000000000045 1 5.053215498074303e-16 0 -103.99999999999977 0 0 1 -128 0 0 0 1"
 }
-// entity 169
+// entity 168
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 783 138"
 "angle" "0"
 "_tb_group" "72"
 }
-// entity 170
+// entity 169
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 784 254"
 "angle" "0"
 "_tb_group" "72"
 }
-// entity 171
+// entity 170
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 842 138"
 "angle" "180"
 "_tb_group" "72"
 }
-// entity 172
+// entity 171
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 842 254"
 "angle" "180"
 "_tb_group" "72"
 }
-// entity 173
+// entity 172
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6486,669 +6190,649 @@
 "_tb_linked_group_id" "75ae3210-be05-4bc5-9875-2380aa0e1627"
 "_tb_transformation" "5.053215498074303e-16 -1 0 -128.00000000000045 1 5.053215498074303e-16 0 -383.9999999999998 0 0 1 -128 0 0 0 1"
 }
-// entity 174
+// entity 173
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 503 138"
 "angle" "0"
 "_tb_group" "73"
 }
-// entity 175
+// entity 174
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 504 254"
 "angle" "0"
 "_tb_group" "73"
 }
-// entity 176
+// entity 175
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 562 138"
 "angle" "180"
 "_tb_group" "73"
 }
-// entity 177
+// entity 176
 {
 "classname" "func_worn_metal_rack"
 "origin" "211 562 254"
 "angle" "180"
 "_tb_group" "73"
 }
-// entity 178
+// entity 177
 {
 "classname" "func_door"
 "origin" "1123 676 264"
 }
-// entity 179
+// entity 178
 {
 "classname" "func_metal_fence"
 "origin" "-10 156 280"
 }
-// entity 180
+// entity 179
 {
 "classname" "func_metal_fence"
 "origin" "-10 220 280"
 }
-// entity 181
+// entity 180
 {
 "classname" "func_metal_fence"
 "origin" "-10 284 280"
 }
-// entity 182
+// entity 181
 {
 "classname" "func_metal_fence"
 "origin" "-10 350 280"
 }
-// entity 183
+// entity 182
 {
 "classname" "func_metal_fence"
 "origin" "-10 414 280"
 }
-// entity 184
+// entity 183
 {
 "classname" "func_metal_fence"
 "origin" "540 30 280"
 "angle" "90"
 }
-// entity 185
+// entity 184
 {
 "classname" "func_metal_fence"
 "origin" "468 30 280"
 "angle" "90"
 }
-// entity 186
+// entity 185
 {
 "classname" "func_metal_fence"
 "origin" "392 28 280"
 "angle" "90"
 }
-// entity 187
+// entity 186
 {
 "classname" "func_metal_fence"
 "origin" "322 30 280"
 "angle" "90"
 }
-// entity 188
+// entity 187
 {
 "classname" "func_metal_fence"
 "origin" "250 30 280"
 "angle" "90"
 }
-// entity 189
+// entity 188
 {
 "classname" "func_metal_fence"
 "origin" "660 30 280"
 "angle" "90"
 }
-// entity 190
+// entity 189
 {
 "classname" "func_metal_fence"
 "origin" "392 1264 280"
 "angle" "90"
 }
-// entity 191
+// entity 190
 {
 "classname" "func_metal_fence"
 "origin" "250 1266 280"
 "angle" "90"
 }
-// entity 192
+// entity 191
 {
 "classname" "func_metal_fence"
 "origin" "322 1266 280"
 "angle" "90"
 }
-// entity 193
+// entity 192
 {
 "classname" "func_metal_fence"
 "origin" "468 1266 280"
 "angle" "90"
 }
-// entity 194
+// entity 193
 {
 "classname" "func_metal_fence"
 "origin" "540 1266 280"
 "angle" "90"
 }
-// entity 195
+// entity 194
 {
 "classname" "func_metal_fence"
 "origin" "660 1266 280"
 "angle" "90"
 }
-// entity 196
+// entity 195
 {
 "classname" "func_worn_metal_rack"
 "origin" "-38 673 262"
 }
-// entity 197
+// entity 196
 {
 "classname" "func_worn_metal_rack"
 "origin" "-38 593 262"
 }
-// entity 198
+// entity 197
 {
 "classname" "func_double_door"
-"origin" "360 -363 260"
+"origin" "360 -364 260"
 "angle" "90"
 }
-// entity 199
+// entity 198
 {
 "classname" "func_crate"
 "origin" "-29 739 262"
 }
-// entity 200
+// entity 199
 {
 "classname" "func_barrel"
-"origin" "-53 783 270"
+"origin" "-59 789 262"
 }
-// entity 201
+// entity 200
 {
 "classname" "func_crate"
 "origin" "-29 717 262"
 "angle" "15"
 }
-// entity 202
+// entity 201
 {
 "classname" "func_crate"
 "origin" "-29 717 280"
 "angle" "15"
 }
-// entity 203
+// entity 202
 {
 "classname" "func_crate"
 "origin" "-29 739 280"
 }
-// entity 204
+// entity 203
 {
 "classname" "func_worn_metal_rack"
 "origin" "1076 1011 284"
 "angles" "-90 0 75"
 }
-// entity 205
+// entity 204
 {
 "classname" "func_worn_metal_rack"
 "origin" "360 1612 272"
 "angle" "90"
 }
-// entity 206
+// entity 205
 {
 "classname" "func_worn_metal_rack"
 "origin" "296 1612 272"
 "angle" "90"
 }
-// entity 207
+// entity 206
 {
 "classname" "func_barrel_with_cloth"
 "origin" "672 68 141"
 }
+// entity 207
+{
+"classname" "func_barrel"
+"origin" "584 84 133"
+}
 // entity 208
 {
 "classname" "func_barrel"
-"origin" "584 84 141"
+"origin" "584 82 158"
 }
 // entity 209
 {
 "classname" "func_barrel"
-"origin" "584 82 172"
+"origin" "564 82 158"
 }
 // entity 210
 {
 "classname" "func_barrel"
-"origin" "564 82 172"
+"origin" "564 84 133"
 }
 // entity 211
 {
 "classname" "func_barrel"
-"origin" "564 84 141"
+"origin" "544 82 158"
 }
 // entity 212
 {
 "classname" "func_barrel"
-"origin" "544 82 172"
+"origin" "544 84 133"
 }
 // entity 213
-{
-"classname" "func_barrel"
-"origin" "544 84 141"
-}
-// entity 214
 {
 "classname" "func_crate"
 "origin" "476 88 141"
 }
-// entity 215
+// entity 214
 {
 "classname" "func_crate"
 "origin" "452 88 141"
 }
-// entity 216
+// entity 215
 {
 "classname" "func_industrial_wall_lamp"
 "origin" "500 68 133"
 "angles" "90 0 -60"
 }
+// entity 216
+{
+"classname" "func_barrel"
+"origin" "500 132 133"
+}
 // entity 217
 {
 "classname" "func_barrel"
-"origin" "500 132 141"
+"origin" "480 132 133"
 }
 // entity 218
 {
 "classname" "func_barrel"
-"origin" "480 132 141"
+"origin" "460 132 133"
 }
 // entity 219
-{
-"classname" "func_barrel"
-"origin" "460 132 141"
-}
-// entity 220
 {
 "classname" "func_crate"
 "origin" "1092 -339 294"
 }
-// entity 221
+// entity 220
 {
 "classname" "func_crate"
 "origin" "1068 -339 294"
 }
-// entity 222
+// entity 221
 {
 "classname" "func_crate2"
 "origin" "1014 -339 306"
 }
-// entity 223
+// entity 222
 {
 "classname" "func_medium_pipe"
 "origin" "1114 -362 272"
 }
-// entity 224
+// entity 223
 {
 "classname" "func_caged_hanging_light"
 "origin" "1016 -357 312"
 }
-// entity 225
+// entity 224
 {
 "classname" "func_wire3"
 "origin" "1076 -362 417"
 "angles" "0 90 0"
 }
-// entity 226
+// entity 225
 {
 "classname" "func_wire3"
 "origin" "874 -362 417"
 "angles" "0 90 0"
 }
-// entity 227
+// entity 226
 {
 "classname" "func_wire3"
 "origin" "678 -362 417"
 "angles" "0 90 0"
 }
-// entity 228
+// entity 227
 {
 "classname" "func_wire3"
 "origin" "475 -362 417"
 "angles" "0 90 0"
 }
-// entity 229
+// entity 228
 {
 "classname" "func_wire3"
 "origin" "-154 -362 417"
 "angles" "0 90 0"
 }
-// entity 230
+// entity 229
 {
 "classname" "func_wire3"
 "origin" "42 -362 417"
 "angles" "0 90 0"
 }
-// entity 231
+// entity 230
 {
 "classname" "func_wire3"
 "origin" "243 -362 417"
 "angles" "0 90 0"
 }
-// entity 232
+// entity 231
 {
 "classname" "func_wire3"
 "origin" "1076 -362 436"
 "angles" "0 90 0"
 }
-// entity 233
+// entity 232
 {
 "classname" "func_wire3"
 "origin" "874 -362 436"
 "angles" "0 90 0"
 }
-// entity 234
+// entity 233
 {
 "classname" "func_wire3"
 "origin" "678 -362 436"
 "angles" "0 90 0"
 }
-// entity 235
+// entity 234
 {
 "classname" "func_wire3"
 "origin" "475 -362 436"
 "angles" "0 90 0"
 }
-// entity 236
+// entity 235
 {
 "classname" "func_wire3"
 "origin" "273 -362 436"
 "angles" "0 90 0"
 }
-// entity 237
+// entity 236
 {
 "classname" "func_wire3"
 "origin" "71 -362 436"
 "angles" "0 90 0"
 }
-// entity 238
+// entity 237
 {
 "classname" "func_wire3"
 "origin" "-130 -362 436"
 "angles" "0 90 0"
 }
+// entity 238
+{
+"classname" "func_crate3"
+"origin" "878 738 140"
+}
 // entity 239
 {
 "classname" "func_crate3"
-"origin" "878 738 145"
+"origin" "878 710 140"
 }
 // entity 240
 {
 "classname" "func_crate3"
-"origin" "878 710 145"
+"origin" "878 679 140"
+"angles" "0 0 90"
 }
 // entity 241
 {
 "classname" "func_crate3"
-"origin" "878 679 149"
+"origin" "878 679 153"
 "angles" "0 0 90"
 }
 // entity 242
 {
-"classname" "func_crate3"
-"origin" "878 679 175"
-"angles" "0 0 90"
+"classname" "func_crate"
+"origin" "868 624 141"
 }
 // entity 243
 {
 "classname" "func_crate"
-"origin" "868 624 141"
-}
-// entity 244
-{
-"classname" "func_crate"
 "origin" "870 600 141"
 }
-// entity 245
+// entity 244
 {
 "classname" "func_metal_fence"
 "origin" "858 620 155"
 }
-// entity 246
+// entity 245
 {
 "classname" "func_barrel"
-"origin" "536 1192 133"
+"origin" "534 1192 133"
 }
-// entity 247
+// entity 246
 {
 "classname" "func_barrel"
 "origin" "516 1192 133"
 }
+// entity 247
+{
+"classname" "func_barrel"
+"origin" "500 1192 133"
+}
 // entity 248
 {
 "classname" "func_barrel"
-"origin" "496 1192 133"
+"origin" "500 1190 160"
 }
 // entity 249
 {
 "classname" "func_barrel"
-"origin" "496 1190 164"
+"origin" "516 1190 160"
 }
 // entity 250
 {
 "classname" "func_barrel"
-"origin" "516 1190 164"
+"origin" "534 1190 160"
 }
 // entity 251
 {
-"classname" "func_barrel"
-"origin" "536 1190 164"
+"classname" "func_barrel_with_cloth"
+"origin" "556 1136 135"
 }
 // entity 252
 {
-"classname" "func_barrel_with_cloth"
-"origin" "556 1136 141"
+"classname" "func_crate3"
+"origin" "236 835 140"
+"angles" "0 0 -90"
 }
 // entity 253
 {
 "classname" "func_crate3"
-"origin" "244 848 149"
+"origin" "237 805 140"
 "angles" "0 0 -90"
 }
 // entity 254
 {
 "classname" "func_crate3"
-"origin" "244 796 149"
+"origin" "213 782 173"
 "angles" "0 0 -90"
 }
 // entity 255
 {
 "classname" "func_crate3"
-"origin" "244 796 173"
+"origin" "212 839 172"
 "angles" "0 0 -90"
 }
 // entity 256
 {
-"classname" "func_crate3"
-"origin" "244 848 173"
-"angles" "0 0 -90"
-}
-// entity 257
-{
 "classname" "func_crate"
-"origin" "244 840 187"
+"origin" "214 837 197"
 "angle" "30"
 }
-// entity 258
+// entity 257
 {
 "classname" "func_worn_metal_rack"
 "origin" "254 163 136"
 }
-// entity 259
+// entity 258
 {
 "classname" "func_worn_metal_rack"
 "origin" "254 99 136"
 }
+// entity 259
+{
+"classname" "func_crate3"
+"origin" "210 490 172"
+"angles" "0 -30 -90"
+}
 // entity 260
 {
 "classname" "func_crate3"
-"origin" "236 490 173"
-"angles" "0 -30 -90"
+"origin" "241 512 140"
+"angles" "0 0 -90"
 }
 // entity 261
 {
 "classname" "func_crate3"
-"origin" "244 490 149"
+"origin" "214 542 172"
 "angles" "0 0 -90"
 }
 // entity 262
 {
 "classname" "func_crate3"
-"origin" "244 542 173"
+"origin" "243 541 140"
 "angles" "0 0 -90"
 }
 // entity 263
 {
-"classname" "func_crate3"
-"origin" "244 542 149"
-"angles" "0 0 -90"
-}
-// entity 264
-{
 "classname" "func_crate"
-"origin" "268 540 135"
+"origin" "267 540 135"
 "angle" "30"
 }
-// entity 265
+// entity 264
 {
 "classname" "func_crate"
 "origin" "272 504 135"
 "angle" "30"
 }
-// entity 266
-{
-"classname" "func_crate3"
-"origin" "260 1212 146"
-}
-// entity 267
+// entity 265
 {
 "classname" "func_crate2"
 "origin" "308 1212 145"
 }
-// entity 268
+// entity 266
 {
 "classname" "func_crate3"
-"origin" "338 1212 146"
+"origin" "338 1212 139"
 }
-// entity 269
-{
-"classname" "func_crate3"
-"origin" "296 1172 146"
-}
-// entity 270
+// entity 267
 {
 "classname" "func_crate2"
-"origin" "276 1140 149"
+"origin" "277 1138 145"
 }
-// entity 271
+// entity 268
 {
 "classname" "func_worn_metal_rack"
 "origin" "-38 925 262"
 }
-// entity 272
+// entity 269
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 625 262"
 }
-// entity 273
+// entity 270
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 689 262"
 }
-// entity 274
+// entity 271
 {
 "classname" "func_tanker_box"
 "origin" "-34 594 290"
 "angle" "90"
 }
-// entity 275
+// entity 272
 {
 "classname" "func_crate"
-"origin" "-43 668 289"
+"origin" "-43 660 289"
+}
+// entity 273
+{
+"classname" "func_crate3"
+"origin" "384 128 152"
+"angles" "0 90 -90"
+}
+// entity 274
+{
+"classname" "func_crate3"
+"origin" "384 128 139"
+"angles" "0 90 -90"
+}
+// entity 275
+{
+"classname" "func_crate3"
+"origin" "414 120 152"
+"angles" "0 60 -90"
 }
 // entity 276
 {
 "classname" "func_crate3"
-"origin" "362 157 173"
+"origin" "414 128 139"
 "angles" "0 90 -90"
 }
 // entity 277
 {
-"classname" "func_crate3"
-"origin" "362 157 149"
-"angles" "0 90 -90"
+"classname" "func_crate"
+"origin" "495 204 141"
 }
 // entity 278
 {
 "classname" "func_crate3"
-"origin" "414 149 173"
-"angles" "0 60 -90"
+"origin" "-30 -339 271"
+"angle" "-2"
 }
 // entity 279
 {
 "classname" "func_crate3"
-"origin" "414 157 149"
-"angles" "0 90 -90"
+"origin" "-58 -339 271"
+"angle" "-2"
 }
 // entity 280
 {
-"classname" "func_crate"
-"origin" "495 204 141"
+"classname" "func_crate3"
+"origin" "-58 -339 284"
+"angle" "-2"
 }
 // entity 281
 {
 "classname" "func_crate3"
-"origin" "-21 -332 277"
+"origin" "-30 -339 284"
 "angle" "-2"
 }
 // entity 282
 {
 "classname" "func_crate3"
-"origin" "-73 -332 277"
+"origin" "-30 -325 284"
 "angle" "-2"
 }
 // entity 283
 {
 "classname" "func_crate3"
-"origin" "-73 -332 303"
+"origin" "-30 -325 271"
 "angle" "-2"
 }
 // entity 284
 {
 "classname" "func_crate3"
-"origin" "-21 -332 303"
+"origin" "-58 -325 271"
 "angle" "-2"
 }
 // entity 285
 {
 "classname" "func_crate3"
-"origin" "-21 -304 303"
+"origin" "-58 -325 284"
 "angle" "-2"
 }
 // entity 286
 {
-"classname" "func_crate3"
-"origin" "-21 -304 277"
-"angle" "-2"
+"classname" "func_crate"
+"origin" "47 -327 264"
 }
 // entity 287
 {
-"classname" "func_crate3"
-"origin" "-73 -304 277"
-"angle" "-2"
+"classname" "func_crate"
+"origin" "25 -320 264"
 }
 // entity 288
-{
-"classname" "func_crate3"
-"origin" "-73 -304 303"
-"angle" "-2"
-}
-// entity 289
-{
-"classname" "func_crate"
-"origin" "56 -320 272"
-}
-// entity 290
-{
-"classname" "func_crate"
-"origin" "34 -318 272"
-}
-// entity 291
-{
-"classname" "func_barrel_with_cloth"
-"origin" "92 -302 272"
-}
-// entity 292
-{
-"classname" "func_large_pipe_cross"
-"origin" "-140 -306 284"
-}
-// entity 293
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -7157,182 +6841,182 @@
 "_tb_linked_group_id" "8204c944-ed31-4af5-b379-819c87632eae"
 "_tb_transformation" "6.123233995736766e-17 -1 0 380 1 6.123233995736766e-17 0 -528 0 0 1 0 0 0 0 1"
 }
-// entity 294
+// entity 289
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 295
+// entity 290
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 296
+// entity 291
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 297
+// entity 292
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 298
+// entity 293
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 299
+// entity 294
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 300
+// entity 295
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 301
+// entity 296
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 302
+// entity 297
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 303
+// entity 298
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 304
+// entity 299
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 305
+// entity 300
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 306
+// entity 301
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 307
+// entity 302
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 308
+// entity 303
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 309
+// entity 304
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 310
+// entity 305
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 311
+// entity 306
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 312
+// entity 307
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 313
+// entity 308
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 314
+// entity 309
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 315
+// entity 310
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 316
+// entity 311
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 317
+// entity 312
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 318
+// entity 313
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 319
+// entity 314
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -7341,211 +7025,182 @@
 "_tb_linked_group_id" "272964d2-ac5b-4deb-aebe-5d09ce1224d4"
 "_tb_transformation" "-1 -1.2246467991473532e-16 0 22 1.2246467991473532e-16 -1 0 132 0 0 1 -2 0 0 0 1"
 }
-// entity 320
+// entity 315
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 321
+// entity 316
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 322
+// entity 317
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 323
+// entity 318
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 324
+// entity 319
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 325
+// entity 320
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 326
+// entity 321
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 327
+// entity 322
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 328
+// entity 323
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 329
+// entity 324
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 330
+// entity 325
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 331
+// entity 326
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 332
+// entity 327
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 333
+// entity 328
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 334
+// entity 329
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 335
+// entity 330
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 336
+// entity 331
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 337
+// entity 332
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 338
+// entity 333
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 339
+// entity 334
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 340
+// entity 335
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 341
+// entity 336
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 342
+// entity 337
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 343
+// entity 338
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 344
+// entity 339
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 345
-{
-"classname" "func_trash_can"
-"origin" "728 -300 272"
-}
-// entity 346
-{
-"classname" "func_crate3"
-"origin" "811 -332 303"
-"angle" "-2"
-}
-// entity 347
-{
-"classname" "func_crate3"
-"origin" "759 -332 277"
-"angle" "-2"
-}
-// entity 348
-{
-"classname" "func_crate3"
-"origin" "759 -332 303"
-"angle" "-2"
-}
-// entity 349
-{
-"classname" "func_crate3"
-"origin" "811 -332 277"
-"angle" "-2"
-}
-// entity 350
+// entity 340
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -7554,324 +7209,300 @@
 "_tb_linked_group_id" "532bb207-a4ac-4e1a-915b-70388eeceb99"
 "_tb_transformation" "-1 7.428289848809505e-16 0 876 -7.428289848809505e-16 -1 0 878.0000000000003 0 0 1 -130 0 0 0 1"
 }
-// entity 351
+// entity 341
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 352
+// entity 342
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 353
+// entity 343
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 354
+// entity 344
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 355
+// entity 345
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 356
+// entity 346
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 357
+// entity 347
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 358
+// entity 348
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 359
+// entity 349
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 360
+// entity 350
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 361
+// entity 351
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 362
+// entity 352
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 363
+// entity 353
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 364
+// entity 354
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 365
+// entity 355
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 366
+// entity 356
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 367
+// entity 357
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 368
+// entity 358
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 369
+// entity 359
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 370
+// entity 360
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 371
+// entity 361
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 372
+// entity 362
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 373
+// entity 363
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 374
+// entity 364
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 375
+// entity 365
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 376
+// entity 366
 {
 "classname" "func_crate3"
-"origin" "358 1182 145"
-"angle" "90"
-}
-// entity 377
-{
-"classname" "func_crate3"
-"origin" "386 1182 145"
-"angle" "90"
-}
-// entity 378
-{
-"classname" "func_crate3"
-"origin" "417 1182 175"
+"origin" "417 1182 152"
 "angles" "0 90 90"
 }
-// entity 379
+// entity 367
 {
 "classname" "func_crate3"
-"origin" "417 1182 149"
+"origin" "417 1182 139"
 "angles" "0 90 90"
 }
-// entity 380
+// entity 368
 {
 "classname" "func_crate"
 "origin" "336 1160 133"
 }
-// entity 381
+// entity 369
 {
 "classname" "func_crate"
 "origin" "312 1144 133"
 }
-// entity 382
+// entity 370
 {
 "classname" "func_crate3"
-"origin" "662 790 177"
+"origin" "662 790 179"
 "angles" "0 0 90"
+}
+// entity 371
+{
+"classname" "func_crate3"
+"origin" "664 790 204"
+"angles" "0 0 90"
+}
+// entity 372
+{
+"classname" "func_crate"
+"origin" "656 828 167"
+}
+// entity 373
+{
+"classname" "func_crate"
+"origin" "656 850 167"
+}
+// entity 374
+{
+"classname" "func_crate2"
+"origin" "660 486 209"
+}
+// entity 375
+{
+"classname" "func_crate2"
+"origin" "660 514 209"
+}
+// entity 376
+{
+"classname" "func_crate3"
+"origin" "-202 232 272"
+}
+// entity 377
+{
+"classname" "func_crate3"
+"origin" "-203 219 270"
+}
+// entity 378
+{
+"classname" "func_crate3"
+"origin" "-204 206 271"
+}
+// entity 379
+{
+"classname" "func_crate2"
+"origin" "-202 179 277"
+}
+// entity 380
+{
+"classname" "func_crate2"
+"origin" "-202 180 303"
+}
+// entity 381
+{
+"classname" "func_crate3"
+"origin" "-190 226 271"
+"angles" "0 0 90"
+}
+// entity 382
+{
+"classname" "func_crate"
+"origin" "952 694 290"
 }
 // entity 383
 {
 "classname" "func_crate3"
-"origin" "662 790 207"
+"origin" "944 640 296"
 "angles" "0 0 90"
 }
 // entity 384
 {
 "classname" "func_crate"
-"origin" "656 828 167"
+"origin" "952 702 322"
 }
 // entity 385
 {
 "classname" "func_crate"
-"origin" "656 850 167"
+"origin" "952 680 322"
 }
 // entity 386
 {
-"classname" "func_barrel"
-"origin" "686 480 173"
-"angles" "0 0 -90"
+"classname" "func_crate3"
+"origin" "931 -332 300"
+"angle" "-2"
 }
 // entity 387
 {
-"classname" "func_barrel"
-"origin" "686 540 173"
-"angles" "0 0 -90"
+"classname" "func_crate3"
+"origin" "875 -332 300"
+"angle" "-2"
 }
 // entity 388
-{
-"classname" "func_crate2"
-"origin" "660 486 209"
-}
-// entity 389
-{
-"classname" "func_crate2"
-"origin" "660 514 209"
-}
-// entity 390
-{
-"classname" "func_crate3"
-"origin" "-202 232 280"
-}
-// entity 391
-{
-"classname" "func_crate3"
-"origin" "-202 206 280"
-}
-// entity 392
-{
-"classname" "func_crate3"
-"origin" "-202 178 280"
-}
-// entity 393
-{
-"classname" "func_crate2"
-"origin" "-202 218 332"
-}
-// entity 394
-{
-"classname" "func_crate2"
-"origin" "-202 190 332"
-}
-// entity 395
-{
-"classname" "func_crate3"
-"origin" "-172 226 280"
-"angles" "0 0 90"
-}
-// entity 396
-{
-"classname" "func_crate"
-"origin" "952 694 290"
-}
-// entity 397
-{
-"classname" "func_crate3"
-"origin" "944 640 304"
-"angles" "0 0 90"
-}
-// entity 398
-{
-"classname" "func_crate"
-"origin" "952 702 322"
-}
-// entity 399
-{
-"classname" "func_crate"
-"origin" "952 680 322"
-}
-// entity 400
-{
-"classname" "func_crate3"
-"origin" "931 -332 307"
-"angle" "-2"
-}
-// entity 401
-{
-"classname" "func_crate3"
-"origin" "875 -332 307"
-"angle" "-2"
-}
-// entity 402
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -7880,31 +7511,460 @@
 "_tb_linked_group_id" "6495e866-dea5-48a4-acca-c8295e5e9d50"
 "_tb_transformation" "1 0 0 96 0 1 0 1946 0 0 1 0 0 0 0 1"
 }
-// entity 403
+// entity 389
 {
 "classname" "func_worn_metal_rack"
 "origin" "983 1607 266"
 "angle" "270"
 "_tb_group" "77"
 }
-// entity 404
+// entity 390
 {
 "classname" "func_worn_metal_rack"
 "origin" "984 1607 382"
 "angle" "270"
 "_tb_group" "77"
 }
-// entity 405
+// entity 391
 {
 "classname" "func_worn_metal_rack"
 "origin" "1042 1607 266"
 "angle" "90"
 "_tb_group" "77"
 }
-// entity 406
+// entity 392
 {
 "classname" "func_worn_metal_rack"
 "origin" "1042 1607 382"
 "angle" "90"
 "_tb_group" "77"
+}
+// entity 393
+{
+"classname" "func_crate3"
+"origin" "666 542 172"
+"angles" "0 0 -90"
+}
+// entity 394
+{
+"classname" "func_crate3"
+"origin" "666 486 172"
+"angles" "0 0 -90"
+}
+// entity 395
+{
+"classname" "func_crate2"
+"origin" "660 546 209"
+}
+// entity 396
+{
+"classname" "func_crate2"
+"origin" "660 574 209"
+}
+// entity 397
+{
+"classname" "func_crate3"
+"origin" "665 854 204"
+"angles" "0 0 90"
+}
+// entity 398
+{
+"classname" "func_tanker_box"
+"origin" "-34 672 352"
+"angle" "90"
+}
+// entity 399
+{
+"classname" "func_crate2"
+"origin" "-40 684 334"
+}
+// entity 400
+{
+"classname" "func_crate2"
+"origin" "-40 658 334"
+}
+// entity 401
+{
+"classname" "func_crate"
+"origin" "-43 682 289"
+}
+// entity 402
+{
+"classname" "func_crate2"
+"origin" "-40 578 334"
+}
+// entity 403
+{
+"classname" "func_crate2"
+"origin" "-40 604 334"
+}
+// entity 404
+{
+"classname" "func_crate2"
+"origin" "-40 578 366"
+}
+// entity 405
+{
+"classname" "func_crate2"
+"origin" "-40 604 366"
+}
+// entity 406
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "func_big_metal_rack"
+"_tb_id" "79"
+"_tb_linked_group_id" "16179a1b-e9f4-46bc-852b-de7e6eebfabf"
+"_tb_transformation" "1 0 0 -736 0 1 0 6 0 0 1 0 0 0 0 1"
+}
+// entity 407
+{
+"classname" "func_worn_metal_rack"
+"origin" "151 -333 266"
+"angle" "270"
+"_tb_group" "79"
+}
+// entity 408
+{
+"classname" "func_worn_metal_rack"
+"origin" "152 -333 382"
+"angle" "270"
+"_tb_group" "79"
+}
+// entity 409
+{
+"classname" "func_worn_metal_rack"
+"origin" "210 -333 266"
+"angle" "90"
+"_tb_group" "79"
+}
+// entity 410
+{
+"classname" "func_worn_metal_rack"
+"origin" "210 -333 382"
+"angle" "90"
+"_tb_group" "79"
+}
+// entity 411
+{
+"classname" "func_crate3"
+"origin" "195 -332 300"
+"angle" "-2"
+}
+// entity 412
+{
+"classname" "func_crate3"
+"origin" "139 -332 300"
+"angle" "-2"
+}
+// entity 413
+{
+"classname" "func_industrial_light"
+"origin" "618 -266 296"
+"angles" "0 -45 0"
+}
+// entity 414
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "func_stairs"
+"_tb_id" "63"
+"_tb_linked_group_id" "33aa1b9b-772e-40ec-a70c-76f411d9e788"
+// brush 0
+{
+( 744 398 137 ) ( 744 390 137 ) ( 744 390 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 390 137 ) ( 900 390 137 ) ( 900 390 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 390 133 ) ( 900 398 133 ) ( 744 398 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 398 137 ) ( 900 398 137 ) ( 900 390 137 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 398 133 ) ( 900 398 137 ) ( 744 398 137 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 390 137 ) ( 900 398 137 ) ( 900 398 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 1
+{
+( 744 390 141 ) ( 744 382 141 ) ( 744 382 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 382 141 ) ( 900 382 141 ) ( 900 382 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 382 133 ) ( 900 390 133 ) ( 744 390 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 390 141 ) ( 900 390 141 ) ( 900 382 141 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 390 133 ) ( 900 390 141 ) ( 744 390 141 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 382 141 ) ( 900 390 141 ) ( 900 390 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 2
+{
+( 744 382 145 ) ( 744 373 145 ) ( 744 373 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 373 145 ) ( 900 373 145 ) ( 900 373 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 373 133 ) ( 900 382 133 ) ( 744 382 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 382 145 ) ( 900 382 145 ) ( 900 373 145 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 382 133 ) ( 900 382 145 ) ( 744 382 145 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 373 145 ) ( 900 382 145 ) ( 900 382 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 3
+{
+( 744 373 149 ) ( 744 365 149 ) ( 744 365 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 365 149 ) ( 900 365 149 ) ( 900 365 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 365 133 ) ( 900 373 133 ) ( 744 373 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 373 149 ) ( 900 373 149 ) ( 900 365 149 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 373 133 ) ( 900 373 149 ) ( 744 373 149 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 365 149 ) ( 900 373 149 ) ( 900 373 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 4
+{
+( 744 365 153 ) ( 744 357 153 ) ( 744 357 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 357 153 ) ( 900 357 153 ) ( 900 357 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 357 133 ) ( 900 365 133 ) ( 744 365 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 365 153 ) ( 900 365 153 ) ( 900 357 153 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 365 133 ) ( 900 365 153 ) ( 744 365 153 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 357 153 ) ( 900 365 153 ) ( 900 365 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 5
+{
+( 744 357 157 ) ( 744 349 157 ) ( 744 349 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 349 157 ) ( 900 349 157 ) ( 900 349 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 349 133 ) ( 900 357 133 ) ( 744 357 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 357 157 ) ( 900 357 157 ) ( 900 349 157 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 357 133 ) ( 900 357 157 ) ( 744 357 157 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 349 157 ) ( 900 357 157 ) ( 900 357 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 6
+{
+( 744 349 161 ) ( 744 341 161 ) ( 744 341 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 341 161 ) ( 900 341 161 ) ( 900 341 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 341 133 ) ( 900 349 133 ) ( 744 349 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 349 161 ) ( 900 349 161 ) ( 900 341 161 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 349 133 ) ( 900 349 161 ) ( 744 349 161 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 341 161 ) ( 900 349 161 ) ( 900 349 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 7
+{
+( 744 341 165 ) ( 744 333 165 ) ( 744 333 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 333 165 ) ( 900 333 165 ) ( 900 333 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 333 133 ) ( 900 341 133 ) ( 744 341 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 341 165 ) ( 900 341 165 ) ( 900 333 165 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 341 133 ) ( 900 341 165 ) ( 744 341 165 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 333 165 ) ( 900 341 165 ) ( 900 341 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 8
+{
+( 744 333 169 ) ( 744 324 169 ) ( 744 324 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 324 169 ) ( 900 324 169 ) ( 900 324 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 324 133 ) ( 900 333 133 ) ( 744 333 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 333 169 ) ( 900 333 169 ) ( 900 324 169 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 333 133 ) ( 900 333 169 ) ( 744 333 169 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 324 169 ) ( 900 333 169 ) ( 900 333 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 9
+{
+( 744 324 173 ) ( 744 316 173 ) ( 744 316 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 316 173 ) ( 900 316 173 ) ( 900 316 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 316 133 ) ( 900 324 133 ) ( 744 324 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 324 173 ) ( 900 324 173 ) ( 900 316 173 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 324 133 ) ( 900 324 173 ) ( 744 324 173 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 316 173 ) ( 900 324 173 ) ( 900 324 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 10
+{
+( 744 316 177 ) ( 744 308 177 ) ( 744 308 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 308 177 ) ( 900 308 177 ) ( 900 308 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 308 133 ) ( 900 316 133 ) ( 744 316 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 316 177 ) ( 900 316 177 ) ( 900 308 177 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 316 133 ) ( 900 316 177 ) ( 744 316 177 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 308 177 ) ( 900 316 177 ) ( 900 316 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 11
+{
+( 744 308 181 ) ( 744 300 181 ) ( 744 300 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 300 181 ) ( 900 300 181 ) ( 900 300 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 300 133 ) ( 900 308 133 ) ( 744 308 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 308 181 ) ( 900 308 181 ) ( 900 300 181 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 308 133 ) ( 900 308 181 ) ( 744 308 181 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 300 181 ) ( 900 308 181 ) ( 900 308 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 12
+{
+( 744 300 185 ) ( 744 292 185 ) ( 744 292 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 292 185 ) ( 900 292 185 ) ( 900 292 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 292 133 ) ( 900 300 133 ) ( 744 300 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 300 185 ) ( 900 300 185 ) ( 900 292 185 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 300 133 ) ( 900 300 185 ) ( 744 300 185 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 292 185 ) ( 900 300 185 ) ( 900 300 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 13
+{
+( 744 292 189 ) ( 744 283 189 ) ( 744 283 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 283 189 ) ( 900 283 189 ) ( 900 283 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 283 133 ) ( 900 292 133 ) ( 744 292 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 292 189 ) ( 900 292 189 ) ( 900 283 189 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 292 133 ) ( 900 292 189 ) ( 744 292 189 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 283 189 ) ( 900 292 189 ) ( 900 292 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 14
+{
+( 744 283 193 ) ( 744 275 193 ) ( 744 275 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 275 193 ) ( 900 275 193 ) ( 900 275 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 275 133 ) ( 900 283 133 ) ( 744 283 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 283 193 ) ( 900 283 193 ) ( 900 275 193 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 283 133 ) ( 900 283 193 ) ( 744 283 193 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 275 193 ) ( 900 283 193 ) ( 900 283 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 15
+{
+( 744 275 197 ) ( 744 267 197 ) ( 744 267 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 267 197 ) ( 900 267 197 ) ( 900 267 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 267 133 ) ( 900 275 133 ) ( 744 275 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 275 197 ) ( 900 275 197 ) ( 900 267 197 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 275 133 ) ( 900 275 197 ) ( 744 275 197 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 267 197 ) ( 900 275 197 ) ( 900 275 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 16
+{
+( 744 267 201 ) ( 744 259 201 ) ( 744 259 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 259 201 ) ( 900 259 201 ) ( 900 259 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 259 133 ) ( 900 267 133 ) ( 744 267 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 267 201 ) ( 900 267 201 ) ( 900 259 201 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 267 133 ) ( 900 267 201 ) ( 744 267 201 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 259 201 ) ( 900 267 201 ) ( 900 267 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 17
+{
+( 744 259 205 ) ( 744 251 205 ) ( 744 251 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 251 205 ) ( 900 251 205 ) ( 900 251 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 251 133 ) ( 900 259 133 ) ( 744 259 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 259 205 ) ( 900 259 205 ) ( 900 251 205 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 259 133 ) ( 900 259 205 ) ( 744 259 205 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 251 205 ) ( 900 259 205 ) ( 900 259 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 18
+{
+( 744 251 209 ) ( 744 243 209 ) ( 744 243 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 243 209 ) ( 900 243 209 ) ( 900 243 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 243 133 ) ( 900 251 133 ) ( 744 251 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 251 209 ) ( 900 251 209 ) ( 900 243 209 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 251 133 ) ( 900 251 209 ) ( 744 251 209 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 243 209 ) ( 900 251 209 ) ( 900 251 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 19
+{
+( 744 243 213 ) ( 744 234 213 ) ( 744 234 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 234 213 ) ( 900 234 213 ) ( 900 234 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 234 133 ) ( 900 243 133 ) ( 744 243 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 243 213 ) ( 900 243 213 ) ( 900 234 213 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 243 133 ) ( 900 243 213 ) ( 744 243 213 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 234 213 ) ( 900 243 213 ) ( 900 243 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 20
+{
+( 744 234 217 ) ( 744 226 217 ) ( 744 226 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 226 217 ) ( 900 226 217 ) ( 900 226 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 226 133 ) ( 900 234 133 ) ( 744 234 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 234 217 ) ( 900 234 217 ) ( 900 226 217 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 234 133 ) ( 900 234 217 ) ( 744 234 217 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 226 217 ) ( 900 234 217 ) ( 900 234 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 21
+{
+( 744 226 221 ) ( 744 218 221 ) ( 744 218 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 218 221 ) ( 900 218 221 ) ( 900 218 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 218 133 ) ( 900 226 133 ) ( 744 226 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 226 221 ) ( 900 226 221 ) ( 900 218 221 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 226 133 ) ( 900 226 221 ) ( 744 226 221 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 218 221 ) ( 900 226 221 ) ( 900 226 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 22
+{
+( 744 218 225 ) ( 744 210 225 ) ( 744 210 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 210 225 ) ( 900 210 225 ) ( 900 210 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 210 133 ) ( 900 218 133 ) ( 744 218 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 218 225 ) ( 900 218 225 ) ( 900 210 225 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 218 133 ) ( 900 218 225 ) ( 744 218 225 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 210 225 ) ( 900 218 225 ) ( 900 218 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 23
+{
+( 744 210 229 ) ( 744 202 229 ) ( 744 202 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 202 229 ) ( 900 202 229 ) ( 900 202 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 202 133 ) ( 900 210 133 ) ( 744 210 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 210 229 ) ( 900 210 229 ) ( 900 202 229 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 210 133 ) ( 900 210 229 ) ( 744 210 229 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 202 229 ) ( 900 210 229 ) ( 900 210 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 24
+{
+( 744 202 233 ) ( 744 193 233 ) ( 744 193 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 193 233 ) ( 900 193 233 ) ( 900 193 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 193 133 ) ( 900 202 133 ) ( 744 202 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 202 233 ) ( 900 202 233 ) ( 900 193 233 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 202 133 ) ( 900 202 233 ) ( 744 202 233 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 193 233 ) ( 900 202 233 ) ( 900 202 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 25
+{
+( 744 193 237 ) ( 744 185 237 ) ( 744 185 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 185 237 ) ( 900 185 237 ) ( 900 185 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 185 133 ) ( 900 193 133 ) ( 744 193 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 193 237 ) ( 900 193 237 ) ( 900 185 237 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 193 133 ) ( 900 193 237 ) ( 744 193 237 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 185 237 ) ( 900 193 237 ) ( 900 193 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 26
+{
+( 744 185 241 ) ( 744 177 241 ) ( 744 177 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 177 241 ) ( 900 177 241 ) ( 900 177 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 177 133 ) ( 900 185 133 ) ( 744 185 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 185 241 ) ( 900 185 241 ) ( 900 177 241 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 185 133 ) ( 900 185 241 ) ( 744 185 241 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 177 241 ) ( 900 185 241 ) ( 900 185 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 27
+{
+( 744 177 245 ) ( 744 169 245 ) ( 744 169 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 169 245 ) ( 900 169 245 ) ( 900 169 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 169 133 ) ( 900 177 133 ) ( 744 177 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 177 245 ) ( 900 177 245 ) ( 900 169 245 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 177 133 ) ( 900 177 245 ) ( 744 177 245 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 169 245 ) ( 900 177 245 ) ( 900 177 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 28
+{
+( 744 169 249 ) ( 744 161 249 ) ( 744 161 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 161 249 ) ( 900 161 249 ) ( 900 161 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 161 133 ) ( 900 169 133 ) ( 744 169 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 169 249 ) ( 900 169 249 ) ( 900 161 249 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 169 133 ) ( 900 169 249 ) ( 744 169 249 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 161 249 ) ( 900 169 249 ) ( 900 169 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 29
+{
+( 744 161 253 ) ( 744 153 253 ) ( 744 153 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 153 253 ) ( 900 153 253 ) ( 900 153 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 153 133 ) ( 900 161 133 ) ( 744 161 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 161 253 ) ( 900 161 253 ) ( 900 153 253 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 161 133 ) ( 900 161 253 ) ( 744 161 253 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 153 253 ) ( 900 161 253 ) ( 900 161 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 30
+{
+( 744 153 257 ) ( 744 144 257 ) ( 744 144 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 144 257 ) ( 900 144 257 ) ( 900 144 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 144 133 ) ( 900 153 133 ) ( 744 153 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 153 257 ) ( 900 153 257 ) ( 900 144 257 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 153 133 ) ( 900 153 257 ) ( 744 153 257 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 144 257 ) ( 900 153 257 ) ( 900 153 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 31
+{
+( 744 144 261 ) ( 744 136 261 ) ( 744 136 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 136 261 ) ( 900 136 261 ) ( 900 136 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 136 133 ) ( 900 144 133 ) ( 744 144 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 144 262 ) ( 900 144 262 ) ( 900 136 262 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 270 1 1
+( 900 144 133 ) ( 900 144 261 ) ( 744 144 261 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 136 261 ) ( 900 144 261 ) ( 900 144 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 32
+{
+( 744 136 262 ) ( 744 128 262 ) ( 744 128 133 ) concrete/concrete [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 744 128 262 ) ( 900 128 262 ) ( 900 128 133 ) concrete/concrete [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 128 133 ) ( 900 136 133 ) ( 744 136 133 ) concrete/concrete [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 744 136 262 ) ( 900 136 262 ) ( 900 128 262 ) concrete/concrete [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 900 136 133 ) ( 900 136 262 ) ( 744 136 262 ) concrete/concrete [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 900 128 262 ) ( 900 136 262 ) ( 900 136 133 ) concrete/concrete [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
 }

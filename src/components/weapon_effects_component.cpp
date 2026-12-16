@@ -182,7 +182,7 @@ void WeaponJumpEffect::_weapon_jump_effect(double delta)
 {
   m_WeaponArmatureNode = m_WeaponManager->get_weapon_armature_node();
   
-  if(m_MovementManager->IsJumping())
+  if(m_MovementManager->DidPressJump())
   {
     m_Jumped = true;
   }
@@ -322,7 +322,7 @@ void WeaponActionEffects::_init_data(const WeaponEffectsData& weaponEffectsData)
 void WeaponActionEffects::_bind_methods()
 {
   ClassDB::bind_method(D_METHOD("_on_weapon_fired", "wepData"), &WeaponActionEffects::_on_weapon_fired);
-  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "weapon", "owner"), &WeaponActionEffects::_on_weapon_switched);
+  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "weapon", "weaponName", "owner"), &WeaponActionEffects::_on_weapon_switched);
   ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "wepData", "skeleton3D"), &WeaponActionEffects::_on_weapon_reload_start);  
 }
 
@@ -341,7 +341,7 @@ void WeaponActionEffects::_on_weapon_reload_start(WeaponEventData* wepData, Skel
   m_CurrentSkeleton = skeleton3D;
 }
 
-void WeaponActionEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* owner)
+void WeaponActionEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, StringName weaponName, CharacterComponent* owner)
 {
   m_CurrentWeapon = currentWeapon;
 }
@@ -428,7 +428,7 @@ void WeaponEffects::_init_data(const WeaponEffectsData& weaponEffectsData)
 
 void WeaponEffects::_bind_methods()
 {
-  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "currentWeapon", "characterComp"), &WeaponEffects::_on_weapon_switched);
+  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "currentWeapon", "weaponName", "characterComp"), &WeaponEffects::_on_weapon_switched);
 
   GD_BIND_CUSTOM_PROPERTY(WeaponEffects, Node3D, hold_point_node, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(WeaponEffects, Node3D, weapon_actions_effect_holder, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
@@ -439,7 +439,7 @@ void WeaponEffects::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(WeaponEffects, WeaponComponent, weapon_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 }
 
-void WeaponEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* characterComp)
+void WeaponEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, String weaponName, CharacterComponent* characterComp)
 {
   _update_data(currentWeapon);
 }

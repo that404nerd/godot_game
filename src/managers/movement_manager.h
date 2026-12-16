@@ -80,7 +80,7 @@ public:
   bool IsSlideOver() { return m_MovementStateCtx.IsSlideOver; }
   bool IsCrouching() { return m_MovementStateCtx.IsCrouching; }
   bool IsSprinting() { return m_MovementStateCtx.IsSprinting; }
-  bool IsJumping() { return m_MovementStateCtx.IsJumping; }
+  bool DidPressJump() { return m_MovementStateCtx.DidPressJump; }
   bool IsJumpEnded() { return m_MovementStateCtx.IsJumpEnded; }
   bool IsFalling() { return m_MovementStateCtx.IsFalling; }
 

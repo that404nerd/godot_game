@@ -10,6 +10,8 @@
 #include "../components/ai/ai_character_component.h"
 #include "../components/ai/vision_component.h"
 
+// BUG: When climbing stairs and if stopped just before climbing completely, the AI gets stuck
+
 void AIManager::_init()
 {
   m_LowerBodyStateMachine = Object::cast_to<AnimationNodeStateMachinePlayback>(anim_tree->get("parameters/LowerBodyStateMachine/playback"));
@@ -30,6 +32,8 @@ void AIManager::_init()
 
   m_AmmoComp->connect("ammo_finished", Callable(this, "_on_ammo_finished"));
   health_component->connect("death", Callable(this, "_on_health_finished"));
+
+  m_BlackboardInst->set_var("NeedsToReload", false);
 }
 
 void AIManager::_bind_methods()
@@ -42,8 +46,9 @@ void AIManager::_bind_methods()
   ClassDB::bind_method(D_METHOD("_stop_shoot"), &AIManager::_stop_shoot);
   ClassDB::bind_method(D_METHOD("_on_health_finished"), &AIManager::_on_health_finished);
   ClassDB::bind_method(D_METHOD("_death"), &AIManager::_death);
+  ClassDB::bind_method(D_METHOD("_request_env_query"), &AIManager::_request_env_query);
 
-  ClassDB::bind_method(D_METHOD("_on_ammo_finished"), &AIManager::_on_ammo_finished);
+  ClassDB::bind_method(D_METHOD("_on_ammo_finished", "isMagEmpty"), &AIManager::_on_ammo_finished);
   ClassDB::bind_method(D_METHOD("_reload"), &AIManager::_reload);
 
   GD_BIND_CUSTOM_PROPERTY(AIManager, AICharacterComponent, ai_character_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
@@ -68,10 +73,17 @@ void AIManager::_bind_methods()
 
 void AIManager::_on_query_finished(QueryResult3D* queryResult)
 {
+  if(!queryResult->has_result())
+  {
+    print_line("Query result doesnt exist!");
+    return;
+  }
+
   Vector3 best_pos = queryResult->get_highest_score_position();
 
   if(nav_agent_3d->is_navigation_finished())
   {
+    // print_line("Hello! Nav finished, can request new query!");
     m_BlackboardInst->set_var("AIMovePosition", best_pos);
   }
 }
@@ -155,9 +167,13 @@ void AIManager::_enable_shootIK(bool enable)
   }
 }
 
-void AIManager::_on_ammo_finished()
+void AIManager::_on_ammo_finished(bool isMagEmpty)
 {
-  m_BlackboardInst->set_var("IsAmmoEmpty", true);
+  m_BlackboardInst->set_var("NeedsToReload", true);
+
+  // This doesn't check the current ammo since the signal is triggered when the current ammo is 0 and isMagEmpty is checked for true/false right here
+  m_BlackboardInst->set_var("IsAmmoEmpty", isMagEmpty);
+
 }
 
 void AIManager::_blend_chase_states(double delta)
@@ -200,13 +216,10 @@ BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
   Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
 
-
   move_cmd = {
-    .CharacterVelocity = ai_character_component->get_velocity(),
     .IsOnFloor = ai_character_component->is_on_floor(),
     .WantsToSprint = true,
   };
-
 
   if(toPlayer)
   {
@@ -236,12 +249,11 @@ BT::Status AIManager::_patrol(double delta, bool shouldRotate, bool toPlayer)
 {
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
 
-  nav_agent_3d->set_target_desired_distance(0.01f);
+  nav_agent_3d->set_target_desired_distance(0.0f);
 
   Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
 
   move_cmd = {
-    .CharacterVelocity = ai_character_component->get_velocity(),
     .IsOnFloor = ai_character_component->is_on_floor(),
     .WantsToWalk = true,
   };
@@ -253,14 +265,25 @@ BT::Status AIManager::_patrol(double delta, bool shouldRotate, bool toPlayer)
     _rotate_character(delta);
 
   m_LowerBodyStateMachine->travel("Walk");
+
+  if(aiMovePos.is_zero_approx())
+    return BT::FAILURE;
+
   nav_agent_3d->set_target_position(aiMovePos);
 
   if(nav_agent_3d->is_navigation_finished())
-  {
     return BT::SUCCESS;
-  } 
 
   return BT::RUNNING;
+}
+
+void AIManager::_request_env_query()
+{
+  if(nav_agent_3d->is_navigation_finished())
+  {
+    // print_line("Requested query!");
+    env_query3d->request_query();
+  }
 }
 
 BT::Status AIManager::_shoot(double delta)
@@ -281,11 +304,6 @@ BT::Status AIManager::_shoot(double delta)
     shoot_cmd = {
       .WantsToPressTrigger = true
     };
-    
-    if(nav_agent_3d->is_navigation_finished())
-    {
-      env_query3d->request_query();
-    }
 
     return BT::SUCCESS;
   }

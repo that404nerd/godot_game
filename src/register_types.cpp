@@ -21,9 +21,6 @@ void initialize_module(ModuleInitializationLevel p_level) {
   s_EventBus = memnew(EventBus);
   Engine::get_singleton()->register_singleton("EventBus", EventBus::get_singleton());
 
-  // the game runs, the checks are required prevents error spam (DO NOT CHANGE THE Game from GDREGISTER_RUNTIME_CLASS)
-  GDREGISTER_RUNTIME_CLASS(Game); 
-
   /*
     CharacterComponent is registered first because Player inherits from CharacterComponent
     and for some reason, the properties of CharacterComponent aren't shown in the editor if the order is switched 
@@ -34,6 +31,7 @@ void initialize_module(ModuleInitializationLevel p_level) {
   GDREGISTER_RUNTIME_CLASS(CameraController); 
 
   GDREGISTER_CLASS(Weapon);
+  GDREGISTER_CLASS(WeaponEventData);
   GDREGISTER_CLASS(AIBehaviourProps);
   GDREGISTER_CLASS(AnimListData);
 

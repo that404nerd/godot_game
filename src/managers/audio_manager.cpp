@@ -29,7 +29,7 @@ void AudioManager::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D*
 
   if(!m_AudioStreamNode)
   {
-    print_error("Reload sound invalid!");
+    print_error(wepData->owner, ": Reload sound invalid!");
     return;
   }
 

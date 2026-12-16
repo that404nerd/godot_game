@@ -2,6 +2,7 @@
 #include "character_component.h"
 #include "../states/movement_states.h"
 #include "../systems/input_command_system.h"
+#include "../managers/movement_manager.h"
 
 StepHandlerComponent::StepHandlerComponent(StepHandlerData stepHandlerData) 
   : m_StepHandlerData(stepHandlerData) 
@@ -9,6 +10,8 @@ StepHandlerComponent::StepHandlerComponent(StepHandlerData stepHandlerData)
   ERR_FAIL_COND_MSG(!stepHandlerData.CharacterCompInst, "[StepHandler Component]: Character Component is null");
   ERR_FAIL_COND_MSG(!stepHandlerData.StairsAheadRaycast, "[StepHandler Component]: Stairs Ahead Raycast is null");
   ERR_FAIL_COND_MSG(!stepHandlerData.StairsBelowRaycast, "[StepHandler Component]: Stairs Below Raycast is null");
+
+  m_MovementManager = m_StepHandlerData.CharacterCompInst->get_movement_manager();
 }
 
 bool StepHandlerComponent::is_surface_too_steep(Vector3 normal) 
@@ -25,13 +28,15 @@ void StepHandlerComponent::_snap_down_to_stairs_check()
     print_error("[Step Handler Component]: Step Handling Raycasts are null");
     return;
   }
+
+  float vel_y = m_StepHandlerData.CharacterCompInst->get_velocity().y;
   
   m_StepHandlerData.StairsBelowRaycast->force_raycast_update();
   
   bool floor_below = m_StepHandlerData.StairsBelowRaycast->is_colliding() && !is_surface_too_steep(m_StepHandlerData.StairsBelowRaycast->get_collision_normal());
   bool was_on_floor_last_frame = Engine::get_singleton()->get_physics_frames() - m_StepHandlerData.MovementCtx.LastFrameOnFloor == 1;
 
-  if(!m_StepHandlerData.CharacterCompInst->is_on_floor() && m_StepHandlerData.MoveCmd.CharacterVelocity.y <= 0.0f && (was_on_floor_last_frame || _snapped_to_stairs_last_frame) && floor_below)
+  if(!m_StepHandlerData.CharacterCompInst->is_on_floor() && vel_y <= 0.0f && (was_on_floor_last_frame || _snapped_to_stairs_last_frame) && floor_below)
   {
     Ref<PhysicsTestMotionResult3D> body_test_result;
     body_test_result.instantiate();
@@ -54,8 +59,11 @@ void StepHandlerComponent::_snap_down_to_stairs_check()
 
     _snapped_to_stairs_last_frame = did_snap;
   }
+  
+
 }
 
+// This function executes in every state except when going upstairs only!
 bool StepHandlerComponent::_snap_up_stairs_check(double delta)
 {
 
@@ -67,7 +75,7 @@ bool StepHandlerComponent::_snap_up_stairs_check(double delta)
 
   if(m_StepHandlerData.CharacterCompInst->is_on_floor())
   {
-    Vector3 expected_move_pos = m_StepHandlerData.MoveCmd.CharacterVelocity * Vector3(1.0f, 0.0f, 1.0f) * delta; // Forward vector (x, z)
+    Vector3 expected_move_pos = m_StepHandlerData.CharacterCompInst->get_velocity() * Vector3(1.0f, 0.0f, 1.0f) * delta; // Forward vector (x, z)
     
     Transform3D step_pos_with_clearance = m_StepHandlerData.CharacterCompInst->get_global_transform().translated(expected_move_pos + Vector3(0.0f, MAX_STEP_HEIGHT * 2.0f, 0.0f));
     
@@ -75,7 +83,7 @@ bool StepHandlerComponent::_snap_up_stairs_check(double delta)
     down_check_result.instantiate();
     
     bool result = _run_body_test_motion(step_pos_with_clearance, Vector3(0.0f, -MAX_STEP_HEIGHT * 2.0f, 0.0f), down_check_result);
-    
+
     if(result)
     {
       float step_height = ((step_pos_with_clearance.get_origin() + down_check_result->get_travel()) - m_StepHandlerData.CharacterCompInst->get_global_position()).y;

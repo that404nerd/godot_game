@@ -164,7 +164,7 @@ public:
   void _update(double delta);
 
   void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton3D);
-  void _on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* owner);
+  void _on_weapon_switched(Ref<Weapon> currentWeapon, StringName weaponName, CharacterComponent* owner);
   void _on_weapon_fired(WeaponEventData* wepData);
 
   void _weapon_recoil_effect(double delta);
@@ -208,7 +208,7 @@ public:
   void _init();
   void _init_data(const WeaponEffectsData& weaponEffectsData);
 
-  void _on_weapon_switched(Ref<Weapon> currentWeapon, CharacterComponent* characterComp);
+  void _on_weapon_switched(Ref<Weapon> currentWeapon, String weaponName, CharacterComponent* characterComp);
 
   void _update_data(Ref<Weapon> currentWeapon);
   void _update(double delta);

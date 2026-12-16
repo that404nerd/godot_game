@@ -59,14 +59,14 @@ points = PackedVector3Array(1.150687, 2.0016239, 2.1608422, -2.0451322, -2.04238
 [node name="crate3" type="Node3D" unique_id=379606739]
 
 [node name="crate3" type="Node3D" parent="." unique_id=373268740]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
 [node name="Wood_Crate_B" type="MeshInstance3D" parent="crate3" unique_id=897868708]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_eb3y0")
 surface_material_override/0 = SubResource("StandardMaterial3D_iag3l")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="crate3/Wood_Crate_B" unique_id=1827837379]
+[node name="StaticBody3D" type="StaticBody3D" parent="crate3/Wood_Crate_B" unique_id=1005804398]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="crate3/Wood_Crate_B/StaticBody3D" unique_id=372223127]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="crate3/Wood_Crate_B/StaticBody3D" unique_id=2126580668]
 shape = SubResource("ConvexPolygonShape3D_0xixo")
