@@ -3,6 +3,7 @@
 #### Enemy AI Fixes & Additions:
 - If we collide with the enemy when the enemy isn't in active combat state, we simply want the enemy to see the player immediately and enter combat state []
 - If in combat mode and suddenly the enemy can't see the player (like if the player hides behind a wall or smtg), relocate the enemy so that he can see the player again []
+- If not in combat mode and the enemy is in idle/alert state, hitting the enemy gives away your position he'll enter the combat state []
 - While chasing, shoot the player if the enemy is in a certain distance []
 - When shooting, check LOS so that the enemy actually moves to aim the player instead of shooting the wall or some other object []
 - When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
