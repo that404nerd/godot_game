@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://8k81raggqm8i"]
 
-[ext_resource type="Texture2D" uid="uid://cvprmiqpife2t" path="res://assets/meshes/barrel_with_cloth/barrels_Image.png" id="1_4w0tg"]
-[ext_resource type="Texture2D" uid="uid://bxn8m5hw2n5qx" path="res://assets/meshes/barrel_with_cloth/textures/cloth_albedo.png" id="2_ahlm4"]
+[ext_resource type="Texture2D" uid="uid://cub3yq0ein0t" path="res://assets/meshes/barrel_with_cloth/barrels_Image.png" id="1_4w0tg"]
+[ext_resource type="Texture2D" uid="uid://bwjxohkmqcp7f" path="res://assets/meshes/barrel_with_cloth/textures/cloth_albedo.png" id="2_ahlm4"]
 [ext_resource type="Material" uid="uid://c3ar2kopjgnkk" path="res://assets/materials/barrel/barrel.tres" id="2_hjl56"]
-[ext_resource type="Texture2D" uid="uid://danoogyrohhr7" path="res://assets/meshes/barrel_with_cloth/textures/cloth_ao.png" id="3_hjl56"]
-[ext_resource type="Texture2D" uid="uid://cfc0cf8khrf6h" path="res://assets/meshes/barrel_with_cloth/textures/cloth_normal.png" id="4_8103w"]
-[ext_resource type="Texture2D" uid="uid://2h0erj13trtu" path="res://assets/meshes/barrel_with_cloth/textures/cloth_roughness.png" id="5_vur37"]
+[ext_resource type="Texture2D" uid="uid://ce26iyxdmia5f" path="res://assets/meshes/barrel_with_cloth/textures/cloth_ao.png" id="3_hjl56"]
+[ext_resource type="Texture2D" uid="uid://cxhpxx6mxei8" path="res://assets/meshes/barrel_with_cloth/textures/cloth_normal.png" id="4_8103w"]
+[ext_resource type="Texture2D" uid="uid://go7we4co30mv" path="res://assets/meshes/barrel_with_cloth/textures/cloth_roughness.png" id="5_vur37"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lcpb"]
 resource_name = "Barrel"
