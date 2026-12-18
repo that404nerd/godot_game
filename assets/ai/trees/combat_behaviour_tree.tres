@@ -22,6 +22,20 @@ move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
 
+[sub_resource type="BTSequence" id="BTSequence_aqpcg"]
+custom_name = "Move Sequence"
+children = [SubResource("BTAction_cuh4b")]
+
+[sub_resource type="BBVariant" id="BBVariant_33ahe"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_n3vhi"]
+variable = &"CanSeePlayer"
+value = SubResource("BBVariant_33ahe")
+custom_name = "Can See Player?"
+
 [sub_resource type="BBVariant" id="BBVariant_aqpcg"]
 type = 3
 saved_value = 15.0
@@ -91,7 +105,7 @@ children = [SubResource("BTSequence_37my0"), SubResource("BTSequence_0pe3i")]
 
 [sub_resource type="BTSequence" id="BTSequence_yyx4r"]
 custom_name = "Shoot While Chasing"
-children = [SubResource("BTCheckVar_pe0vb"), SubResource("BTSelector_yyx4r")]
+children = [SubResource("BTCheckVar_n3vhi"), SubResource("BTCheckVar_pe0vb"), SubResource("BTSelector_yyx4r")]
 
 [sub_resource type="BBVariant" id="BBVariant_37my0"]
 type = 3
@@ -123,8 +137,7 @@ children = [SubResource("BTSequence_yyx4r"), SubResource("BTSequence_0lqdb")]
 
 [sub_resource type="BTParallel" id="BTParallel_cuh4b"]
 custom_name = "Chase Parallel"
-children = [SubResource("BTSelector_cuh4b")]
-_enabled = false
+children = [SubResource("BTSequence_aqpcg"), SubResource("BTSelector_cuh4b")]
 
 [sub_resource type="BBVariant" id="BBVariant_0lqdb"]
 type = 3
@@ -149,7 +162,17 @@ custom_name = "Stop Immediately"
 
 [sub_resource type="BTSequence" id="BTSequence_cdbfr"]
 custom_name = "Chase Sequence"
-children = [SubResource("BTCheckVar_8ecev"), SubResource("BTAction_cuh4b"), SubResource("BTParallel_cuh4b"), SubResource("BTCheckVar_cdbfr"), SubResource("BTCallMethod_yyx4r")]
+children = [SubResource("BTCheckVar_8ecev"), SubResource("BTParallel_cuh4b"), SubResource("BTCheckVar_cdbfr"), SubResource("BTCallMethod_yyx4r")]
+
+[sub_resource type="BBVariant" id="BBVariant_60i8f"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_kkqxm"]
+variable = &"CanSeePlayer"
+value = SubResource("BBVariant_60i8f")
+custom_name = "If Can See Player"
 
 [sub_resource type="BBNode" id="BBNode_cdbfr"]
 saved_value = NodePath("AIManager")
@@ -166,7 +189,46 @@ script = ExtResource("2_8ecev")
 
 [sub_resource type="BTSequence" id="BTSequence_w24jk"]
 custom_name = "Move Between Query Points Sequence"
-children = [SubResource("BTCallMethod_aqpcg"), SubResource("BTAction_8ecev")]
+children = [SubResource("BTCheckVar_kkqxm"), SubResource("BTCallMethod_aqpcg"), SubResource("BTAction_8ecev")]
+
+[sub_resource type="BBVariant" id="BBVariant_cuh4b"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_yyx4r"]
+variable = &"CanSeePlayer"
+value = SubResource("BBVariant_cuh4b")
+custom_name = "If Cannot See The Player"
+
+[sub_resource type="BBNode" id="BBNode_aqpcg"]
+saved_value = NodePath("AIManager")
+resource_name = "AIManager"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_pe0vb"]
+node = SubResource("BBNode_aqpcg")
+method = &"_stop_shoot"
+custom_name = "Stop Shooting"
+
+[sub_resource type="BTAction" id="BTAction_37my0"]
+custom_name = "Move towards the player"
+script = ExtResource("2_8ecev")
+should_rotate_towards_player = true
+should_move_to_player = true
+
+[sub_resource type="BTSequence" id="BTSequence_c5lxm"]
+custom_name = "Move Until Player Is Visible"
+children = [SubResource("BTCheckVar_yyx4r"), SubResource("BTCallMethod_pe0vb"), SubResource("BTAction_37my0")]
+
+[sub_resource type="BBVariant" id="BBVariant_quynj"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_33ahe"]
+variable = &"CanSeePlayer"
+value = SubResource("BBVariant_quynj")
+custom_name = "If Can See The Player"
 
 [sub_resource type="BBVariant" id="BBVariant_yyx4r"]
 type = 1
@@ -194,8 +256,12 @@ custom_name = "Start Shooting"
 script = ExtResource("3_cuh4b")
 
 [sub_resource type="BTSequence" id="BTSequence_cuh4b"]
-custom_name = "Shoot sequence"
-children = [SubResource("BTCheckVar_0lqdb"), SubResource("BTCheckVar_c5lxm"), SubResource("BTAction_yyx4r")]
+custom_name = "Shoot Player"
+children = [SubResource("BTCheckVar_33ahe"), SubResource("BTCheckVar_0lqdb"), SubResource("BTCheckVar_c5lxm"), SubResource("BTAction_yyx4r")]
+
+[sub_resource type="BTSelector" id="BTSelector_0lqdb"]
+custom_name = "Shoot Selector"
+children = [SubResource("BTSequence_c5lxm"), SubResource("BTSequence_cuh4b")]
 
 [sub_resource type="BBVariant" id="BBVariant_8ecev"]
 type = 1
@@ -242,7 +308,7 @@ children = [SubResource("BTCheckVar_cuh4b"), SubResource("BTCheckVar_60i8f"), Su
 
 [sub_resource type="BTParallel" id="BTParallel_yyx4r"]
 custom_name = "Shoot When Close Sequence"
-children = [SubResource("BTSequence_w24jk"), SubResource("BTSequence_cuh4b"), SubResource("BTSequence_pe0vb")]
+children = [SubResource("BTSequence_w24jk"), SubResource("BTSelector_0lqdb"), SubResource("BTSequence_pe0vb")]
 
 [sub_resource type="BTSelector" id="BTSelector_60305"]
 custom_name = "Combat Selector"

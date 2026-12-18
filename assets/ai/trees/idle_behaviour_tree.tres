@@ -10,6 +10,7 @@ resource_name = "AIManager"
 node = SubResource("BBNode_xe5j1")
 method = &"_idle"
 args_include_delta = true
+custom_name = "Stay Idle"
 
 [sub_resource type="BTSequence" id="BTSequence_v5qog"]
 custom_name = "Idle Sequence"

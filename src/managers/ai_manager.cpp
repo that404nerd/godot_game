@@ -1,8 +1,9 @@
 #include "ai_manager.h"
 
 #include "../player.h"
-#include "godot_cpp/core/math.hpp"
 #include "weapon_manager.h"
+#include "../components/physical_bone_hitbox.h"
+#include "../components/hitbox_component.h"
 #include "../systems/input_command_system.h"
 #include "../resources/ai_behaviour_props.h"
 #include "../components/health_component.h"
@@ -27,6 +28,13 @@ void AIManager::_init()
   m_Target = Object::cast_to<Player>(get_tree()->get_first_node_in_group("player"));
   env_query3d->connect("query_finished", Callable(this, "_on_query_finished"));
 
+  for(int i = 0; i < ragdoll_simulator->get_child_count(); i++)
+  {
+    PhysicalBoneHitbox* boneHitbox = Object::cast_to<PhysicalBoneHitbox>(ragdoll_simulator->get_children()[i]);
+    HitBoxComponent* hitboxInst = boneHitbox->get_boneHitBox();
+    hitboxInst->connect("hitbox_collided", Callable(this, "_on_ai_hit"));
+  }
+
   if(ai_vision_component)
     ai_vision_component->_init();
 
@@ -50,6 +58,7 @@ void AIManager::_bind_methods()
 
   ClassDB::bind_method(D_METHOD("_on_ammo_finished", "isMagEmpty"), &AIManager::_on_ammo_finished);
   ClassDB::bind_method(D_METHOD("_reload"), &AIManager::_reload);
+  ClassDB::bind_method(D_METHOD("_on_ai_hit"), &AIManager::_on_ai_hit);
 
   GD_BIND_CUSTOM_PROPERTY(AIManager, AICharacterComponent, ai_character_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AIManager, InputCommandSystem, input_cmd_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
@@ -75,7 +84,7 @@ void AIManager::_on_query_finished(QueryResult3D* queryResult)
 {
   if(!queryResult->has_result())
   {
-    print_line("Query result doesnt exist!");
+    // print_line("Query result doesnt exist!");
     return;
   }
 
@@ -167,6 +176,14 @@ void AIManager::_enable_shootIK(bool enable)
   }
 }
 
+void AIManager::_on_ai_hit(float damageTaken, Node *hitSrc, Node *hitTarget)
+{
+  if(hitSrc == m_Target)
+  {
+    m_BlackboardInst->set_var("WasEnemyHit", true);
+  }
+}
+
 void AIManager::_on_ammo_finished(bool isMagEmpty)
 {
   m_BlackboardInst->set_var("NeedsToReload", true);
@@ -224,7 +241,7 @@ BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
   if(toPlayer)
   {
     m_BlackboardInst->set_var("AIMovePosition", m_Target->get_global_position());
-    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayer());
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringChase());
   }
 
   _enable_shootIK(false);
@@ -264,6 +281,12 @@ BT::Status AIManager::_patrol(double delta, bool shouldRotate, bool toPlayer)
   if(shouldRotate)
     _rotate_character(delta);
 
+  if(toPlayer)
+  {
+    m_BlackboardInst->set_var("AIMovePosition", m_Target->get_global_position());
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringPatrol());
+  }
+
   m_LowerBodyStateMachine->travel("Walk");
 
   if(aiMovePos.is_zero_approx())
@@ -292,6 +315,9 @@ BT::Status AIManager::_shoot(double delta)
   ShootCommand& shoot_cmd = input_cmd_system->get_shoot_command();
 
   weapon_cmd = {};
+
+  // This function is still called even if we can't see the player
+  print_line(ai_vision_component->can_see_player());
   
   if(ai_vision_component->can_see_player() && m_Target)
   {

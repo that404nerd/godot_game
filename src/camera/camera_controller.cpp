@@ -81,13 +81,13 @@ void CameraController::_tilt_player(double delta)
 
 void CameraController::_land_shake(double delta)
 {
-  if(movement_manager->DidLandOnGround())
-  {
-    m_LandShakePos += Vector3(0.0f, Math::deg_to_rad(10.0f), Math::deg_to_rad(10.0f));
-  }
+  // if(movement_manager->DidLandOnGround())
+  // {
+  //   m_LandShakePos += Vector3(0.0f, Math::deg_to_rad(10.0f), Math::deg_to_rad(10.0f));
+  // }
 
-  m_DampedSpring.CalcDampedSpringMotionParams(delta, 35.0f, 0.7f);
-  m_DampedSpring.UpdateDampedSpringMotion(m_LandShakePos, m_LandShakeVel, Vector3(0.0f, 0.0f, 0.0f));
+  // m_DampedSpring.CalcDampedSpringMotionParams(delta, 35.0f, 0.7f);
+  // m_DampedSpring.UpdateDampedSpringMotion(m_LandShakePos, m_LandShakeVel, Vector3(0.0f, 0.0f, 0.0f));
 }
 
 void CameraController::_physics_process(double delta) 

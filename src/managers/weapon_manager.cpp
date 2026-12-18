@@ -357,7 +357,6 @@ void WeaponManager::_generate_decal()
   CollisionObject3D* colliderBody = nullptr;
   Node3D* hitBody = nullptr;
 
-
   for(int i = 1; i <= m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
   {
     _calculate_ray_intersection();
@@ -365,7 +364,7 @@ void WeaponManager::_generate_decal()
     {
       m_BulletDecalInstNode = m_DecalScene->instantiate();
       m_BulletDecalNode = Object::cast_to<Decal>(m_BulletDecalInstNode);
-      
+
       if(m_Result["collider"])
       {
         colliderBody = Object::cast_to<CollisionObject3D>(m_Result["collider"]);
@@ -378,7 +377,9 @@ void WeaponManager::_generate_decal()
 
 
     m_HitPos = Vector3(m_Result["position"]);
-    if(hitBody && !hitBody->get_owner()->is_in_group("enemies"))
+
+    // Only add decals on walls and environment instead of enemy/player.
+    if(hitBody && (!hitBody->get_owner()->is_in_group("enemies") || !hitBody->get_owner()->is_in_group("player")))
     {
       m_BulletDecalNode->set_global_position(m_HitPos);
       m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));

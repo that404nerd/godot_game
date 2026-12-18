@@ -19,6 +19,7 @@
 
 class Player;
 class AICharacterComponent;
+class AIBehaviourProps;
 class DetectionAreaComponent;
 
 using namespace godot;
@@ -60,6 +61,8 @@ private:
 
   PhysicsDirectSpaceState3D* m_SpaceState { nullptr };
   Ref<PhysicsRayQueryParameters3D> m_Query { nullptr };
+
+  Ref<AIBehaviourProps> m_AIBehaviourProps { nullptr };
 
   Dictionary m_CollisionResult;
 

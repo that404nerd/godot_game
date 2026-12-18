@@ -54,8 +54,6 @@ func _ready():
 	
 func _on_weapon_equip(weaponData: WeaponEventData):
 	current_weapon_name = weaponData.get_currentWeaponName()
-	print(current_weapon_name)
-	
 	crosshair.texture = crosshair_types[current_weapon_name.to_lower()]["resource"]
 	crosshair.modulate = crosshair_types[current_weapon_name.to_lower()]["modulation_color"]
 

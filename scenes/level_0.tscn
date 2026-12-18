@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_rerym"]
 [ext_resource type="Shader" uid="uid://ck1w2pkpwin11" path="res://addons/gnd_skydome/filmic_procedural_sky.gdshader" id="1_ypn4w"]
-[ext_resource type="Script" uid="uid://pw1ljvn4g7cy" path="res://addons/gnd_skydome/SunShaftsCompositorEffect.gd" id="2_j2q83"]
 [ext_resource type="Resource" uid="uid://bmr8r3dexg0iq" path="res://trenchbroom/fpsproject_map_settings.tres" id="2_uijja"]
 [ext_resource type="Script" uid="uid://blkilnimp0sck" path="res://addons/gnd_skydome/Skydome.gd" id="2_vc1y7"]
 [ext_resource type="PackedScene" uid="uid://2c0bf6m5ugct" path="res://scenes/player.tscn" id="3_6eutv"]
@@ -44,28 +43,28 @@
 [ext_resource type="PackedScene" uid="uid://cuker7y321sbk" path="res://scenes/asset_scenes/pipes/small_thickness_long_pipe.tscn" id="42_j2q83"]
 [ext_resource type="PackedScene" uid="uid://2v2jfjbtclni" path="res://scenes/asset_scenes/industrial_light.tscn" id="43_j2q83"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_aiwlc"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_862i4"]
 seed = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j2q83"]
+noise = SubResource("FastNoiseLite_862i4")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aiwlc"]
+seed = 100
+frequency = 0.008
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vdiom"]
 noise = SubResource("FastNoiseLite_aiwlc")
 seamless = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_0pgob"]
-seed = 100
-frequency = 0.008
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dr5eu"]
-noise = SubResource("FastNoiseLite_0pgob")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_15oxv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pgob"]
 shader = ExtResource("1_ypn4w")
 shader_parameter/cloud_wind_direction = Vector2(0.9363292, 0.35112345)
 shader_parameter/cloud_wind_speed = 1.0
-shader_parameter/cloud_motion_time = 136.07999999999902
+shader_parameter/cloud_motion_time = 0.0
 shader_parameter/cloud_motion_scale = 0.12
-shader_parameter/cloud_evolution_time = 45.35999999999967
+shader_parameter/cloud_evolution_time = 0.0
 shader_parameter/cloud_evolution_strength = 0.18
 shader_parameter/cloud_evolution_scale = 0.018
 shader_parameter/lower_sky_color = Color(0.655, 0.706, 0.79, 1)
@@ -123,15 +122,15 @@ shader_parameter/moon_corona_strength = 0.2
 shader_parameter/high_quality_sky = true
 shader_parameter/show_below_horizon = true
 shader_parameter/sun_cloud_occlusion = 0.5761000000000001
-shader_parameter/custom_sun_dir = Vector3(-0.9217364, -0.17560251, 0.34578273)
-shader_parameter/custom_moon_dir = Vector3(-0.384485, -0.85288244, -0.35321784)
-shader_parameter/celestial_matrix = Basis(0.95806277, 0.20044087, -0.20479068, 0, 0.7146558, 0.6994763, 0.28655848, -0.6701422, 0.6846851)
-shader_parameter/rendered_day_of_year = 12.0
-shader_parameter/rendered_time_of_day = 17.627999999999986
-shader_parameter/observer_latitude_deg = 45.61500000000001
-shader_parameter/cloud_time = 1689.768
-shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_vdiom")
-shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_dr5eu")
+shader_parameter/custom_sun_dir = Vector3(0.012998236, -0.35395846, 0.9351708)
+shader_parameter/custom_moon_dir = Vector3(-0.9761484, -0.1494266, -0.1574991)
+shader_parameter/celestial_matrix = Basis(-0.4754167, 7.691113e-08, -0.87976074, 0, -1, -8.742278e-08, -0.87976074, -4.156225e-08, 0.4754167)
+shader_parameter/rendered_day_of_year = 143.0
+shader_parameter/rendered_time_of_day = 24.0
+shader_parameter/observer_latitude_deg = -90.0
+shader_parameter/cloud_time = 20592.0
+shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_j2q83")
+shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_vdiom")
 shader_parameter/cloud_scroll_a = Vector2(0.0012, 0.00015)
 shader_parameter/cloud_scroll_b = Vector2(-0.0018, 0.0004)
 shader_parameter/cloud_scale_a = Vector2(0.045, 0.055)
@@ -149,55 +148,37 @@ shader_parameter/cloud_shadow_color = Color(0.4, 0.45, 0.55, 1)
 shader_parameter/cloud_forward_scatter = 1.5
 shader_parameter/cloud_backscatter = 0.39
 
-[sub_resource type="Sky" id="Sky_kamhi"]
-sky_material = SubResource("ShaderMaterial_15oxv")
+[sub_resource type="Sky" id="Sky_dr5eu"]
+sky_material = SubResource("ShaderMaterial_0pgob")
 
 [sub_resource type="Environment" id="Environment_171oe"]
 background_mode = 2
-sky = SubResource("Sky_kamhi")
+sky = SubResource("Sky_dr5eu")
 ambient_light_source = 3
-ambient_light_color = Color(0.03771822, 0.04504132, 0.06613556, 1)
-ambient_light_energy = 0.27975526
+ambient_light_color = Color(0.022080384, 0.030063253, 0.053247526, 1)
+ambient_light_energy = 0.090280004
 reflected_light_source = 2
 tonemap_mode = 4
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
 sdfgi_use_occlusion = true
 glow_enabled = true
 glow_levels/1 = 1.8
 glow_normalized = true
-fog_light_color = Color(0.059823185, 0.069722176, 0.104325674, 1)
+fog_enabled = true
+fog_light_color = Color(0.040567964, 0.053230144, 0.08994638, 1)
 fog_light_energy = 0.25
-fog_sun_scatter = 0.013040159
-fog_density = 0.019726593
+fog_density = 0.02
 fog_sky_affect = 0.15
 fog_depth_begin = 2.6
-fog_depth_end = 204.92131
-volumetric_fog_density = 0.049106874
-volumetric_fog_albedo = Color(0.16786288, 0.19223982, 0.2573556, 1)
-volumetric_fog_length = 3.0911355
-volumetric_fog_ambient_inject = 0.098906375
+fog_depth_end = 200.0
+volumetric_fog_albedo = Color(0.15, 0.18, 0.25, 1)
+volumetric_fog_length = 3.0
+volumetric_fog_ambient_inject = 0.1
 volumetric_fog_sky_affect = 0.5
 
-[sub_resource type="CompositorEffect" id="CompositorEffect_mybyh"]
-resource_local_to_scene = false
-resource_name = ""
-enabled = true
-effect_callback_type = 4
-needs_motion_vectors = false
-needs_normal_roughness = false
-script = ExtResource("2_j2q83")
-sun_screen_uv = Vector2(2.9443412, 1.1881258)
-shaft_color = Color(0.62243557, 0.70593435, 0.95276177, 1)
-density = 0.27706922274405543
-bright_threshold = 0.182
-weight = 0.04285900367777997
-decay = 0.93
-exposure = 1.349733946667212
-max_radius = 1.377
-sample_count = 8
-dither_strength = 1.4
-
-[sub_resource type="Compositor" id="Compositor_370l5"]
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_mybyh")])
+[sub_resource type="Compositor" id="Compositor_15oxv"]
 
 [sub_resource type="Shader" id="Shader_cwof1"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.1.dev4's StandardMaterial3D.
@@ -2428,11 +2409,11 @@ points = PackedVector3Array(2.875, 1.890625, 0.125, 2.875, -1.890625, 0.125, -2.
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=326426474]
 environment = SubResource("Environment_171oe")
-compositor = SubResource("Compositor_370l5")
+compositor = SubResource("Compositor_15oxv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1065714425]
-transform = Transform3D(0.35124058, -0.16441405, -0.9217364, 0, 0.9844612, -0.17560251, 0.9362852, 0.061678734, 0.34578273, 0, 0, 0)
-light_color = Color(0.8752827, 0.82914555, 0.7866841, 1)
+transform = Transform3D(0.9999034, 0.0049193064, 0.012998236, 0, 0.9352612, -0.35395846, -0.013897975, 0.35392427, 0.9351708, 0, 0, 0)
+light_color = Color(0.8752827, 0.8379468, 0.7995192, 1)
 light_energy = 0.0
 light_angular_distance = 2.0305195
 shadow_enabled = true
@@ -2443,9 +2424,9 @@ sky_mode = 2
 script = ExtResource("2_vc1y7")
 world_environment_path = NodePath("../WorldEnvironment")
 directional_light_path = NodePath("../DirectionalLight3D")
-day_of_year = 12
-time_of_day = 17.628
-latitude = 45.61500000000001
+day_of_year = 143
+time_of_day = 24.0
+latitude = -90.0
 moon_phase_debug = 0.4307949542837792
 
 [node name="LightNodes" type="Node3D" parent="." unique_id=945081329]
@@ -2454,13 +2435,13 @@ moon_phase_debug = 0.4307949542837792
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.6767817, 10.478979, 29.831007)
 
 [node name="DoorLightMainCover" type="AreaLight3D" parent="LightNodes/DoorLight2" unique_id=89584903]
-transform = Transform3D(4.371139e-08, -3.821371e-15, -1, -8.742278e-08, -1, 0, -1, 8.742278e-08, -4.371139e-08, 5.0634212, 1.2729836, -13.529488)
+transform = Transform3D(4.371139e-08, -3.821371e-15, -1, -8.742278e-08, -1, 0, -1, 8.742278e-08, -4.371139e-08, 5.1147976, 1.2235394, -13.529488)
 light_color = Color(1, 0.9764706, 0.93333334, 1)
 area_attenuation = 2.5
 area_size = Vector2(0.128, 0.3)
 
 [node name="DoorLight" type="SpotLight3D" parent="LightNodes/DoorLight2" unique_id=1884401400]
-transform = Transform3D(-4.371139e-08, -0.67172056, 0.7408046, 0, 0.7408046, 0.67172056, -1, 2.936184e-08, -3.23816e-08, 4.7375736, 2.328209, -13.365391)
+transform = Transform3D(-4.371139e-08, -0.67172056, 0.7408046, 0, 0.7408046, 0.67172056, -1, 2.936184e-08, -3.23816e-08, 4.7389045, 2.326741, -13.365391)
 light_color = Color(0.9998533, 0.97537476, 0.93395495, 1)
 light_energy = 5.0
 spot_range = 8.0
@@ -2769,7 +2750,7 @@ spot_angle = 90.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.641652, 9.749472, 31.01888)
 
 [node name="SwatOperator_Type1" parent="." unique_id=1484330077 instance=ExtResource("4_37i53")]
-transform = Transform3D(0.01711841, 0, 0.9998535, 0, 1, 0, -0.9998535, 0, 0.01711841, -1.1576233, 8.754574, 31.870392)
+transform = Transform3D(-0.9961737, 0, 0.087395646, 0, 1, 0, -0.087395646, 0, -0.9961737, 0.15087914, 8.747916, 36.83256)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1525663168]
 navigation_mesh = ExtResource("3_m44w4")

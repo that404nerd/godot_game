@@ -52,6 +52,9 @@ public:
   void _on_ammo_finished(bool isMagEmpty);
 
   void _request_env_query();
+
+  void _on_ai_hit(float damageTaken, Node* hitSrc, Node* hitTarget);
+
   BT::Status _shoot(double delta);
   void _stop_shoot();
 

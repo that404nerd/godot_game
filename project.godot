@@ -52,7 +52,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/geqo/project/addons/geqo/plugin.cfg", "res://addons/gnd_skydome/plugin.cfg")
+enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/gnd_skydome/plugin.cfg")
 
 [filesystem]
 
@@ -431,4 +431,5 @@ textures/streaming/enabled=true
 textures/streaming/min_lod=2
 textures/streaming/max_lod=6
 lights_and_shadows/contact_shadow/enabled=true
+lights_and_shadows/contact_shadow/shadow_length=2
 anti_aliasing/quality/msaa_3d=3

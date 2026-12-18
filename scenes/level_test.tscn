@@ -28,9 +28,9 @@ seamless = true
 shader = ExtResource("1_r2no1")
 shader_parameter/cloud_wind_direction = Vector2(0.9363292, 0.35112345)
 shader_parameter/cloud_wind_speed = 1.0
-shader_parameter/cloud_motion_time = 0.0
+shader_parameter/cloud_motion_time = 3243.023999999976
 shader_parameter/cloud_motion_scale = 0.12
-shader_parameter/cloud_evolution_time = 0.0
+shader_parameter/cloud_evolution_time = 1081.0080000000307
 shader_parameter/cloud_evolution_strength = 0.18
 shader_parameter/cloud_evolution_scale = 0.018
 shader_parameter/lower_sky_color = Color(0.655, 0.706, 0.79, 1)
@@ -88,13 +88,13 @@ shader_parameter/moon_corona_strength = 0.2
 shader_parameter/high_quality_sky = true
 shader_parameter/show_below_horizon = true
 shader_parameter/sun_cloud_occlusion = 0.7062999999999999
-shader_parameter/custom_sun_dir = Vector3(-0.8442986, 0.390049, -0.3674529)
-shader_parameter/custom_moon_dir = Vector3(0.87538457, -0.48072496, -0.051042628)
-shader_parameter/celestial_matrix = Basis(0.9807454, 1.707287e-08, -0.19529086, 0, -1, -8.742278e-08, -0.19529086, 8.573949e-08, -0.9807454)
-shader_parameter/rendered_day_of_year = 1.0
-shader_parameter/rendered_time_of_day = 16.493
+shader_parameter/custom_sun_dir = Vector3(-0.015287575, 0.38961032, 0.9208529)
+shader_parameter/custom_moon_dir = Vector3(-0.31255588, -0.48562118, -0.8163828)
+shader_parameter/celestial_matrix = Basis(-0.20195995, -8.562132e-08, 0.9793938, 0, -1, -8.742278e-08, 0.9793938, -1.76559e-08, 0.20195995)
+shader_parameter/rendered_day_of_year = 2.0
+shader_parameter/rendered_time_of_day = 0.0
 shader_parameter/observer_latitude_deg = -90.0
-shader_parameter/cloud_time = 98.958
+shader_parameter/cloud_time = 144.0
 shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_6g5uf")
 shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_tdoqa")
 shader_parameter/cloud_scroll_a = Vector2(0.0012, 0.00015)
@@ -149,8 +149,6 @@ effect_callback_type = 4
 needs_motion_vectors = false
 needs_normal_roughness = false
 script = ExtResource("2_6g5uf")
-sun_screen_uv = Vector2(0.5718673, -0.18670565)
-sun_visible = true
 shaft_color = Color(0.7186078, 0.66829914, 0.5008539, 1)
 density = 0.30375484564036176
 bright_threshold = 0.182
@@ -331,7 +329,7 @@ environment = SubResource("Environment_vkcgd")
 compositor = SubResource("Compositor_vogc1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1643356904]
-transform = Transform3D(-0.39906088, 0.35764548, -0.8442986, 0, 0.9207941, 0.390049, 0.9169245, 0.1556533, -0.3674529, 0, 0, 0)
+transform = Transform3D(0.9998622, 0.00646724, -0.015287575, 0, 0.9209798, 0.38961032, 0.016599251, -0.38955665, 0.9208529, 0, 0, 0)
 light_color = Color(0.77982, 0.7674862, 0.7608796, 1)
 light_energy = 0.68512
 light_angular_distance = 11.897423
@@ -343,7 +341,7 @@ script = ExtResource("2_7dxvt")
 world_environment_path = NodePath("../WorldEnvironment")
 directional_light_path = NodePath("../DirectionalLight3D")
 day_of_year = 1
-time_of_day = 16.493
+time_of_day = 24.0
 latitude = -90.0
 shader_stars_size_min = -1.1
 clouds_coverage = 0.715
@@ -359,7 +357,7 @@ moon_phase_debug = 0.0571353990292358
 transform = Transform3D(-0.0005526979, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.0005526979, 17.414562, 2.315383, -22.959602)
 
 [node name="SwatOperator_Type1" parent="." unique_id=1484330077 instance=ExtResource("5_yvmk3")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.27515, 0.96922207, -22.98827)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.27515, 0.96922207, -22.98827)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1756748502]
 navigation_mesh = SubResource("NavigationMesh_b0qfj")

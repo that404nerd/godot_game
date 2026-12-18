@@ -14,6 +14,7 @@ void VisionComponent::_init()
   m_RememberTime = 0.0f;
 
   m_PlayerMarker = m_PlayerInst->get_character_marker();
+  m_AIBehaviourProps = ai_character_component->get_ai_behaviour_props();
 
   inner_detection_area->connect("body_entered", Callable(this, "_on_body_entered_inner_area"));
   inner_detection_area->connect("body_exited", Callable(this, "_on_body_exited_inner_area"));
@@ -78,16 +79,9 @@ void VisionComponent::_physics_update(double delta)
 
   if(m_DidEnterInnerArea)
   {
-
-    
-    // Ref<KinematicCollision3D> kCollision = ai_character_component->move_and_collide(toPlayerDirection * delta);
-    // if(kCollision.is_valid())
-    // {
-    //   print_line(kCollision->get_collider());
-    // }
-
     // This doesn't depend on the FOV and is useful if the player tries to sneak behind the enemy at a very close distance (No crouching/stealth implemented)
-    if(Math::abs((playerPos - enemyPos).length()) <= 15.0f)
+    // This sets CanSeePlayer in the blackboard of the AI and triggers the combat state when the enemy is in idle state
+    if(Math::abs((playerPos - enemyPos).length()) <= m_AIBehaviourProps->get_distanceToTriggerCombatDuringIdle())
     {
       m_CanSeePlayer = true;
       m_RememberTime = max_remember_time;

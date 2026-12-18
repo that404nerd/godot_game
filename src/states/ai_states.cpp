@@ -49,12 +49,12 @@ void AIIdleState::_enter()
 
 void AIIdleState::_update(double delta)
 {
-  float toPlayerDist = m_Blackboard->get_var("ToPlayerDistance");
+  float wasEnemyHit = m_Blackboard->get_var("WasEnemyHit");
   bool canSeePlayer = m_Blackboard->get_var("CanSeePlayer");
 
   bool isHealthZero = m_Blackboard->get_var("IsHealthZero");
 
-  if(canSeePlayer)
+  if(canSeePlayer || wasEnemyHit)
   {
     m_AIHsm->change_active_state(get_state("Combat"));
   }
@@ -85,7 +85,6 @@ void AIAlertState::_enter()
 void AIAlertState::_update(double delta)
 {
   float toPlayerDist = m_Blackboard->get_var("ToPlayerDistance");
-  bool canSeePlayer = m_Blackboard->get_var("CanSeePlayer");
 
   bool isHealthZero = m_Blackboard->get_var("IsHealthZero");
 
@@ -93,11 +92,6 @@ void AIAlertState::_update(double delta)
   {
     m_AIHsm->change_active_state(get_state("Dead"));
   }
-
-  // if(canSeePlayer && toPlayerDist >= m_AIBehaviourProps->get_playerDistToTriggerChase())
-  // {
-  //   m_AIHsm->change_active_state(get_state("Combat"));
-  // }
 }
 
 
