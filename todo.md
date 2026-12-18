@@ -13,13 +13,12 @@
 
 #### Player Fixes & Additions:
 - Add player death state with some kinda pre baked anim for falling down []
-- Change the damage calculation so that, we take the average of all the individual damage applied to each bone for a gun like shotgun and use the average as the final damage []
-- Clear all the managers and resources once an entity (whether a player or enemy) is dead []
-- Script the elevator door open sequence []
 - Add effects like landing on floor shake etc... []
 - Make slide detection work for objects like boxes, crates and etc.. []
 - Transition to idle state when sliding into world objects []
 - Allow sliding when crouch is toggled during falling state []
+- Clear all the managers and resources once an entity (whether a player or enemy) is dead []
+- Script the elevator door open sequence []
 
 #### LICENSE stuff:
 - ADD LICENSE seperately for assets (package this seperately externally instead of pushing to Github) []
@@ -76,3 +75,4 @@
 - Fix an issue where enemy collider doesn't follow the enemy's transform [x]
 - Generate a blood splatter on the hit point [x]
 - Gather hit direction info [x]
+- Change the damage calculation so that, we take the average of all the individual damage applied to each bone for a gun like shotgun and use the average as the final damage [x]

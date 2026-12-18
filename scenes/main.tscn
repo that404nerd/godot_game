@@ -10,6 +10,7 @@ script = ExtResource("1_o6xl0")
 
 [node name="HUD" parent="." unique_id=637879200 instance=ExtResource("2_jyhfs")]
 visible = false
+is_debug = true
 
 [node name="PauseMenu" parent="." unique_id=965886410 instance=ExtResource("5_tefeu")]
 visible = false

@@ -39,6 +39,7 @@ struct MovementStateCtx
   bool IsSlideOver = false;
 
   bool DidPressJump = false;
+  bool DidLandOnGround = false;
   bool IsJumpEnded = false;
 
   bool IsCrouchPressed = false;

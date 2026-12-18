@@ -357,6 +357,7 @@ void WeaponManager::_generate_decal()
   CollisionObject3D* colliderBody = nullptr;
   Node3D* hitBody = nullptr;
 
+
   for(int i = 1; i <= m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
   {
     _calculate_ray_intersection();
@@ -404,22 +405,70 @@ void WeaponManager::_generate_decal()
     bloodNode->set_emitting(true);
     bloodNode->set_global_position(m_HitPos);
   }
+  
+  float total_damage = 0.0f;
+  HitBoxComponent* hitBoxComp = nullptr;
+  Node3D* hitEntity = nullptr;
 
-  // The hitBodies array allows us to only apply damage to the collided PhysicalBoneHitboxes instead of trying to apply damage to all the bodies that aren't just hitboxes
-  for(int i = 0; i < m_HitBodies.size(); i++)
+  Node* finalHitEntity = nullptr;
+
   {
-    // The hit position
-    Vector3 hitDirection = (m_HitPos - m_WeaponMuzzleMarker->get_global_position()).normalized();
+    // The hitBodies array allows us to only apply damage to the collided PhysicalBoneHitboxes instead of trying to apply damage to all the bodies that aren't just hitboxes
+    for(int i = 0; i < m_HitBodies.size(); i++)
+    {
+      hitEntity = Object::cast_to<Node3D>(m_HitBodies[i]);
+
+      if(!hitEntity) break;
+
+      // This is the most cursed code I've written in this whole project. This needs a big change if I need environmental weapons (like say explosive tanks) but for now its fine
+      // this checks if the hitEntity is a player since the player has a single collision capsule unlike the enemy which has one for each limb
+      if(hitEntity == m_PlayerInst)
+      {
+        hitBoxComp = m_PlayerInst->get_player_hitbox();
+
+        m_RayEnd = hitEntity->get_global_position();
+        finalHitEntity = hitEntity;
+
+      } else {
+
+        if(hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
+        {
+          PhysicalBoneHitbox* physicalHitbox = Object::cast_to<PhysicalBoneHitbox>(hitEntity);
+          hitBoxComp = Object::cast_to<HitBoxComponent>(physicalHitbox->get_boneHitBox());
+
+          m_RayEnd = hitEntity->get_global_position();
+
+          finalHitEntity = hitEntity->get_owner();
+        }
+
+      }
+
+      m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
+      m_DamageList.push_back(DamageData {
+        .damageFromWeapon = m_DamageFromWeapon,
+        .hitBoxComp = hitBoxComp 
+      });
+      
+    }
+  }
+  
+  if(hitBoxComp)
+  {
+    for(size_t i = 0; i < m_DamageList.size(); i++)
+    {
+      total_damage += (m_DamageList[i].damageFromWeapon * m_DamageList[i].hitBoxComp->get_damage_multiplier());
+    }
+  
+    total_damage /= m_DamageList.size();
     
-    // DebugDraw3D::draw_sphere(hit_position, 0.05f);
-    
-    _apply_damage(Object::cast_to<Node3D>(m_HitBodies[i])); 
+    // print_line("Damage From Weapon: ", m_DamageFromWeapon, " with multiplier: ", hitBoxComp->get_damage_multiplier(), " Total damage is: ", total_damage);
+    hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity);
   }
 
   m_HitBodies.clear();
 }
 
-void WeaponManager::_apply_damage(Node3D* hitEntity)
+void WeaponManager::_apply_damage()
 {
   /*
     For the damage curve:
@@ -429,43 +478,6 @@ void WeaponManager::_apply_damage(Node3D* hitEntity)
     Min value - the origin's starting value on y-axis
     Max value - the max value on the y-axis (Actual damage applied by the gun)
   */
-
-  HitBoxComponent* hitBoxComp = nullptr;
-  float total_damage = 0.0f;
-
-  // print_line("Applying damage: ", hitEntity->get_name());
-
-  // This is the most cursed code I've written in this whole project. This needs a big change if I need environmental weapons (like say explosive tanks) but for now its fine
-  // this checks if the hitEntity is a player since the player has a single collision capsule unlike the enemy which has one for each limb
-  if(hitEntity == m_PlayerInst)
-  {
-    // print_line("Hit the player!");
-    hitBoxComp = m_PlayerInst->get_player_hitbox();
-    total_damage = m_DamageFromWeapon * hitBoxComp->get_damage_multiplier();
-
-    m_RayEnd = hitEntity->get_global_position();
-
-    m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
-    // Send the hitEntity directly since it hits the player directly
-    hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity); 
-  } else {
-    // print_line("Hit entity class: ", hitEntity->get_class(), " ", PhysicalBoneHitbox::get_class_static());
-    if(hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
-    {
-      // print_line("Hit the enemy bones!");
-      PhysicalBoneHitbox* physicalHitbox = Object::cast_to<PhysicalBoneHitbox>(hitEntity);
-      hitBoxComp = Object::cast_to<HitBoxComponent>(physicalHitbox->get_boneHitBox());
-
-      m_RayEnd = hitEntity->get_global_position();
-      m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
-
-      // TODO: Instead of multiplying the damage from the weapon with a multiplier instead distribute the damage according to the hitbox info
-      total_damage = m_DamageFromWeapon * hitBoxComp->get_damage_multiplier();
-
-      // Send the owner since the hit entity is a bone and we need the owner i.e the enemy
-      hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity->get_owner()); 
-    }
-  }
 
 }
 

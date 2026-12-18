@@ -2,6 +2,7 @@
 #include "../components/character_component.h"
 #include "../managers/movement_manager.h"
 #include "../systems/input_command_system.h"
+#include "godot_cpp/core/math.hpp"
 
 void CameraController::_ready()
 {
@@ -74,13 +75,19 @@ void CameraController::_tilt_player(double delta)
     m_DampedSpring.UpdateDampedSpringMotion(m_SlideTiltRot, m_SlideTiltRotVel, m_SlideTiltRot);
   } 
 
-  m_SideTiltRot.z = Math::lerp(m_SideTiltRot.z, 0.0f, (float)delta * side_tilt_transition_value);
-  m_SlideTiltRot.z = Math::lerp(m_SlideTiltRot.z, 0.0f, (float)delta * slide_tilt_transition_value);
+  m_SideTiltRot.z = Utils::exp_decay(m_SideTiltRot.z, 0.0f, (float)delta, side_tilt_transition_value);
+  m_SlideTiltRot.z = Utils::exp_decay(m_SlideTiltRot.z, 0.0f, (float)delta, slide_tilt_transition_value);
 }
 
 void CameraController::_land_shake(double delta)
 {
+  if(movement_manager->DidLandOnGround())
+  {
+    m_LandShakePos += Vector3(0.0f, Math::deg_to_rad(10.0f), Math::deg_to_rad(10.0f));
+  }
 
+  m_DampedSpring.CalcDampedSpringMotionParams(delta, 35.0f, 0.7f);
+  m_DampedSpring.UpdateDampedSpringMotion(m_LandShakePos, m_LandShakeVel, Vector3(0.0f, 0.0f, 0.0f));
 }
 
 void CameraController::_physics_process(double delta) 
@@ -89,9 +96,10 @@ void CameraController::_physics_process(double delta)
   _headbob_effect(delta);
   _land_shake(delta);
   
-  m_FinalPos = m_BasePos + m_HeadBobPos;
+  m_FinalPos = m_BasePos + m_HeadBobPos + m_LandShakePos;
   m_FinalRot = m_BaseRot + m_SideTiltRot + m_SlideTiltRot;
 
   m_CharacterHead->set_position(m_FinalPos);
+
   set_rotation(m_FinalRot);
 }

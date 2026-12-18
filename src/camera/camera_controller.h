@@ -53,7 +53,8 @@ private:
 
   Vector3 m_BasePos, m_BaseRot {};
 
-  Vector3 m_LandShakePos {}, m_LandShakePosVel {};
+  Vector3 m_LandShakePos {}, m_LandShakeVel {};
+
   Vector3 m_HeadBobPos {};
 
   Vector3 m_SlideTiltRotVel {};

@@ -81,6 +81,7 @@ public:
   bool IsCrouching() { return m_MovementStateCtx.IsCrouching; }
   bool IsSprinting() { return m_MovementStateCtx.IsSprinting; }
   bool DidPressJump() { return m_MovementStateCtx.DidPressJump; }
+  bool DidLandOnGround() { return m_MovementStateCtx.DidLandOnGround; }
   bool IsJumpEnded() { return m_MovementStateCtx.IsJumpEnded; }
   bool IsFalling() { return m_MovementStateCtx.IsFalling; }
 

@@ -27,6 +27,7 @@
 class Player;
 class Weapon;
 class WeaponStateMachine;
+class HitBoxComponent;
 class PlayAnimComponent;
 class HealthComponent;
 class WeaponComponent;
@@ -53,6 +54,11 @@ public:
   StringName weaponName;
   AudioStreamPlayer3D* audioStreamNode;
   Node* owner;
+};
+
+struct DamageData {
+  float damageFromWeapon;
+  HitBoxComponent* hitBoxComp;
 };
 
 class WeaponManager : public Node {
@@ -94,7 +100,7 @@ public:
   
   void _calculate_ray_intersection();
   void _generate_decal();
-  void _apply_damage(Node3D* hitEntity);
+  void _apply_damage();
 
 public:
 
@@ -129,6 +135,7 @@ private:
   WeaponStateContext m_WeaponStateCtx;
   Dictionary m_Result;
 
+  LocalVector<DamageData> m_DamageList {};
   Array m_HitBodies {};
   
   Ref<StandardMaterial3D> m_StdMaterial { nullptr };

@@ -120,6 +120,9 @@ void MovementManager::_idle(double delta)
   if(!character_component->is_on_floor())
     return;
 
+
+  m_MovementStateCtx.DidLandOnGround = false;
+
   Vector3 characterVel = character_component->get_velocity();
 
   characterVel.x = Math::move_toward(characterVel.x, 0.0f, character_component->get_ground_decel() * (float)delta);
@@ -231,6 +234,8 @@ void MovementManager::_fall_end()
 {
   m_MovementStateCtx.IsFalling = false;
   m_MovementStateCtx.IsCrouchPressed = false;
+
+  m_MovementStateCtx.DidLandOnGround = true;
 }
 
 
