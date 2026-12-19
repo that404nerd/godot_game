@@ -32,6 +32,7 @@
 #include "components/weapon_effects_components.h"
 #include "components/input_component.h"
 #include "components/hitbox_component.h"
+#include "components/blood_spawner.h"
 #include "components/physical_bone_hitbox.h"
 #include "components/health_component.h"
 #include "components/muzzle_flash_component.h"

@@ -379,7 +379,7 @@ void WeaponManager::_generate_decal()
     m_HitPos = Vector3(m_Result["position"]);
 
     // Only add decals on walls and environment instead of enemy/player.
-    if(hitBody && (!hitBody->get_owner()->is_in_group("enemies") || !hitBody->get_owner()->is_in_group("player")))
+    if(hitBody && !(hitBody->get_owner()->is_in_group("enemies") || hitBody->get_owner()->is_in_group("player")))
     {
       m_BulletDecalNode->set_global_position(m_HitPos);
       m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
@@ -388,25 +388,12 @@ void WeaponManager::_generate_decal()
 
     // TODO: Right now this only cares about the enemy or player which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!
     // TODO2: Also this is a string comparison, need to change that
-    if(hitBody->get_class() == PhysicalBoneHitbox::get_class_static() || hitBody->get_class() == Player::get_class_static())
+    if(hitBody && (hitBody->get_class() == PhysicalBoneHitbox::get_class_static() || hitBody->get_class() == Player::get_class_static()))
     {
       m_HitBodies.append(hitBody);
     }
   }
 
-  // FIXME: Clean this up soon
-  if(hitBody->get_owner()->is_in_group("enemies"))
-  {
-    Ref<PackedScene> bloodScene = ResourceLoader::get_singleton()->load("res://scenes/asset_scenes/blood.tscn");
-    GPUParticles3D* bloodNode = Object::cast_to<GPUParticles3D>(bloodScene->instantiate());
-    
-    if(m_Result["collider"])
-      colliderBody->add_child(bloodNode);
-  
-    bloodNode->set_emitting(true);
-    bloodNode->set_global_position(m_HitPos);
-  }
-  
   float total_damage = 0.0f;
   HitBoxComponent* hitBoxComp = nullptr;
   Node3D* hitEntity = nullptr;

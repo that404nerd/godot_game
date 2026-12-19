@@ -1,7 +1,6 @@
 ## TODO 
 
 #### Enemy AI Fixes & Additions:
-- Clean up blood and resource stuff so that the game doesn't preload it everytime the enemy is shot []
 - When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
 - Test multiple enemies and find some issues and fix them []
 - Make sure that when there are multiple enemies, they can't shoot each other []
@@ -78,3 +77,4 @@
 - If in combat mode and suddenly the enemy can't see the player (like if the player hides behind a wall or smtg), relocate the enemy so that he can see the player again [x]
 - When shooting, check LOS so that the enemy actually moves to aim the player instead of shooting the wall or some other object [x]
 - While chasing, shoot the player if the enemy is in a certain distance [x]
+- Clean up blood and resource stuff so that the game doesn't preload it everytime the enemy is shot [x]

@@ -213,6 +213,7 @@ custom_name = "Stop Shooting"
 [sub_resource type="BTAction" id="BTAction_37my0"]
 custom_name = "Move towards the player"
 script = ExtResource("2_8ecev")
+move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
 

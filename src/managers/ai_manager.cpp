@@ -93,7 +93,7 @@ void AIManager::_on_query_finished(QueryResult3D* queryResult)
   if(nav_agent_3d->is_navigation_finished())
   {
     // print_line("Hello! Nav finished, can request new query!");
-    m_BlackboardInst->set_var("AIMovePosition", best_pos);
+    m_TargetPos = best_pos;
   }
 }
 
@@ -193,14 +193,14 @@ void AIManager::_on_ammo_finished(bool isMagEmpty)
 
 }
 
-void AIManager::_blend_chase_states(double delta)
+void AIManager::_blend_sprint_state(double delta)
 {
   Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
   Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
   anim_tree->set("parameters/LowerBodyStateMachine/Run/blend_position", dir);
 }
 
-void AIManager::_blend_patrol_states(double delta)
+void AIManager::_blend_walk_state(double delta)
 {
   Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
   Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
@@ -221,37 +221,66 @@ void AIManager::_idle(double delta)
   anim_tree->set("parameters/UpperBodyBlend/blend_amount", 0.0f);
 }
 
-
-BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
+void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveState)
 {
   if(!m_Target)
   {
-    print_error("Player not found to chase!");
-    return BT::FAILURE;
+    print_error("Player not found!");
+    return;
   }
 
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
-  Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
 
-  move_cmd = {
-    .IsOnFloor = ai_character_component->is_on_floor(),
-    .WantsToSprint = true,
-  };
-
-  if(toPlayer)
-  {
-    m_BlackboardInst->set_var("AIMovePosition", m_Target->get_global_position());
-    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringChase());
+  switch(aiMoveState) {
+    case AIMoveStates::WALK:
+      move_cmd = {
+        .IsOnFloor = ai_character_component->is_on_floor(),
+        .WantsToWalk = true
+      };
+      m_LowerBodyStateMachine->travel("Walk");
+      _blend_walk_state(delta);
+      break;
+    case AIMoveStates::SPRINT:
+      move_cmd = {
+        .IsOnFloor = ai_character_component->is_on_floor(),
+        .WantsToWalk = true
+      };
+      m_LowerBodyStateMachine->travel("Run");
+      _blend_sprint_state(delta);
+      break;
+    case AIMoveStates::CROUCH:
+      move_cmd = {
+        .IsOnFloor = ai_character_component->is_on_floor(),
+        .WantsToWalk = true
+      };
+      break;
+    default:
+      print_error("AI Move State doesn't exist!");
+      break;
   }
 
-  _enable_shootIK(false);
-  _blend_chase_states(delta);
+  m_BlackboardInst->set_var("AIMovePosition", pos);
+  Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
+
+  if(aiMovePos.is_zero_approx())
+    return;
+
+  nav_agent_3d->set_target_position(aiMovePos);
+}
+
+
+BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
+{
+  if(toPlayer)
+  {
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringChase());
+    m_TargetPos = m_Target->get_global_position();
+  }
+
+  _move_to_point(delta, m_TargetPos, AIMoveStates::SPRINT);
 
   if(shouldRotate)
     _rotate_character(delta);
-
-  m_LowerBodyStateMachine->travel("Run");
-  nav_agent_3d->set_target_position(aiMovePos);
 
   if(nav_agent_3d->is_navigation_finished())
   {
@@ -264,35 +293,16 @@ BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
 
 BT::Status AIManager::_patrol(double delta, bool shouldRotate, bool toPlayer)
 {
-  MoveCommand& move_cmd = input_cmd_system->get_move_command();
+  if(toPlayer)
+  {
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringPatrol());
+    m_TargetPos = m_Target->get_global_position();
+  }
 
-  nav_agent_3d->set_target_desired_distance(0.0f);
-
-  Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
-
-  move_cmd = {
-    .IsOnFloor = ai_character_component->is_on_floor(),
-    .WantsToWalk = true,
-  };
-
-  _enable_shootIK(false);
-  _blend_patrol_states(delta);
+  _move_to_point(delta, m_Target->get_global_position(), AIMoveStates::WALK);
 
   if(shouldRotate)
     _rotate_character(delta);
-
-  if(toPlayer)
-  {
-    m_BlackboardInst->set_var("AIMovePosition", m_Target->get_global_position());
-    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringPatrol());
-  }
-
-  m_LowerBodyStateMachine->travel("Walk");
-
-  if(aiMovePos.is_zero_approx())
-    return BT::FAILURE;
-
-  nav_agent_3d->set_target_position(aiMovePos);
 
   if(nav_agent_3d->is_navigation_finished())
     return BT::SUCCESS;
@@ -316,9 +326,6 @@ BT::Status AIManager::_shoot(double delta)
 
   weapon_cmd = {};
 
-  // This function is still called even if we can't see the player
-  print_line(ai_vision_component->can_see_player());
-  
   if(ai_vision_component->can_see_player() && m_Target)
   {
     _rotate_character(delta);
@@ -344,6 +351,7 @@ void AIManager::_stop_shoot()
   WeaponCommand& weapon_cmd = input_cmd_system->get_weapon_command();
   ShootCommand& shoot_cmd = input_cmd_system->get_shoot_command();
 
+  _enable_shootIK(false);
 
   weapon_cmd = {};
   shoot_cmd = {};
@@ -372,7 +380,6 @@ void AIManager::_death()
   WeaponCommand& weapon_cmd = input_cmd_system->get_weapon_command();
   ShootCommand& shoot_cmd = input_cmd_system->get_shoot_command();
 
-  // FIXME: The player might die if on the edge of a roof or something and might not have gravity applied (Edge case)
   move_cmd = {
     .IsOnFloor = true,
   };

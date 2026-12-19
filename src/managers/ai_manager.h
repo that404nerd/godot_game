@@ -28,6 +28,10 @@ class Player;
 
 using namespace godot;
 
+enum class AIMoveStates {
+  WALK, SPRINT, CROUCH, NONE = -1
+};
+
 class AIManager : public Node {
   GDCLASS(AIManager, Node);
 
@@ -39,10 +43,12 @@ public:
 
   void _idle(double delta);
 
-  void _blend_patrol_states(double delta);
-  void _blend_chase_states(double delta);
+  void _blend_walk_state(double delta);
+  void _blend_sprint_state(double delta);
 
   void _enable_shootIK(bool enabled);
+
+  void _move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveState);
   
   BT::Status _chase(double delta, bool shouldRotate, bool toPlayer);
   BT::Status _patrol(double delta, bool shouldRotate, bool toPlayer);
@@ -73,6 +79,7 @@ public:
 
 private:
   Vector3 m_NextPathPos {};
+  Vector3 m_TargetPos {};
 
   GD_DEFINE_PROPERTY(AICharacterComponent*, ai_character_component, nullptr);
   GD_DEFINE_PROPERTY(InputCommandSystem*, input_cmd_system, nullptr);
@@ -100,8 +107,6 @@ private:
   AnimationNodeStateMachinePlayback *m_UpperBodyStateMachine { nullptr };
 
   AmmoComponent* m_AmmoComp { nullptr };
-
-
   bool m_IsAlive { false };
 
   Player* m_Target { nullptr };

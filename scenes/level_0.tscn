@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cl56ml5fs3trv"]
 
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_rerym"]
-[ext_resource type="Shader" uid="uid://ck1w2pkpwin11" path="res://addons/gnd_skydome/filmic_procedural_sky.gdshader" id="1_ypn4w"]
+[ext_resource type="Script" uid="uid://pw1ljvn4g7cy" path="res://addons/gnd_skydome/SunShaftsCompositorEffect.gd" id="2_aiwlc"]
 [ext_resource type="Resource" uid="uid://bmr8r3dexg0iq" path="res://trenchbroom/fpsproject_map_settings.tres" id="2_uijja"]
 [ext_resource type="Script" uid="uid://blkilnimp0sck" path="res://addons/gnd_skydome/Skydome.gd" id="2_vc1y7"]
 [ext_resource type="PackedScene" uid="uid://2c0bf6m5ugct" path="res://scenes/player.tscn" id="3_6eutv"]
@@ -43,23 +43,33 @@
 [ext_resource type="PackedScene" uid="uid://cuker7y321sbk" path="res://scenes/asset_scenes/pipes/small_thickness_long_pipe.tscn" id="42_j2q83"]
 [ext_resource type="PackedScene" uid="uid://2v2jfjbtclni" path="res://scenes/asset_scenes/industrial_light.tscn" id="43_j2q83"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_862i4"]
+[sub_resource type="Shader" id="Shader_862i4"]
+code = "shader_type sky;
+
+// Skydome's sky with its own clouds (clouds_2d.gdshaderinc); a SkydomeClouds brings a shader of its
+// own, its clouds between the same two
+#include \"res://addons/gnd_skydome/sky_common.gdshaderinc\"
+#include \"res://addons/gnd_skydome/clouds_2d.gdshaderinc\"
+#include \"res://addons/gnd_skydome/sky_atmosphere.gdshaderinc\"
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j2q83"]
 seed = 10
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j2q83"]
-noise = SubResource("FastNoiseLite_862i4")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aiwlc"]
+noise = SubResource("FastNoiseLite_j2q83")
 seamless = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_aiwlc"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vdiom"]
 seed = 100
 frequency = 0.008
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vdiom"]
-noise = SubResource("FastNoiseLite_aiwlc")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0pgob"]
+noise = SubResource("FastNoiseLite_vdiom")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pgob"]
-shader = ExtResource("1_ypn4w")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dr5eu"]
+shader = SubResource("Shader_862i4")
 shader_parameter/cloud_wind_direction = Vector2(0.9363292, 0.35112345)
 shader_parameter/cloud_wind_speed = 1.0
 shader_parameter/cloud_motion_time = 0.0
@@ -129,8 +139,8 @@ shader_parameter/rendered_day_of_year = 143.0
 shader_parameter/rendered_time_of_day = 24.0
 shader_parameter/observer_latitude_deg = -90.0
 shader_parameter/cloud_time = 20592.0
-shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_j2q83")
-shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_vdiom")
+shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_aiwlc")
+shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_0pgob")
 shader_parameter/cloud_scroll_a = Vector2(0.0012, 0.00015)
 shader_parameter/cloud_scroll_b = Vector2(-0.0018, 0.0004)
 shader_parameter/cloud_scale_a = Vector2(0.045, 0.055)
@@ -148,12 +158,12 @@ shader_parameter/cloud_shadow_color = Color(0.4, 0.45, 0.55, 1)
 shader_parameter/cloud_forward_scatter = 1.5
 shader_parameter/cloud_backscatter = 0.39
 
-[sub_resource type="Sky" id="Sky_dr5eu"]
-sky_material = SubResource("ShaderMaterial_0pgob")
+[sub_resource type="Sky" id="Sky_15oxv"]
+sky_material = SubResource("ShaderMaterial_dr5eu")
 
 [sub_resource type="Environment" id="Environment_171oe"]
 background_mode = 2
-sky = SubResource("Sky_dr5eu")
+sky = SubResource("Sky_15oxv")
 ambient_light_source = 3
 ambient_light_color = Color(0.022080384, 0.030063253, 0.053247526, 1)
 ambient_light_energy = 0.090280004
@@ -178,7 +188,28 @@ volumetric_fog_length = 3.0
 volumetric_fog_ambient_inject = 0.1
 volumetric_fog_sky_affect = 0.5
 
-[sub_resource type="Compositor" id="Compositor_15oxv"]
+[sub_resource type="CompositorEffect" id="CompositorEffect_kamhi"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_aiwlc")
+sun_screen_uv = Vector2(0.56093365, 0.7021944)
+sun_visible = true
+shaft_color = Color(0.620655, 0.706885, 0.9621325, 1)
+density = 0.27492164144988657
+bright_threshold = 0.182
+weight = 0.04312099383565968
+decay = 0.93
+exposure = 1.3554352500000002
+max_radius = 1.377
+sample_count = 8
+dither_strength = 1.4
+
+[sub_resource type="Compositor" id="Compositor_mybyh"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_kamhi")])
 
 [sub_resource type="Shader" id="Shader_cwof1"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.1.dev4's StandardMaterial3D.
@@ -2409,7 +2440,7 @@ points = PackedVector3Array(2.875, 1.890625, 0.125, 2.875, -1.890625, 0.125, -2.
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=326426474]
 environment = SubResource("Environment_171oe")
-compositor = SubResource("Compositor_15oxv")
+compositor = SubResource("Compositor_mybyh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1065714425]
 transform = Transform3D(0.9999034, 0.0049193064, 0.012998236, 0, 0.9352612, -0.35395846, -0.013897975, 0.35392427, 0.9351708, 0, 0, 0)
