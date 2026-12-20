@@ -1,15 +1,16 @@
 #include "ai_manager.h"
 
 #include "../player.h"
-#include "weapon_manager.h"
+#include "../resources/ai_behaviour_props.h"
 #include "../components/physical_bone_hitbox.h"
 #include "../components/hitbox_component.h"
 #include "../systems/input_command_system.h"
-#include "../resources/ai_behaviour_props.h"
 #include "../components/health_component.h"
 #include "../components/ammo_component.h"
 #include "../components/ai/ai_character_component.h"
 #include "../components/ai/vision_component.h"
+#include "godot_cpp/core/print_string.hpp"
+#include "weapon_manager.h"
 
 // BUG: When climbing stairs and if stopped just before climbing completely, the AI gets stuck
 
@@ -39,6 +40,7 @@ void AIManager::_init()
     ai_vision_component->_init();
 
   m_AmmoComp->connect("ammo_finished", Callable(this, "_on_ammo_finished"));
+  nav_agent_3d->connect("velocity_computed", Callable(this, "_on_velocity_computed"));
   health_component->connect("death", Callable(this, "_on_health_finished"));
 
   m_BlackboardInst->set_var("NeedsToReload", false);
@@ -57,6 +59,7 @@ void AIManager::_bind_methods()
   ClassDB::bind_method(D_METHOD("_request_env_query"), &AIManager::_request_env_query);
 
   ClassDB::bind_method(D_METHOD("_on_ammo_finished", "isMagEmpty"), &AIManager::_on_ammo_finished);
+  ClassDB::bind_method(D_METHOD("_on_velocity_computed", "safe_velocity"), &AIManager::_on_velocity_computed);
   ClassDB::bind_method(D_METHOD("_reload"), &AIManager::_reload);
   ClassDB::bind_method(D_METHOD("_on_ai_hit"), &AIManager::_on_ai_hit);
 
@@ -80,19 +83,23 @@ void AIManager::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(AIManager, CopyTransformModifier3D, lHandThumbCopyModifier, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 }
 
+void AIManager::_on_velocity_computed(Vector3 safe_velocity)
+{
+  MoveCommand& move_cmd = input_cmd_system->get_move_command();
+  Vector3 vel = ai_character_component->get_velocity();
+
+  vel.x = safe_velocity.x;
+  vel.z = safe_velocity.z;
+
+  move_cmd.CharacterVelocity = vel;
+}
+
 void AIManager::_on_query_finished(QueryResult3D* queryResult)
 {
-  if(!queryResult->has_result())
-  {
-    // print_line("Query result doesnt exist!");
-    return;
-  }
-
   Vector3 best_pos = queryResult->get_highest_score_position();
-
+  
   if(nav_agent_3d->is_navigation_finished())
   {
-    // print_line("Hello! Nav finished, can request new query!");
     m_TargetPos = best_pos;
   }
 }
@@ -124,20 +131,17 @@ void AIManager::_physics_update(double delta)
     m_BlackboardInst->set_var("CanSeePlayer", ai_vision_component->can_see_player());
   }
 
-  if(!nav_agent_3d->is_navigation_finished())
-  {
-    m_NextPathPos = nav_agent_3d->get_next_path_position();
-    m_BlackboardInst->set_var("NextNavigationPoint", m_NextPathPos);
+  m_NextPathPos = nav_agent_3d->get_next_path_position();
+  m_BlackboardInst->set_var("NextNavigationPoint", m_NextPathPos);
+  
+  move_cmd.CharacterWishDir = (m_NextPathPos - ai_character_component->get_global_position()).normalized(),
+  m_BlackboardInst->set_var("AIDirection", move_cmd.CharacterWishDir);
 
-    move_cmd.CharacterWishDir = (m_NextPathPos - ai_character_component->get_global_position()).normalized(),
-    m_BlackboardInst->set_var("AIDirection", move_cmd.CharacterWishDir);
-  }
-
-  m_BlackboardInst->set_var("AIVelocity", move_cmd.CharacterVelocity);
   m_BlackboardInst->set_var("ToPlayerDirection", target_pos - ai_pos);
   m_BlackboardInst->set_var("ToPlayerDistance", (target_pos - ai_pos).length());
-
+  
   ai_character_component->set_wish_dir(move_cmd.CharacterWishDir);
+  m_BlackboardInst->set_var("AIVelocity", move_cmd.CharacterVelocity);
   nav_agent_3d->set_velocity(move_cmd.CharacterVelocity);
 }
 
@@ -237,16 +241,16 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
         .IsOnFloor = ai_character_component->is_on_floor(),
         .WantsToWalk = true
       };
-      m_LowerBodyStateMachine->travel("Walk");
       _blend_walk_state(delta);
+      m_LowerBodyStateMachine->travel("Walk");
       break;
     case AIMoveStates::SPRINT:
       move_cmd = {
         .IsOnFloor = ai_character_component->is_on_floor(),
         .WantsToWalk = true
       };
-      m_LowerBodyStateMachine->travel("Run");
       _blend_sprint_state(delta);
+      m_LowerBodyStateMachine->travel("Run");
       break;
     case AIMoveStates::CROUCH:
       move_cmd = {
@@ -260,12 +264,10 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
   }
 
   m_BlackboardInst->set_var("AIMovePosition", pos);
-  Vector3 aiMovePos = m_BlackboardInst->get_var("AIMovePosition", Vector3(0.0f, 0.0f, 0.0f));
 
-  if(aiMovePos.is_zero_approx())
-    return;
+  if(pos.is_zero_approx()) return;
 
-  nav_agent_3d->set_target_position(aiMovePos);
+  nav_agent_3d->set_target_position(pos);
 }
 
 
@@ -273,10 +275,12 @@ BT::Status AIManager::_chase(double delta, bool shouldRotate, bool toPlayer)
 {
   if(toPlayer)
   {
-    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringChase());
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayer());
     m_TargetPos = m_Target->get_global_position();
+    _move_to_point(delta, m_TargetPos, AIMoveStates::SPRINT);
   }
 
+  nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDesiredDistDuringChase());
   _move_to_point(delta, m_TargetPos, AIMoveStates::SPRINT);
 
   if(shouldRotate)
@@ -295,17 +299,21 @@ BT::Status AIManager::_patrol(double delta, bool shouldRotate, bool toPlayer)
 {
   if(toPlayer)
   {
-    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayerDuringPatrol());
+    nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDistBetweenPlayer());
     m_TargetPos = m_Target->get_global_position();
+    _move_to_point(delta, m_TargetPos, AIMoveStates::WALK);
   }
 
-  _move_to_point(delta, m_Target->get_global_position(), AIMoveStates::WALK);
+  nav_agent_3d->set_target_desired_distance(m_AIBehaviourProps->get_enemyDesiredDistDuringPatrol());
+  _move_to_point(delta, m_TargetPos, AIMoveStates::WALK);
 
   if(shouldRotate)
     _rotate_character(delta);
 
   if(nav_agent_3d->is_navigation_finished())
+  {
     return BT::SUCCESS;
+  }
 
   return BT::RUNNING;
 }
@@ -314,7 +322,6 @@ void AIManager::_request_env_query()
 {
   if(nav_agent_3d->is_navigation_finished())
   {
-    // print_line("Requested query!");
     env_query3d->request_query();
   }
 }

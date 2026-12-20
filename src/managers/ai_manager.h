@@ -6,6 +6,7 @@
 #include <godot_cpp/classes/animation_node_state_machine_playback.hpp>
 #include <godot_cpp/classes/copy_transform_modifier3d.hpp>
 #include <godot_cpp/classes/animation_tree.hpp>
+#include <godot_cpp/classes/navigation_server3d.hpp>
 #include "godot_cpp/classes/bone_attachment3d.hpp"
 #include "godot_cpp/classes/physical_bone_simulator3d.hpp"
 #include "godot_cpp/classes/physical_bone3d.hpp"
@@ -56,6 +57,7 @@ public:
   bool get_alive_status() { return m_IsAlive; }
 
   void _on_ammo_finished(bool isMagEmpty);
+  void _on_velocity_computed(Vector3 safe_velocity);
 
   void _request_env_query();
 

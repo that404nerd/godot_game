@@ -6,8 +6,8 @@
 
 [sub_resource type="BBVariant" id="BBVariant_3sgys"]
 type = 3
-saved_value = 15.0
-resource_name = "15.0"
+saved_value = 10.0
+resource_name = "10.0"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_8ecev"]
 variable = &"ToPlayerDistance"
@@ -53,7 +53,7 @@ saved_value = false
 resource_name = "false"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_37my0"]
-variable = &"IsAmmoEmpty"
+variable = &"IsAmmoFinished"
 check_type = 5
 value = SubResource("BBVariant_pe0vb")
 custom_name = "Is Ammo Available"
@@ -72,7 +72,7 @@ saved_value = true
 resource_name = "true"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_w24jk"]
-variable = &"IsAmmoEmpty"
+variable = &"IsAmmoFinished"
 value = SubResource("BBVariant_0pe3i")
 custom_name = "Is Ammo Empty"
 
@@ -164,6 +164,17 @@ custom_name = "Stop Immediately"
 custom_name = "Chase Sequence"
 children = [SubResource("BTCheckVar_8ecev"), SubResource("BTParallel_cuh4b"), SubResource("BTCheckVar_cdbfr"), SubResource("BTCallMethod_yyx4r")]
 
+[sub_resource type="BBVariant" id="BBVariant_n3vhi"]
+type = 3
+saved_value = 10.0
+resource_name = "10.0"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_wgp3v"]
+variable = &"ToPlayerDistance"
+check_type = 2
+value = SubResource("BBVariant_n3vhi")
+custom_name = "Check If Close Enough To The Player"
+
 [sub_resource type="BBVariant" id="BBVariant_60i8f"]
 type = 1
 saved_value = true
@@ -186,6 +197,7 @@ custom_name = "Request Env Query"
 [sub_resource type="BTAction" id="BTAction_8ecev"]
 custom_name = "Move between query points"
 script = ExtResource("2_8ecev")
+should_rotate_towards_player = true
 
 [sub_resource type="BTSequence" id="BTSequence_w24jk"]
 custom_name = "Move Between Query Points Sequence"
@@ -248,7 +260,7 @@ saved_value = false
 resource_name = "<null>"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_c5lxm"]
-variable = &"IsAmmoEmpty"
+variable = &"IsAmmoFinished"
 value = SubResource("BBVariant_w24jk")
 custom_name = "Check If Ammo Exists"
 
@@ -280,7 +292,7 @@ saved_value = false
 resource_name = "<null>"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_60i8f"]
-variable = &"IsAmmoEmpty"
+variable = &"IsAmmoFinished"
 value = SubResource("BBVariant_c5lxm")
 custom_name = "Check If Ammo Exists"
 
@@ -307,13 +319,16 @@ custom_name = "Set NeedsToReload to false"
 custom_name = "Reload Sequence"
 children = [SubResource("BTCheckVar_cuh4b"), SubResource("BTCheckVar_60i8f"), SubResource("BTCallMethod_0lqdb"), SubResource("BTSetVar_aqpcg")]
 
-[sub_resource type="BTParallel" id="BTParallel_yyx4r"]
-custom_name = "Shoot When Close Sequence"
+[sub_resource type="BTParallel" id="BTParallel_n7h5r"]
 children = [SubResource("BTSequence_w24jk"), SubResource("BTSelector_0lqdb"), SubResource("BTSequence_pe0vb")]
+
+[sub_resource type="BTSequence" id="BTSequence_60i8f"]
+custom_name = "Shoot When Close Sequence"
+children = [SubResource("BTCheckVar_wgp3v"), SubResource("BTParallel_n7h5r")]
 
 [sub_resource type="BTSelector" id="BTSelector_60305"]
 custom_name = "Combat Selector"
-children = [SubResource("BTSequence_cdbfr"), SubResource("BTParallel_yyx4r")]
+children = [SubResource("BTSequence_cdbfr"), SubResource("BTSequence_60i8f")]
 
 [resource]
 blackboard_plan = ExtResource("1_3sgys")

@@ -65,6 +65,7 @@ model_point_class_save_path="trenchbroom/models"
 [global_group]
 
 player="Main Player Group"
+hide_points=""
 
 [input]
 

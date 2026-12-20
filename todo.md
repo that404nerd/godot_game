@@ -4,7 +4,6 @@
 - When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
 - Test multiple enemies and find some issues and fix them []
 - Make sure that when there are multiple enemies, they can't shoot each other []
-- Maybe add a small timer between every query []
 - For multiple enemies, tweak the rifle shoot value, adjust how an enemy moves (one enemy keeps long range, other pushes you, etc..) and maybe change the color to make them look different []
 
 #### Player Fixes & Additions:
