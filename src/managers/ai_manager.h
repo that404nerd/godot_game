@@ -100,6 +100,7 @@ private:
   GD_DEFINE_PROPERTY(CopyTransformModifier3D*, lHandCopyModifier, nullptr);
   GD_DEFINE_PROPERTY(CopyTransformModifier3D*, lHandThumbCopyModifier, nullptr);
   GD_DEFINE_PROPERTY(BoneAttachment3D*, rHand_BoneAttachment, nullptr);
+  // GD_DEFINE_PROPERTY(Generator*, rHand_BoneAttachment, nullptr);
 
   Ref<AIBehaviourProps> m_AIBehaviourProps { nullptr };
   Ref<Blackboard> m_BlackboardInst { nullptr };
