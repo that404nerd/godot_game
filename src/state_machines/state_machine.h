@@ -34,6 +34,9 @@ public:
   int get_current_state();
   int get_prev_state();
 
+  virtual StringName get_current_state_name() { return ""; };
+  virtual StringName get_prev_state_name() { return ""; };
+
 protected:
   static void _bind_methods();
 

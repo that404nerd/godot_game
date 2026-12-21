@@ -137,6 +137,7 @@ player = NodePath("..")
 weapon_component = NodePath("../WeaponComponent")
 
 [node name="MovementManager" type="MovementManager" parent="." unique_id=1615799341 node_paths=PackedStringArray("character_component", "input_command_system")]
+should_use_step_handler = false
 character_component = NodePath("..")
 input_command_system = NodePath("../InputComponent")
 sprint_headbob_amp = 0.05

@@ -62,6 +62,11 @@ void IdleMovementState::_physics_update(double delta)
   {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::WALK));
   }
+
+  if(char_vel.y < m_MovementStateCtx.FallThreshold && !m_MovementStateCtx.IsOnFloor)
+  {
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
+  }
 }
 
 
@@ -95,6 +100,8 @@ void WalkMovementState::_handle_input(const Ref<InputEvent>& event)
 
 void WalkMovementState::_physics_update(double delta) 
 {
+  Vector3 char_vel = m_MoveCmd.CharacterVelocity;
+
   m_MovementManager->_walk(delta);
 
   if(m_MoveCmd.WantsToIdle)
@@ -104,6 +111,11 @@ void WalkMovementState::_physics_update(double delta)
 
   if(m_MoveCmd.WantsToSprint) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::SPRINT));
+  }
+
+  if(char_vel.y < m_MovementStateCtx.FallThreshold && !m_MovementStateCtx.IsOnFloor)
+  {
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
   }
 }
 
@@ -185,9 +197,15 @@ void JumpMovementState::_physics_update(double delta)
 {
   Vector3 characterVel = m_MoveCmd.CharacterVelocity;
 
-  if(characterVel.y < m_MovementStateCtx.FallThreshold) {
-    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
+  if(m_MovementStateCtx.IsOnFloor)
+  {
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
   }
+
+  // if(characterVel.y < m_MovementStateCtx.FallThreshold)
+  // {
+  //   m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
+  // }
 }
 
 
@@ -218,12 +236,7 @@ void FallMovementState::_physics_update(double delta)
 
   if(m_MoveCmd.IsOnFloor)
   {
-    if(m_MovementStateCtx.IsCrouchPressed)
-    {
-      // m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
-    } else {
-      m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
-    }
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
   }
 }
 
@@ -317,11 +330,11 @@ void SlideMovementState::_physics_update(double delta)
     }
   }
 
-  if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) 
-  {
-    m_MovementManager->_on_slide_finished();
-    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
-  }
+  // if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) 
+  // {
+  //   m_MovementManager->_on_slide_finished();
+  //   m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
+  // }
 }
 
 void SlideMovementState::_exit() 

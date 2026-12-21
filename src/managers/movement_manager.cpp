@@ -76,6 +76,8 @@ void MovementManager::_physics_update(double delta)
 
   character_component->_update_gravity(delta);
 
+  m_MovementStateCtx.IsOnFloor = character_component->is_on_floor();
+
 
   if(should_use_step_handler)
   {

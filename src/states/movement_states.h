@@ -25,8 +25,10 @@ struct MovementStateCtx
   float CharacterSprintSpeed = 0.0f;
   float CharacterOriginalCapsuleHeight = 0.0f;
   float CharacterCurrentCapsuleHeight = 0.0f;
-  float FallThreshold = -1.0f;
+  float FallThreshold = -2.0f;
   float SlideTimer = 0.0f;
+
+  bool IsOnFloor = false;
 
   bool IsSprinting = false;
   bool IsWalking = false;

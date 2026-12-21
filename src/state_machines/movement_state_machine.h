@@ -27,8 +27,8 @@ class MovementStateMachine : public StateMachine
 public:
   void _init_data() override;
 
-  StringName get_current_state_name();
-  StringName get_prev_state_name();
+  StringName get_current_state_name() override;
+  StringName get_prev_state_name() override;
 
 protected:
   static void _bind_methods();

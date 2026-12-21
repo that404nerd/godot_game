@@ -59,7 +59,7 @@ void StateMachine::_change_state(int stateID)
 
   newState->_enter();
 
-  // print_line(get_owner()->get_name(), ": From ", m_PrevState->get_current_state(), "to ", m_CurrentState->get_current_state());
+  // print_line("Transitioning from ", get_prev_state_name(), " to ", get_current_state_name());
 }
 
 int StateMachine::get_current_state()
