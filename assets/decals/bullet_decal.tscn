@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://beolpb36xthnb"]
-
-[ext_resource type="Texture2D" uid="uid://cs3rtwcp0wh6f" path="res://assets/decals/bullet_hole.png" id="1_j33g3"]
-
-[node name="Decal" type="Decal" unique_id=1804342508]
-size = Vector3(0.1, 0.1, 0.1)
-texture_albedo = ExtResource("1_j33g3")

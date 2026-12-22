@@ -16,6 +16,14 @@ export_presets.cfg
 # folders
 build/
 gen_data/
+assets/blend_files/
+assets/decals/
+assets/fonts/
+assets/materials/
+assets/meshes/
+assets/sounds/
+assets/textures/
+assets/weapon_scenes/
 trenchbroom/maps/autosave
 trenchbroom/models
 

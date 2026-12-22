@@ -413,6 +413,7 @@ pause_game={
 3d_physics/layer_2="player"
 3d_physics/layer_3="enemies"
 3d_physics/layer_4="enemy_physical_bones"
+3d_physics/layer_5="pickups"
 
 [limbo_ai]
 
