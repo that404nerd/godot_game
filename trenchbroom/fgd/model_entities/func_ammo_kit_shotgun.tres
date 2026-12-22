@@ -9,4 +9,9 @@ script = ExtResource("2_litsb")
 target_map_editor = 1
 scene_file = ExtResource("2_punwt")
 classname = "func_ammo_kit_shotgun"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/func_ammo_kit_shotgun.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

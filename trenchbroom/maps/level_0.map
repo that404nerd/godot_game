@@ -5674,280 +5674,265 @@
 // entity 235
 {
 "classname" "func_crate3"
-"origin" "878 738 140"
-}
-// entity 236
-{
-"classname" "func_crate3"
-"origin" "878 710 140"
-}
-// entity 237
-{
-"classname" "func_crate3"
 "origin" "878 679 140"
 "angles" "0 0 90"
 }
-// entity 238
+// entity 236
 {
 "classname" "func_crate3"
 "origin" "878 679 153"
 "angles" "0 0 90"
 }
+// entity 237
+{
+"classname" "func_crate"
+"origin" "850 670 141"
+}
+// entity 238
+{
+"classname" "func_crate"
+"origin" "852 646 141"
+}
 // entity 239
-{
-"classname" "func_crate"
-"origin" "868 624 141"
-}
-// entity 240
-{
-"classname" "func_crate"
-"origin" "870 600 141"
-}
-// entity 241
-{
-"classname" "func_metal_fence"
-"origin" "858 620 155"
-}
-// entity 242
 {
 "classname" "func_barrel"
 "origin" "534 1192 133"
 }
-// entity 243
+// entity 240
 {
 "classname" "func_barrel"
 "origin" "516 1192 133"
 }
-// entity 244
+// entity 241
 {
 "classname" "func_barrel"
 "origin" "500 1192 133"
 }
-// entity 245
+// entity 242
 {
 "classname" "func_barrel"
 "origin" "500 1190 160"
 }
-// entity 246
+// entity 243
 {
 "classname" "func_barrel"
 "origin" "516 1190 160"
 }
-// entity 247
+// entity 244
 {
 "classname" "func_barrel"
 "origin" "534 1190 160"
 }
-// entity 248
+// entity 245
 {
 "classname" "func_barrel_with_cloth"
 "origin" "556 1136 135"
 }
-// entity 249
+// entity 246
 {
 "classname" "func_crate3"
 "origin" "236 835 140"
 "angles" "0 0 -90"
 }
-// entity 250
+// entity 247
 {
 "classname" "func_crate3"
 "origin" "237 805 140"
 "angles" "0 0 -90"
 }
-// entity 251
+// entity 248
 {
 "classname" "func_crate3"
 "origin" "213 782 173"
 "angles" "0 0 -90"
 }
-// entity 252
+// entity 249
 {
 "classname" "func_crate3"
 "origin" "212 839 172"
 "angles" "0 0 -90"
 }
-// entity 253
+// entity 250
 {
 "classname" "func_crate"
 "origin" "214 837 197"
 "angle" "30"
 }
-// entity 254
+// entity 251
 {
 "classname" "func_worn_metal_rack"
 "origin" "254 163 136"
 }
-// entity 255
+// entity 252
 {
 "classname" "func_worn_metal_rack"
 "origin" "254 99 136"
 }
-// entity 256
+// entity 253
 {
 "classname" "func_crate3"
 "origin" "210 490 172"
 "angles" "0 -30 -90"
 }
-// entity 257
+// entity 254
 {
 "classname" "func_crate3"
 "origin" "241 512 140"
 "angles" "0 0 -90"
 }
-// entity 258
+// entity 255
 {
 "classname" "func_crate3"
 "origin" "214 542 172"
 "angles" "0 0 -90"
 }
-// entity 259
+// entity 256
 {
 "classname" "func_crate3"
 "origin" "243 541 140"
 "angles" "0 0 -90"
 }
-// entity 260
+// entity 257
 {
 "classname" "func_crate"
 "origin" "267 540 135"
 "angle" "30"
 }
-// entity 261
+// entity 258
 {
 "classname" "func_crate"
 "origin" "272 504 135"
 "angle" "30"
 }
-// entity 262
+// entity 259
 {
 "classname" "func_crate2"
 "origin" "308 1212 145"
 }
-// entity 263
+// entity 260
 {
 "classname" "func_crate3"
 "origin" "338 1212 139"
 }
-// entity 264
+// entity 261
 {
 "classname" "func_crate2"
 "origin" "277 1138 145"
 }
-// entity 265
+// entity 262
 {
 "classname" "func_worn_metal_rack"
 "origin" "-38 925 262"
 }
-// entity 266
+// entity 263
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 625 262"
 }
-// entity 267
+// entity 264
 {
 "classname" "func_worn_metal_rack"
 "origin" "946 689 262"
 }
-// entity 268
+// entity 265
 {
 "classname" "func_tanker_box"
 "origin" "-34 594 290"
 "angle" "90"
 }
-// entity 269
+// entity 266
 {
 "classname" "func_crate"
 "origin" "-43 660 289"
 }
-// entity 270
+// entity 267
 {
 "classname" "func_crate3"
 "origin" "384 128 152"
 "angles" "0 90 -90"
 }
-// entity 271
+// entity 268
 {
 "classname" "func_crate3"
 "origin" "384 128 139"
 "angles" "0 90 -90"
 }
-// entity 272
+// entity 269
 {
 "classname" "func_crate3"
 "origin" "414 120 152"
 "angles" "0 60 -90"
 }
-// entity 273
+// entity 270
 {
 "classname" "func_crate3"
 "origin" "414 128 139"
 "angles" "0 90 -90"
 }
-// entity 274
+// entity 271
 {
 "classname" "func_crate"
 "origin" "495 204 141"
 }
-// entity 275
+// entity 272
 {
 "classname" "func_crate3"
 "origin" "-30 -339 271"
 "angle" "-2"
 }
-// entity 276
+// entity 273
 {
 "classname" "func_crate3"
 "origin" "-58 -339 271"
 "angle" "-2"
 }
-// entity 277
+// entity 274
 {
 "classname" "func_crate3"
 "origin" "-58 -339 284"
 "angle" "-2"
 }
-// entity 278
+// entity 275
 {
 "classname" "func_crate3"
 "origin" "-30 -339 284"
 "angle" "-2"
 }
-// entity 279
+// entity 276
 {
 "classname" "func_crate3"
 "origin" "-30 -325 284"
 "angle" "-2"
 }
-// entity 280
+// entity 277
 {
 "classname" "func_crate3"
 "origin" "-30 -325 271"
 "angle" "-2"
 }
-// entity 281
+// entity 278
 {
 "classname" "func_crate3"
 "origin" "-58 -325 271"
 "angle" "-2"
 }
-// entity 282
+// entity 279
 {
 "classname" "func_crate3"
 "origin" "-58 -325 284"
 "angle" "-2"
 }
-// entity 283
+// entity 280
 {
 "classname" "func_crate"
 "origin" "47 -327 264"
 }
-// entity 284
+// entity 281
 {
 "classname" "func_crate"
 "origin" "25 -320 264"
 }
-// entity 285
+// entity 282
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -5956,182 +5941,182 @@
 "_tb_linked_group_id" "8204c944-ed31-4af5-b379-819c87632eae"
 "_tb_transformation" "6.123233995736766e-17 -1 0 380 1 6.123233995736766e-17 0 -528 0 0 1 0 0 0 0 1"
 }
-// entity 286
+// entity 283
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 287
+// entity 284
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 288
+// entity 285
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 289
+// entity 286
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 290
+// entity 287
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 291
+// entity 288
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 292
+// entity 289
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 293
+// entity 290
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 294
+// entity 291
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 295
+// entity 292
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -316 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 296
+// entity 293
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 297
+// entity 294
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 298
+// entity 295
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 299
+// entity 296
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -328 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 300
+// entity 297
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 301
+// entity 298
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -304 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 302
+// entity 299
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 303
+// entity 300
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 304
+// entity 301
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 305
+// entity 302
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 286"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 306
+// entity 303
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 307
+// entity 304
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 300"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 308
+// entity 305
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -294 270"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 309
+// entity 306
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 278"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 310
+// entity 307
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "506 -340 294"
 "angle" "90"
 "_tb_group" "74"
 }
-// entity 311
+// entity 308
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6140,182 +6125,182 @@
 "_tb_linked_group_id" "272964d2-ac5b-4deb-aebe-5d09ce1224d4"
 "_tb_transformation" "-1 -1.2246467991473532e-16 0 22 1.2246467991473532e-16 -1 0 132 0 0 1 -2 0 0 0 1"
 }
-// entity 312
+// entity 309
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 313
+// entity 310
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 314
+// entity 311
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 315
+// entity 312
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 316
+// entity 313
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 317
+// entity 314
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 318
+// entity 315
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 319
+// entity 316
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 320
+// entity 317
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 321
+// entity 318
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-190 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 322
+// entity 319
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 323
+// entity 320
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 324
+// entity 321
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 325
+// entity 322
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-178 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 326
+// entity 323
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 327
+// entity 324
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-202 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 328
+// entity 325
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 329
+// entity 326
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 330
+// entity 327
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 331
+// entity 328
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 284"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 332
+// entity 329
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 333
+// entity 330
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 298"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 334
+// entity 331
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-212 258 268"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 335
+// entity 332
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 276"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 336
+// entity 333
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "-166 258 292"
 "angle" "180"
 "_tb_group" "75"
 }
-// entity 337
+// entity 334
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6324,300 +6309,300 @@
 "_tb_linked_group_id" "532bb207-a4ac-4e1a-915b-70388eeceb99"
 "_tb_transformation" "-1 7.428289848809505e-16 0 876 -7.428289848809505e-16 -1 0 878.0000000000003 0 0 1 -130 0 0 0 1"
 }
-// entity 338
+// entity 335
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 339
+// entity 336
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 340
+// entity 337
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 341
+// entity 338
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 342
+// entity 339
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 343
+// entity 340
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 344
+// entity 341
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 345
+// entity 342
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 346
+// entity 343
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 347
+// entity 344
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "664 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 348
+// entity 345
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 349
+// entity 346
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 350
+// entity 347
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 351
+// entity 348
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "676 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 352
+// entity 349
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 353
+// entity 350
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "652 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 354
+// entity 351
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 355
+// entity 352
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 356
+// entity 353
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 357
+// entity 354
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 156"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 358
+// entity 355
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 359
+// entity 356
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 170"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 360
+// entity 357
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "642 1004 140"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 361
+// entity 358
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 148"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 362
+// entity 359
 {
 "classname" "func_small_thickness_long_pipe"
 "origin" "688 1004 164"
 "angle" "180"
 "_tb_group" "76"
 }
-// entity 363
+// entity 360
 {
 "classname" "func_crate3"
 "origin" "417 1182 152"
 "angles" "0 90 90"
 }
-// entity 364
+// entity 361
 {
 "classname" "func_crate3"
 "origin" "417 1182 139"
 "angles" "0 90 90"
 }
-// entity 365
+// entity 362
 {
 "classname" "func_crate"
 "origin" "336 1160 133"
 }
-// entity 366
+// entity 363
 {
 "classname" "func_crate"
 "origin" "312 1144 133"
 }
-// entity 367
+// entity 364
 {
 "classname" "func_crate3"
 "origin" "662 790 179"
 "angles" "0 0 90"
 }
-// entity 368
+// entity 365
 {
 "classname" "func_crate3"
 "origin" "664 790 204"
 "angles" "0 0 90"
 }
-// entity 369
+// entity 366
 {
 "classname" "func_crate"
 "origin" "656 828 167"
 }
-// entity 370
+// entity 367
 {
 "classname" "func_crate"
 "origin" "656 850 167"
 }
-// entity 371
+// entity 368
 {
 "classname" "func_crate2"
 "origin" "660 486 209"
 }
-// entity 372
+// entity 369
 {
 "classname" "func_crate2"
 "origin" "660 514 209"
 }
-// entity 373
+// entity 370
 {
 "classname" "func_crate3"
 "origin" "-202 232 272"
 }
-// entity 374
+// entity 371
 {
 "classname" "func_crate3"
 "origin" "-203 219 270"
 }
-// entity 375
+// entity 372
 {
 "classname" "func_crate3"
 "origin" "-204 206 271"
 }
-// entity 376
+// entity 373
 {
 "classname" "func_crate2"
 "origin" "-202 179 277"
 }
-// entity 377
+// entity 374
 {
 "classname" "func_crate2"
 "origin" "-202 180 303"
 }
-// entity 378
+// entity 375
 {
 "classname" "func_crate3"
 "origin" "-190 226 271"
 "angles" "0 0 90"
 }
-// entity 379
+// entity 376
 {
 "classname" "func_crate"
 "origin" "952 694 290"
 }
-// entity 380
+// entity 377
 {
 "classname" "func_crate3"
 "origin" "944 640 296"
 "angles" "0 0 90"
 }
-// entity 381
+// entity 378
 {
 "classname" "func_crate"
 "origin" "952 702 322"
 }
-// entity 382
+// entity 379
 {
 "classname" "func_crate"
 "origin" "952 680 322"
 }
-// entity 383
+// entity 380
 {
 "classname" "func_crate3"
 "origin" "931 -332 300"
 "angle" "-2"
 }
-// entity 384
+// entity 381
 {
 "classname" "func_crate3"
 "origin" "875 -332 300"
 "angle" "-2"
 }
-// entity 385
+// entity 382
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6626,104 +6611,104 @@
 "_tb_linked_group_id" "6495e866-dea5-48a4-acca-c8295e5e9d50"
 "_tb_transformation" "1 0 0 96 0 1 0 1946 0 0 1 0 0 0 0 1"
 }
-// entity 386
+// entity 383
 {
 "classname" "func_worn_metal_rack"
 "origin" "983 1607 266"
 "angle" "270"
 "_tb_group" "77"
 }
-// entity 387
+// entity 384
 {
 "classname" "func_worn_metal_rack"
 "origin" "984 1607 382"
 "angle" "270"
 "_tb_group" "77"
 }
-// entity 388
+// entity 385
 {
 "classname" "func_worn_metal_rack"
 "origin" "1042 1607 266"
 "angle" "90"
 "_tb_group" "77"
 }
-// entity 389
+// entity 386
 {
 "classname" "func_worn_metal_rack"
 "origin" "1042 1607 382"
 "angle" "90"
 "_tb_group" "77"
 }
-// entity 390
+// entity 387
 {
 "classname" "func_crate3"
 "origin" "666 542 172"
 "angles" "0 0 -90"
 }
-// entity 391
+// entity 388
 {
 "classname" "func_crate3"
 "origin" "666 486 172"
 "angles" "0 0 -90"
 }
-// entity 392
+// entity 389
 {
 "classname" "func_crate2"
 "origin" "660 546 209"
 }
-// entity 393
+// entity 390
 {
 "classname" "func_crate2"
 "origin" "660 574 209"
 }
-// entity 394
+// entity 391
 {
 "classname" "func_crate3"
 "origin" "665 854 204"
 "angles" "0 0 90"
 }
-// entity 395
+// entity 392
 {
 "classname" "func_tanker_box"
 "origin" "-34 672 352"
 "angle" "90"
 }
-// entity 396
+// entity 393
 {
 "classname" "func_crate2"
 "origin" "-40 684 334"
 }
-// entity 397
+// entity 394
 {
 "classname" "func_crate2"
 "origin" "-40 658 334"
 }
-// entity 398
+// entity 395
 {
 "classname" "func_crate"
 "origin" "-43 682 289"
 }
-// entity 399
+// entity 396
 {
 "classname" "func_crate2"
 "origin" "-40 578 334"
 }
-// entity 400
+// entity 397
 {
 "classname" "func_crate2"
 "origin" "-40 604 334"
 }
-// entity 401
+// entity 398
 {
 "classname" "func_crate2"
 "origin" "-40 578 366"
 }
-// entity 402
+// entity 399
 {
 "classname" "func_crate2"
 "origin" "-40 604 366"
 }
-// entity 403
+// entity 400
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -6732,49 +6717,106 @@
 "_tb_linked_group_id" "16179a1b-e9f4-46bc-852b-de7e6eebfabf"
 "_tb_transformation" "1 0 0 -736 0 1 0 6 0 0 1 0 0 0 0 1"
 }
-// entity 404
+// entity 401
 {
 "classname" "func_worn_metal_rack"
 "origin" "151 -333 266"
 "angle" "270"
 "_tb_group" "79"
 }
-// entity 405
+// entity 402
 {
 "classname" "func_worn_metal_rack"
 "origin" "152 -333 382"
 "angle" "270"
 "_tb_group" "79"
 }
-// entity 406
+// entity 403
 {
 "classname" "func_worn_metal_rack"
 "origin" "210 -333 266"
 "angle" "90"
 "_tb_group" "79"
 }
-// entity 407
+// entity 404
 {
 "classname" "func_worn_metal_rack"
 "origin" "210 -333 382"
 "angle" "90"
 "_tb_group" "79"
 }
-// entity 408
+// entity 405
 {
 "classname" "func_crate3"
 "origin" "195 -332 300"
 "angle" "-2"
 }
-// entity 409
+// entity 406
 {
 "classname" "func_crate3"
 "origin" "139 -332 300"
 "angle" "-2"
 }
-// entity 410
+// entity 407
 {
 "classname" "func_industrial_light"
 "origin" "1050 1542 296"
 "angles" "0 30 0"
+}
+// entity 408
+{
+"classname" "func_health_kit"
+"origin" "15 648 200"
+"angles" "0 90 0"
+}
+// entity 409
+{
+"classname" "func_health_kit"
+"origin" "891 610 202"
+"angle" "270"
+}
+// entity 410
+{
+"classname" "func_health_kit_small"
+"origin" "190 996 139"
+"angles" "0 60 -91"
+}
+// entity 411
+{
+"classname" "func_ammo_kit_shotgun"
+"origin" "886 1578 272"
+}
+// entity 412
+{
+"classname" "func_ammo_kit_shotgun"
+"origin" "862 1574 272"
+}
+// entity 413
+{
+"classname" "func_ammo_kit_rifle"
+"origin" "896 1544 266"
+}
+// entity 414
+{
+"classname" "func_industrial_light"
+"origin" "866 704 164"
+"angles" "0 30 0"
+}
+// entity 415
+{
+"classname" "func_health_kit_small"
+"origin" "-184 990 270"
+"angles" "0 90 -90"
+}
+// entity 416
+{
+"classname" "func_health_kit_small"
+"origin" "-215 496 322"
+"angle" "90"
+}
+// entity 417
+{
+"classname" "func_health_kit_small"
+"origin" "668 214 139"
+"angles" "0 0 -90"
 }
