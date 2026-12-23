@@ -6,16 +6,6 @@
 
 using namespace godot;
 
-/*
-  The TypedDictionary for some reason in the editor is buggy as hell and needs a lot of improvement.
-   
-  - First, no way to re-order the key and value pair, i dont know if this is how dictionaries work but it'd be a really helpful feature.
-
-  - Second, if the key and values are null and I accidentally click Add Key/Value pair, it just crashes. It crashes even 
-    I assign for example say a PackedScene to a Weapon Resource and click on Add Key/Value pair button.
-
-  - Third, no way to know what the key type and value type is. It's annoying as hell to check the types constantly. 
-*/
 typedef TypedDictionary<Ref<Weapon>, Ref<PackedScene>> WeaponDict;
 
 class WeaponComponent : public Node
@@ -24,27 +14,12 @@ class WeaponComponent : public Node
 
 public:
 
-  void _init()
-  {
-    set_physics_process(false);
-    set_process(false);
-    print_line("Weapon Component Initialized");
-  }
+  void _init();
 
-  void set_current_weapon_res(Ref<Weapon> newWeapon) { 
-    m_CurrentWeapon = newWeapon; 
-  }
+  void set_current_weapon_res(Ref<Weapon> newWeapon);
 
-  Ref<Weapon> get_current_weapon_res() const { 
-    if(!m_CurrentWeapon.is_valid())
-    {
-      print_error("Get weapon: Current weapon is null!");
-      return nullptr;
-    }
-
-    return m_CurrentWeapon;
-  }
-
+  Ref<Weapon> get_current_weapon_res();
+  
   void set_next_weapon(Ref<Weapon> nextWeapon) { m_NextWeapon = nextWeapon; }
   Ref<Weapon> get_next_weapon() const { return m_NextWeapon; }
 
@@ -55,12 +30,7 @@ public:
   Array get_weapon_scene_list() { return weapon_resource_list.values(); }
 
 protected:
-  static void _bind_methods()
-  {
-    GD_BIND_PROPERTY(WeaponComponent, weapon_resource_list, Variant::DICTIONARY); 
-
-    ClassDB::bind_method(D_METHOD("get_current_weapon_res"), &WeaponComponent::get_current_weapon_res);
-  }
+  static void _bind_methods();
 
 private:
   GD_DEFINE_PROPERTY(WeaponDict, weapon_resource_list, WeaponDict());

@@ -1,8 +1,11 @@
 [gd_scene format=4 uid="uid://ba08jkjtpwokp"]
 
+[ext_resource type="PackedScene" uid="uid://gnsiojawvyxj" path="res://scenes/asset_scenes/pickups/base_pickup.tscn" id="1_ah6pm"]
 [ext_resource type="Texture2D" uid="uid://l4nunolqskr8" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Red_baseColor.jpg" id="1_fci63"]
+[ext_resource type="Script" uid="uid://bt7l2xqtw0wrp" path="res://src/scripts/pickups/weapon_pickup.gd" id="2_2qll7"]
 [ext_resource type="Texture2D" uid="uid://bwfofgjik6ffl" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Red_metallicRoughness_metal-M_ShotgunShell12Gauge_Red_metallicRoughness_rough.png" id="2_ah6pm"]
 [ext_resource type="Texture2D" uid="uid://di514wmrkunqp" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Red_normal.jpg" id="3_2qll7"]
+[ext_resource type="AudioStream" uid="uid://m5fwgcyuc1sf" path="res://assets/sounds/sfx/actions/pickup_ammo.mp3" id="3_tvk2r"]
 [ext_resource type="Texture2D" uid="uid://b6o6hqnw66ue8" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Green_baseColor.jpg" id="4_tvk2r"]
 [ext_resource type="Texture2D" uid="uid://bv763qtbviskl" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Blue_baseColor.jpg" id="5_yrg7x"]
 [ext_resource type="Texture2D" uid="uid://x54f5xm2i6s4" path="res://assets/meshes/ammo_kits/ammo_kit_shotgun/ammo_kit_shotgun_M_ShotgunShell12Gauge_Black_baseColor.jpg" id="6_mbq00"]
@@ -331,39 +334,42 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sijnl")
 
-[node name="ammo_kit_shotgun" type="Node3D" unique_id=916673540]
+[node name="BasePickup" unique_id=1559272423 instance=ExtResource("1_ah6pm")]
+script = ExtResource("2_2qll7")
+gun_name = "Shotgun"
 
-[node name="ammo_kit_shotgun" type="Node3D" parent="." unique_id=578008978]
+[node name="AudioStreamPlayer3D" parent="." index="0" unique_id=109239758]
+stream = ExtResource("3_tvk2r")
 
-[node name="gauge1" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=934724419]
+[node name="gauge1" type="MeshInstance3D" parent="." index="1" unique_id=272799993]
 transform = Transform3D(-0.04999736, -4.3710235e-09, 0.00051385234, -0.00051385234, -2.24612e-11, -0.04999736, 4.3710235e-09, -0.05, -2.24612e-11, -0.15484217, -0.003428501, 1.3538741e-08)
 layers = 17
 mesh = SubResource("ArrayMesh_ufpa4")
 
-[node name="gauge2" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=1172735322]
+[node name="gauge2" type="MeshInstance3D" parent="." index="2" unique_id=1234257172]
 transform = Transform3D(0.038302224, 0.03213938, 0, -0.03213938, 0.038302224, 0, 0, 0, 0.05, 0.20850883, 0.010554588, 0.024808984)
 mesh = SubResource("ArrayMesh_3bd1g")
 
-[node name="gauge3" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=655986289]
+[node name="gauge3" type="MeshInstance3D" parent="." index="3" unique_id=683684101]
 transform = Transform3D(-0.049998097, -0.00043632448, 3.8146357e-12, 2.288681e-11, -2.1854496e-09, 0.049999997, -0.00043632448, 0.049998097, 2.185566e-09, 0.066248976, 0.03607686, -0.06023973)
 mesh = SubResource("ArrayMesh_2ilqx")
 
-[node name="gauge4" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=620819769]
+[node name="gauge4" type="MeshInstance3D" parent="." index="4" unique_id=810697857]
 transform = Transform3D(-0.04999736, -4.3710235e-09, 0.00051385234, -0.00051385234, -2.24612e-11, -0.04999736, 4.3710235e-09, -0.05, -2.24612e-11, 0.035884928, -0.0015591009, 0.057223)
 mesh = SubResource("ArrayMesh_5fxfn")
 
-[node name="gauge5" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=726201822]
+[node name="gauge5" type="MeshInstance3D" parent="." index="5" unique_id=572847664]
 transform = Transform3D(-0.04999736, -4.3710235e-09, 0.00051385234, -0.00051385234, -2.24612e-11, -0.04999736, 4.3710235e-09, -0.05, -2.24612e-11, 0.019725781, -0.0017252609, 0.075015)
 mesh = SubResource("ArrayMesh_mqgwv")
 
-[node name="gauge6" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=1797856874]
+[node name="gauge6" type="MeshInstance3D" parent="." index="6" unique_id=1454971432]
 transform = Transform3D(-0.0470686, 0.016861578, 0.00048375173, -0.00051385234, -2.24612e-11, -0.04999736, -0.016860688, -0.047071084, 0.00017328725, 0.065, 0.08016102, 0.1844784)
 mesh = SubResource("ArrayMesh_jy2vj")
 
-[node name="gauge7" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=1390892592]
+[node name="gauge7" type="MeshInstance3D" parent="." index="7" unique_id=1853956864]
 transform = Transform3D(0.04898878, 0.0099983625, 0.00036419166, 0.0004293187, -0.00028236426, -0.04999736, -0.009995779, 0.048989315, -0.00036250328, 0.039, 0.084, -0.133)
 mesh = SubResource("ArrayMesh_swjyf")
 
-[node name="gauge8" type="MeshInstance3D" parent="ammo_kit_shotgun" unique_id=528472080]
+[node name="gauge8" type="MeshInstance3D" parent="." index="8" unique_id=288538114]
 transform = Transform3D(-0.04999736, -4.3710235e-09, 0.00051385234, -0.00051385234, -2.24612e-11, -0.04999736, 4.3710235e-09, -0.05, -2.24612e-11, -0.058, 0.067, -0.034)
 mesh = SubResource("ArrayMesh_guhd7")

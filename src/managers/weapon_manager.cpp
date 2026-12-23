@@ -247,6 +247,11 @@ void WeaponManager::_bind_methods()
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_started", "anim_name"), &WeaponManager::_on_weapon_anim_started);
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_finished", "anim_name"), &WeaponManager::_on_weapon_anim_finished);
   ClassDB::bind_method(D_METHOD("_on_viewport_size_changed"), &WeaponManager::_on_viewport_size_changed);
+  ClassDB::bind_method(D_METHOD("get_current_weapon"), &WeaponManager::get_current_weapon);
+  ClassDB::bind_method(D_METHOD("get_ammo_component"), &WeaponManager::get_ammo_component);
+  ClassDB::bind_method(D_METHOD("get_current_weapon_ammo"), &WeaponManager::get_current_weapon_ammo);
+  ClassDB::bind_method(D_METHOD("get_current_reserve_ammo"), &WeaponManager::get_current_reserve_ammo);
+  ClassDB::bind_method(D_METHOD("get_current_weapon_name"), &WeaponManager::get_current_weapon_name);
  
   GD_BIND_PROPERTY(WeaponManager, weapons_init_required, Variant::BOOL);
   GD_BIND_PROPERTY(WeaponManager, weapon_fov_override_required, Variant::BOOL);
@@ -263,9 +268,6 @@ void WeaponManager::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(WeaponManager, HealthComponent, health_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(WeaponManager, Node3D, hold_point_node, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
-  ClassDB::bind_method(D_METHOD("get_current_weapon_ammo"), &WeaponManager::get_current_weapon_ammo);
-  ClassDB::bind_method(D_METHOD("get_current_reserve_ammo"), &WeaponManager::get_current_reserve_ammo);
-  ClassDB::bind_method(D_METHOD("get_current_weapon_name"), &WeaponManager::get_current_weapon_name);
 }
 
 void WeaponManager::_update(double delta)

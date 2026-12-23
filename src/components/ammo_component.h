@@ -30,6 +30,7 @@ public:
 
   bool is_ammo_empty(Ref<Weapon> currentWeapon);
 
+
   int get_current_weapon_ammo(Ref<Weapon> currentWeapon) { return m_WeaponAmmoMap[currentWeapon].CurrentAmmo; }
   int get_current_weapon_reserve_ammo(Ref<Weapon> currentWeapon) { return m_WeaponAmmoMap[currentWeapon].ReserveAmmo; }
 

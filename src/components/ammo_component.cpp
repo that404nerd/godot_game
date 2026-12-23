@@ -15,6 +15,12 @@ void AmmoComponent::_init_data(Array weaponList)
 void AmmoComponent::_bind_methods()
 {
   ADD_SIGNAL(MethodInfo("ammo_finished", PropertyInfo(Variant::BOOL, "is_mag_empty")));
+
+  ClassDB::bind_method(D_METHOD("get_current_weapon_ammo", "currentWeapon"), &AmmoComponent::get_current_weapon_ammo);
+  ClassDB::bind_method(D_METHOD("get_current_reserve_ammo", "currentWeapon"), &AmmoComponent::get_current_weapon_reserve_ammo);
+  ClassDB::bind_method(D_METHOD("is_ammo_empty", "currentWeapon"), &AmmoComponent::is_ammo_empty);
+  ClassDB::bind_method(D_METHOD("set_current_weapon_ammo", "currentWeapon", "ammo"), &AmmoComponent::set_current_weapon_ammo);
+  ClassDB::bind_method(D_METHOD("set_current_weapon_reserve_ammo", "currentWeapon", "ammo"), &AmmoComponent::set_current_weapon_reserve_ammo);
 }
 
 bool AmmoComponent::is_ammo_empty(Ref<Weapon> currentWeapon)

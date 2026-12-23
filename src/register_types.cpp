@@ -58,6 +58,7 @@ void initialize_module(ModuleInitializationLevel p_level) {
   GDREGISTER_RUNTIME_CLASS(AmmoComponent);
   GDREGISTER_RUNTIME_CLASS(PhysicalBoneHitbox);
   GDREGISTER_RUNTIME_CLASS(WeaponEffects);
+  GDREGISTER_RUNTIME_CLASS(WeaponComponent);
   GDREGISTER_RUNTIME_CLASS(BloodSpawner);
   GDREGISTER_RUNTIME_CLASS(WeaponActionEffects);
   GDREGISTER_ABSTRACT_CLASS(PlayAnimComponent);

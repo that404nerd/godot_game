@@ -6820,3 +6820,23 @@
 "origin" "668 214 139"
 "angles" "0 0 -90"
 }
+// entity 418
+{
+"classname" "func_ammo_kit_shotgun"
+"origin" "168 -136 262"
+}
+// entity 419
+{
+"classname" "func_ammo_kit_shotgun"
+"origin" "136 -136 262"
+}
+// entity 420
+{
+"classname" "func_ammo_kit_pistol"
+"origin" "328 -152 270"
+}
+// entity 421
+{
+"classname" "func_ammo_kit_pistol"
+"origin" "296 -152 270"
+}

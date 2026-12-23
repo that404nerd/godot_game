@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dfrs08q0uc72i"]
 
+[ext_resource type="PackedScene" uid="uid://gnsiojawvyxj" path="res://scenes/asset_scenes/pickups/base_pickup.tscn" id="1_su2ma"]
 [ext_resource type="Texture2D" uid="uid://bmjhgnarvudqp" path="res://assets/meshes/health_kit/health_kit_lambert1_baseColor.png" id="1_wy31b"]
 [ext_resource type="Texture2D" uid="uid://c2sddnjccji0r" path="res://assets/meshes/health_kit/health_kit_lambert1_metallicRoughness.png" id="2_su2ma"]
 [ext_resource type="Texture2D" uid="uid://bjerr1g1qlrg" path="res://assets/meshes/health_kit/health_kit_lambert1_normal.png" id="3_y8nr5"]
@@ -34,7 +35,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_rnbom"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_y8nr5"]
 resource_name = "health_kit_Object_0"
 _surfaces = [{
 "aabb": AABB(-0.08175459, -0.10003841, -0.17740302, 0.16350918, 0.20212469, 0.35436976),
@@ -53,11 +54,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cubxt")
 
-[node name="health_kit_small" type="Node3D" unique_id=1662151276]
+[node name="BasePickup" unique_id=1559272423 instance=ExtResource("1_su2ma")]
 
-[node name="health_kit_small" type="Node3D" parent="." unique_id=1231819951]
-
-[node name="health_kit_small_mesh" type="MeshInstance3D" parent="health_kit_small" unique_id=2068377238]
+[node name="health_kit_small_mesh" type="MeshInstance3D" parent="." index="1" unique_id=2053804554]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 layers = 17
-mesh = SubResource("ArrayMesh_rnbom")
+mesh = SubResource("ArrayMesh_y8nr5")
